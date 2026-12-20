@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="7F Lodge">
+  <defs>
+    <path id="lodgeArc" d="M 74,166 A 140,86 0 0,0 286,166" />
+  </defs>
+  <!-- Outer oval badge -->
+  <ellipse cx="180" cy="110" rx="172" ry="102" fill="#493729" stroke="#F7F3E9" stroke-width="5"/>
+  <ellipse cx="180" cy="110" rx="162" ry="92" fill="none" stroke="#F7F3E9" stroke-width="2.2" opacity="0.92"/>
+  <!-- Top center 5-point star -->
+  <polygon points="180,25 184.7,37.8 198.3,38.2 187.5,46.4 191.3,59.5 180,51.8 168.7,59.5 172.5,46.4 161.7,38.2 175.3,37.8" fill="#F7F3E9"/>
+  <!-- Left rays -->
+  <g stroke="#F7F3E9" stroke-width="3.6" stroke-linecap="round">
+    <line x1="154" y1="36" x2="104" y2="46"/>
+    <line x1="157" y1="44" x2="90" y2="62"/>
+    <line x1="160" y1="52" x2="78" y2="82"/>
+    <line x1="163" y1="60" x2="76" y2="106"/>
+  </g>
+  <!-- Right rays -->
+  <g stroke="#F7F3E9" stroke-width="3.6" stroke-linecap="round">
+    <line x1="206" y1="36" x2="256" y2="46"/>
+    <line x1="203" y1="44" x2="270" y2="62"/>
+    <line x1="200" y1="52" x2="282" y2="82"/>
+    <line x1="197" y1="60" x2="284" y2="106"/>
+  </g>
+  <!-- Left 3 stars -->
+  <g fill="#F7F3E9">
+    <polygon transform="translate(38,88) scale(0.55)" points="0,-16 4.7,-5.2 16,-4.8 7,2.4 10.2,13.5 0,6.8 -10.2,13.5 -7,2.4 -16,-4.8 -4.7,-5.2"/>
+    <polygon transform="translate(33,112) scale(0.76)" points="0,-16 4.7,-5.2 16,-4.8 7,2.4 10.2,13.5 0,6.8 -10.2,13.5 -7,2.4 -16,-4.8 -4.7,-5.2"/>
+    <polygon transform="translate(39,136) scale(0.55)" points="0,-16 4.7,-5.2 16,-4.8 7,2.4 10.2,13.5 0,6.8 -10.2,13.5 -7,2.4 -16,-4.8 -4.7,-5.2"/>
+  </g>
+  <!-- Right 3 stars -->
+  <g fill="#F7F3E9">
+    <polygon transform="translate(322,88) scale(0.55)" points="0,-16 4.7,-5.2 16,-4.8 7,2.4 10.2,13.5 0,6.8 -10.2,13.5 -7,2.4 -16,-4.8 -4.7,-5.2"/>
+    <polygon transform="translate(327,112) scale(0.76)" points="0,-16 4.7,-5.2 16,-4.8 7,2.4 10.2,13.5 0,6.8 -10.2,13.5 -7,2.4 -16,-4.8 -4.7,-5.2"/>
+    <polygon transform="translate(321,136) scale(0.55)" points="0,-16 4.7,-5.2 16,-4.8 7,2.4 10.2,13.5 0,6.8 -10.2,13.5 -7,2.4 -16,-4.8 -4.7,-5.2"/>
+  </g>
+  <!-- Bold vintage slab 7F center mark -->
+  <text x="180" y="146" text-anchor="middle" fill="#F7F3E9" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="82" letter-spacing="-3">7F</text>
+  <!-- Arched LODGE along bottom curve -->
+  <text fill="#F7F3E9" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="25" letter-spacing="11">
+    <textPath href="#lodgeArc" startOffset="50%" text-anchor="middle">LODGE</textPath>
+  </text>
+</svg>
