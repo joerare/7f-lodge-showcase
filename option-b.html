@@ -186,15 +186,26 @@
       color: var(--espresso-deep);
     }
 
-    /* HERO: Centered Estate Masthead ABOVE a 100% Unobstructed Panoramic Chapel Frame */
+    /* HERO: Tight 44 / 56 Side-by-Side Split, Entire Chapel Above the Fold */
     .estate-hero {
       background: var(--cream);
-      padding-top: clamp(40px, 5vw, 68px);
+      padding-block: clamp(20px, 2.4vw, 36px) clamp(24px, 3vw, 44px);
     }
-    .masthead {
-      text-align: center;
-      max-width: 960px;
-      margin: 0 auto clamp(32px, 3.6vw, 48px);
+    .hero-split {
+      display: grid;
+      grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+      gap: clamp(28px, 3.4vw, 56px);
+      align-items: stretch;
+      height: clamp(540px, calc(100vh - 148px), 680px);
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      padding: 0;
+      min-width: 0;
     }
     .eyebrow {
       font-size: 12px;
@@ -203,33 +214,51 @@
       text-transform: uppercase;
       color: var(--olive);
     }
-    .masthead h1 {
+    .hero-copy h1 {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(40px, 4.8vw, 70px);
+      font-size: clamp(38px, 3.7vw, 62px);
       font-weight: 500;
       line-height: 1.04;
       color: var(--espresso-deep);
-      margin: 14px 0 18px;
+      margin: 16px 0 18px;
       letter-spacing: -0.01em;
     }
-    .masthead h1 em { font-style: italic; font-weight: 400; color: var(--olive); }
-    .masthead-sub {
+    .hero-copy h1 em { font-style: italic; font-weight: 400; color: var(--olive); }
+    .hero-sub {
       font-size: 17px;
+      line-height: 1.6;
       color: var(--muted);
-      max-width: 650px;
-      margin: 0 auto 28px;
+      max-width: 520px;
+      margin: 0 0 28px;
     }
-    .masthead-actions {
+    .hero-actions {
       display: flex;
-      justify-content: center;
       flex-wrap: wrap;
       gap: 14px;
     }
+    .hero-trust {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: clamp(28px, 4vh, 48px);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+    .hero-trust .trust-cell {
+      padding: 16px 10px;
+      text-align: left;
+      border-right: 1px solid var(--rule);
+    }
+    .hero-trust .trust-cell:first-child { padding-left: 0; }
+    .hero-trust .trust-cell:last-child { border-right: none; padding-right: 0; }
+    .hero-trust .trust-val { color: var(--espresso-deep); font-size: clamp(22px, 1.7vw, 28px); }
+    .hero-actions .btn { padding: 14px 20px; white-space: nowrap; }
+    .hero-trust { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); }
+    .hero-trust .trust-val { white-space: nowrap; }
+    .hero-trust .trust-lbl { color: var(--muted); letter-spacing: 0.08em; font-size: 11px; }
     /* ZERO text, ZERO boxes, ZERO overlays over the Little White Chapel */
     .hero-panorama {
       width: 100%;
-      aspect-ratio: 16 / 9;
-      max-height: 700px;
+      height: 100%;
       overflow: hidden;
       background: var(--linen);
     }
@@ -237,7 +266,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 36%;
+      object-position: center 45%;
     }
     .trust-band {
       background: var(--espresso-deep);
@@ -446,7 +475,9 @@
       grid-column: span 4;
       aspect-ratio: 4 / 3;
     }
-    .mosaic-tile.span-wide { grid-column: span 6; aspect-ratio: 16 / 10; }
+    .mosaic-tile.span-third { grid-column: span 4; }
+    .mosaic-tile.span-quarter { grid-column: span 3; }
+    .mosaic-tile.span-half { grid-column: span 6; }
     .mosaic-tile img {
       width: 100%;
       height: 100%;
@@ -490,7 +521,6 @@
       grid-template-columns: 1fr 1fr;
       gap: 16px;
     }
-    .cabin-duo figure:nth-child(2) { margin-top: 36px; }
     .cabin-duo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
     .cabin-duo figcaption {
       font-size: 12px;
@@ -699,6 +729,13 @@
       outline: none;
     }
     .field-row input:focus, .field-row select:focus { border-color: var(--olive); background: #FFFFFF; }
+    .field-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+    .field-pair .field-row { min-width: 0; }
     .form-note { font-size: 13px; color: var(--muted); margin-top: 12px; text-align: center; }
     .form-success {
       display: none;
@@ -791,10 +828,17 @@
     .video-body { padding: 26px 28px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
 
     /* Responsive */
+    @media (max-width: 560px) {
+      .field-pair { grid-template-columns: 1fr; gap: 0; }
+    }
+    /* Responsive */
     @media (max-width: 1080px) {
       .nav-links, .header-phone, .header-cta { display: none; }
       .hamburger { display: inline-flex; }
       .trust-grid { grid-template-columns: 1fr 1fr; }
+      .hero-split { grid-template-columns: 1fr; height: auto; gap: 28px; }
+      .hero-copy { padding-right: 0; }
+      .hero-panorama { height: auto; aspect-ratio: 16 / 10; }
       .trust-cell { border-bottom: 1px solid var(--rule-light); }
       .space-stage, .cabins-grid, .films-layout, .brochure-layout { grid-template-columns: 1fr; }
       .space-strip { grid-template-columns: 1fr 1fr; }
@@ -803,14 +847,13 @@
       .header-inner { height: 70px; }
       .brand img { height: 34px; }
       .brand-text .name { font-size: 20px; }
-      .hero-panorama { aspect-ratio: 4 / 3; }
+      .hero-panorama { aspect-ratio: 4 / 3; height: auto; }
       .trust-grid { grid-template-columns: 1fr; }
       .trust-cell { border-right: none; padding: 18px 0 !important; }
       .space-strip { grid-template-columns: 1fr; }
       .mosaic-grid { grid-template-columns: 1fr; gap: 12px; }
-      .mosaic-tile, .mosaic-tile.span-wide { grid-column: span 1; aspect-ratio: 4 / 3; }
+      .mosaic-tile, .mosaic-tile.span-third, .mosaic-tile.span-half, .mosaic-tile.span-quarter { grid-column: span 1; aspect-ratio: 4 / 3; }
       .cabin-duo, .cabin-index { grid-template-columns: 1fr; }
-      .cabin-duo figure:nth-child(2) { margin-top: 0; }
       .film-feature { min-height: 300px; }
       .contact-row { flex-direction: column; gap: 4px; }
     }
@@ -861,30 +904,26 @@
   </div>
 
   <main>
-    <!-- HERO: Centered Estate Masthead ABOVE 100% Unobstructed Little White Chapel Panorama -->
+    <!-- HERO: 44 / 56 Split, Copy + Trust Facts Left, 100% Unobstructed Little White Chapel Right -->
     <section class="estate-hero" aria-label="Hero">
-      <div class="container">
-        <div class="masthead">
-          <div class="eyebrow">14 Wooded Acres · College Station, Texas · Family Owned for 25 Years</div>
+      <div class="container hero-split">
+        <div class="hero-copy">
+          <div class="eyebrow">14 Wooded Acres · College Station, Texas</div>
           <h1>A Little White Chapel in the Woods, Built for Your <em>Whole Wedding Weekend</em></h1>
-          <p class="masthead-sub">Gather 12 to 250 guests across our iconic little white chapel, covered pavilion, climate-controlled reception hall, and eight overnight cabins.</p>
-          <div class="masthead-actions">
+          <p class="hero-sub">Gather 12 to 250 guests across our iconic little white chapel, covered pavilion, climate-controlled reception hall, and eight overnight cabins.</p>
+          <div class="hero-actions">
             <a href="#brochure" data-scroll="brochure" class="btn btn-olive">Download Wedding Brochure</a>
             <a href="#spaces" data-scroll="spaces" class="btn btn-outline">Explore the Spaces</a>
           </div>
-        </div>
-        <div class="hero-panorama">
-          <img src="./photos/01-grounds-aerial-chapel-pond.jpg" alt="Unobstructed aerial view of the Little White Chapel, pond with fountain, windmill, and wooded grounds at 7F Lodge" />
-        </div>
-      </div>
-      <div class="trust-band">
-        <div class="container">
-          <div class="trust-grid">
+          <div class="hero-trust" aria-label="7F Lodge at a glance">
             <div class="trust-cell"><div class="trust-val">25 Years</div><div class="trust-lbl">Family-Owned Estate</div></div>
             <div class="trust-cell"><div class="trust-val">12 to 250</div><div class="trust-lbl">Seated Wedding Guests</div></div>
             <div class="trust-cell"><div class="trust-val">All-Inclusive</div><div class="trust-lbl">Curated Packages</div></div>
             <div class="trust-cell"><div class="trust-val">8 Cabins</div><div class="trust-lbl">On-Site Overnight Stays</div></div>
           </div>
+        </div>
+        <div class="hero-panorama">
+          <img src="./photos/01-grounds-aerial-chapel-pond.jpg" alt="Unobstructed aerial view of the Little White Chapel, pond with fountain, windmill, and wooded grounds at 7F Lodge" />
         </div>
       </div>
     </section>
@@ -934,7 +973,7 @@
             <div><strong>Indoor Reception</strong><span>Climate-controlled</span></div>
           </button>
           <button type="button" class="strip-btn" data-space="3">
-            <img src="./photos/04-couple-chapel-steps-veil.jpg" alt="Bridal Cottage" />
+            <img src="./photos/17-bridal-cottage-interior.jpg" alt="Bridal Cottage" />
             <div><strong>Bridal Cottage</strong><span>All-inclusive ease</span></div>
           </button>
         </div>
@@ -1069,17 +1108,29 @@
                 <label for="fName">Your Full Name</label>
                 <input id="fName" type="text" placeholder="Hannah &amp; Colton" required />
               </div>
-              <div class="field-row">
-                <label for="fEmail">Email Address</label>
-                <input id="fEmail" type="email" placeholder="couple@email.com" required />
+              <div class="field-pair">
+                <div class="field-row">
+                  <label for="fEmail">Email Address</label>
+                  <input id="fEmail" type="email" placeholder="couple@email.com" required />
+                </div>
+                <div class="field-row">
+                  <label for="fPhone">Phone Number</label>
+                  <input id="fPhone" type="tel" placeholder="(979) 555-0199" required />
+                </div>
               </div>
-              <div class="field-row">
-                <label for="fGuests">Estimated Guest Count</label>
-                <select id="fGuests">
+              <div class="field-pair">
+                <div class="field-row">
+                  <label for="fDate">Target Wedding Date</label>
+                  <input id="fDate" type="text" placeholder="Month and Year" />
+                </div>
+                <div class="field-row">
+                  <label for="fGuests">Estimated Guest Count</label>
+                  <select id="fGuests">
                   <option>Elopement / Intimate (12 to 40 guests)</option>
                   <option selected>Classic Celebration (50 to 150 guests)</option>
                   <option>Full Chapel Celebration (150 to 250 guests)</option>
-                </select>
+                  </select>
+                </div>
               </div>
               <div class="field-row">
                 <label for="fSource">How Did You Find Us?</label>
@@ -1193,7 +1244,7 @@
         specs: [["Comfort", "Full heating & air conditioning"], ["Details", "Exposed wood beams & chandeliers"], ["Flexibility", "Seamless backup or primary reception hall"]]
       },
       {
-        img: "photos/04-couple-chapel-steps-veil.jpg",
+        img: "photos/17-bridal-cottage-interior.jpg",
         kicker: "Getting Ready & All-Inclusive Ease",
         title: "Bridal Cottage & All-Inclusive Packages",
         desc: "Start the morning relaxed in the Bridal Cottage with an experienced family team and curated decor closet so you focus on celebrating, not logistics.",
@@ -1245,10 +1296,20 @@
     let filteredPhotos = PHOTOS.slice();
     let lbIndex = 0;
     const grid = document.getElementById('galleryGrid');
+    // Every gallery row fills the full width: 4 equal columns for All, and filtered
+    // views close their last row with equal wider tiles instead of leaving a ragged edge.
+    function gallerySpanClass(cat, idx, total) {
+      if (cat === 'all') return 'span-quarter';
+      if (total % 4 === 0) return 'span-quarter';
+      if (total % 3 === 0) return 'span-third';
+      if (total === 5) return idx < 3 ? 'span-third' : 'span-half';
+      if (total % 2 === 0) return 'span-half';
+      return '';
+    }
     function renderGallery(cat) {
       filteredPhotos = cat === 'all' ? PHOTOS.slice() : PHOTOS.filter(p => p.cat === cat);
       grid.innerHTML = filteredPhotos.map((p, idx) => {
-        const spanClass = (cat === 'all' && p.span === 'wide') ? 'span-wide' : '';
+        const spanClass = gallerySpanClass(cat, idx, filteredPhotos.length);
         return '<button type="button" class="mosaic-tile ' + spanClass + '" data-idx="' + idx + '" aria-label="View ' + p.title + '">'
           + '<img src="./' + p.file + '" alt="' + p.caption + '" />'
           + '<span class="mosaic-overlay"><strong>' + p.title + '</strong><span>' + p.caption + '</span></span>'
