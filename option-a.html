@@ -3,32 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>7F Lodge &amp; Events · Romantic Editorial · College Station, Texas</title>
+  <title>7F Lodge &amp; Events · Editorial Estate · College Station, Texas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --olive: #62683E;
-      --olive-deep: #4E5534;
-      --olive-hover: #525833;
-      --cream: #F7F3E9;
-      --linen: #EFE8DA;
-      --sage: #A4AC91;
-      --sage-mist: #E4E7DC;
-      --rose: #C78F88;
-      --rose-soft: #F4E8E6;
-      --rose-light: #E2B3AC;
-      --espresso: #493729;
-      --espresso-deep: #3B2C21;
-      --muted: #6E5B4C;
-      --border: rgba(73, 55, 41, 0.14);
-      --border-rose: rgba(199, 143, 136, 0.36);
-      --radius-img: 12px;
-      --radius-btn: 6px;
+      --olive: #565E36;
+      --olive-deep: #434A29;
+      --olive-hover: #474E2B;
+      --cream: #F6F2E8;
+      --linen: #ECE5D6;
+      --sage: #939B7E;
+      --sage-mist: #E3E6DA;
+      --brass: #B5905B;
+      --brass-soft: #EFE7D8;
+      --brass-light: #D6B889;
+      --espresso: #3B2B1F;
+      --espresso-deep: #2C1F16;
+      --muted: #655344;
+      --border: rgba(59, 43, 31, 0.15);
+      --border-brass: rgba(181, 144, 91, 0.36);
+      --radius-img: 8px;
+      --radius-btn: 5px;
       --container: 1400px;
-      --shadow-soft: 0 18px 46px rgba(59, 44, 33, 0.10);
-      --shadow-hover: 0 24px 56px rgba(59, 44, 33, 0.16);
+      --shadow-soft: 0 16px 40px rgba(44, 31, 22, 0.11);
+      --shadow-hover: 0 22px 52px rgba(44, 31, 22, 0.17);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -133,12 +133,12 @@
       content: "";
       width: 24px;
       height: 1px;
-      background: var(--rose);
+      background: var(--brass);
       display: inline-block;
     }
-    .kicker-light { color: var(--rose-light); }
-    .kicker-light::before { background: var(--rose-light); }
-    .flourish-svg { width: 148px; height: 20px; color: var(--rose); display: block; }
+    .kicker-light { color: var(--brass-light); }
+    .kicker-light::before { background: var(--brass-light); }
+    .flourish-svg { width: 148px; height: 20px; color: var(--brass); display: block; }
 
     /* Header */
     .site-header {
@@ -232,65 +232,62 @@
     }
     .drawer-foot { font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 12px; }
 
-    /* Option A Hero: Unobstructed Chapel Panorama + Deep Espresso Editorial Ribbon (all above the fold!) */
+    /* Option A Hero: Deep Timber Espresso Estate Spread + 3:2 Unobstructed Chapel Frame (All Above the Fold!) */
     .hero-wrap {
-      background: var(--cream);
-      padding: 18px 0 0;
+      background: var(--espresso-deep);
+      color: var(--cream);
+      padding: clamp(28px, 3.4vw, 48px) 0 clamp(36px, 4vw, 56px);
+      border-bottom: 2px solid rgba(181, 144, 91, 0.38);
+    }
+    .hero-estate-grid {
+      display: grid;
+      grid-template-columns: 1.16fr 0.84fr;
+      gap: clamp(28px, 3.8vw, 56px);
+      align-items: center;
     }
     .hero-photo-frame {
       position: relative;
-      border-radius: 14px;
+      border-radius: var(--radius-img);
       overflow: hidden;
-      height: clamp(330px, 47vh, 475px);
-      box-shadow: var(--shadow-soft);
-      border: 1px solid var(--border-rose);
-      background: var(--linen);
+      aspect-ratio: 3 / 2;
+      width: 100%;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(214, 184, 137, 0.36);
+      background: #201610;
     }
     .hero-photo-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 44%;
+      object-position: center 46%;
       display: block;
       transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .hero-photo-frame:hover img { transform: scale(1.022); }
-
-    .hero-ribbon {
-      margin-top: 18px;
-      background: var(--espresso-deep);
-      color: var(--cream);
-      padding: clamp(26px, 3.2vw, 40px) 0;
-      border-top: 2px solid rgba(199, 143, 136, 0.42);
-    }
-    .hero-ribbon-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: clamp(24px, 3.5vw, 56px);
-      align-items: center;
-    }
+    .hero-copy-col { display: flex; flex-direction: column; align-items: flex-start; }
     .hero-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(36px, 3.6vw, 56px);
+      font-size: clamp(34px, 3.3vw, 52px);
       font-weight: 500;
       line-height: 1.07;
-      margin: 10px 0 14px;
+      margin: 12px 0 16px;
       color: var(--cream);
     }
-    .hero-title em { font-style: italic; color: var(--rose-light); font-weight: 400; }
+    .hero-title em { font-style: italic; color: var(--brass-light); font-weight: 400; }
     .hero-sub {
-      color: rgba(247, 243, 233, 0.84);
+      color: rgba(246, 242, 232, 0.84);
       font-size: 16px;
-      max-width: 60ch;
-      margin-bottom: 20px;
+      max-width: 50ch;
+      margin-bottom: 24px;
     }
-    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 28px; }
     .hero-stats {
+      width: 100%;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
-      padding-left: 28px;
-      border-left: 1px solid rgba(199, 143, 136, 0.32);
+      padding-top: 22px;
+      border-top: 1px solid rgba(214, 184, 137, 0.28);
     }
     .hero-stat-num {
       font-family: 'Cormorant Garamond', Georgia, serif;
@@ -303,7 +300,7 @@
       font-size: 12px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--rose-light);
+      color: var(--brass-light);
       margin-top: 4px;
       font-weight: 600;
     }
@@ -340,7 +337,7 @@
     }
     .band-espresso .section-title, .band-olive .section-title { color: var(--cream); }
     .section-title em { font-style: italic; color: var(--olive); }
-    .band-espresso .section-title em, .band-olive .section-title em { color: var(--rose-light); }
+    .band-espresso .section-title em, .band-olive .section-title em { color: var(--brass-light); }
     .section-lead { max-width: 52ch; color: var(--muted); font-size: 16px; }
     .band-espresso .section-lead, .band-olive .section-lead { color: rgba(247, 243, 233, 0.82); }
 
@@ -368,7 +365,7 @@
     }
     .weekend-step:hover {
       background: var(--cream);
-      border-color: var(--rose);
+      border-color: var(--brass);
       transform: translateX(3px);
     }
     .weekend-step.active {
@@ -381,7 +378,7 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 24px;
       font-weight: 600;
-      color: var(--rose);
+      color: var(--brass);
       line-height: 1;
       padding-top: 2px;
     }
@@ -405,7 +402,7 @@
       background: var(--cream);
       border-radius: 14px;
       overflow: hidden;
-      border: 1px solid var(--border-rose);
+      border: 1px solid var(--border-brass);
       box-shadow: var(--shadow-soft);
       display: flex;
       flex-direction: column;
@@ -436,9 +433,9 @@
       align-self: flex-start;
       padding: 5px 12px;
       border-radius: 999px;
-      background: var(--rose-soft);
+      background: var(--brass-soft);
       color: var(--espresso-deep);
-      border: 1px solid var(--border-rose);
+      border: 1px solid var(--border-brass);
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.12em;
@@ -468,7 +465,7 @@
       width: 8px;
       height: 8px;
       border-radius: 999px;
-      background: var(--rose);
+      background: var(--brass);
       flex-shrink: 0;
     }
 
@@ -481,14 +478,16 @@
       margin-bottom: 64px;
     }
     .arch-frame {
-      border-radius: 999px 999px 14px 14px;
+      border-radius: var(--radius-img);
       overflow: hidden;
-      aspect-ratio: 4 / 5;
-      max-height: 600px;
+      aspect-ratio: 3 / 4;
+      max-height: 620px;
       width: 100%;
+      max-width: 465px;
+      justify-self: center;
       box-shadow: var(--shadow-soft);
       border: 6px solid var(--linen);
-      outline: 1px solid var(--border-rose);
+      outline: 1px solid var(--border-brass);
       background: var(--linen);
     }
     .arch-frame img {
@@ -551,7 +550,7 @@
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--rose);
+      color: var(--brass);
       margin-bottom: 6px;
     }
     .space-card h4 {
@@ -564,30 +563,38 @@
     }
     .space-card p { color: var(--muted); font-size: 15px; }
 
-    /* Full-Bleed Cinematic Atmosphere Interlude */
+    /* Framed Architectural Atmosphere Interlude (Capped to 1400px grid, 3:2 native ratio) */
     .cinematic-break {
       position: relative;
-      height: clamp(380px, 54vh, 560px);
       width: 100%;
-      overflow: hidden;
       background: var(--espresso-deep);
+      padding: clamp(56px, 6vw, 88px) 0;
+      border-top: 1px solid rgba(214, 184, 137, 0.22);
+      border-bottom: 1px solid rgba(214, 184, 137, 0.22);
     }
-    .cinematic-break img {
+    .cinematic-spread {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: clamp(28px, 4vw, 56px);
+      align-items: center;
+    }
+    .cinematic-media {
+      border-radius: var(--radius-img);
+      overflow: hidden;
+      aspect-ratio: 3 / 2;
+      width: 100%;
+      border: 1px solid rgba(214, 184, 137, 0.36);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.36);
+      background: #201610;
+    }
+    .cinematic-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 32%;
+      object-position: center 34%;
       display: block;
     }
-    .cinematic-vignette {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(42, 30, 22, 0.84) 0%, rgba(42, 30, 22, 0.28) 38%, rgba(42, 30, 22, 0.0) 70%);
-      display: flex;
-      align-items: flex-end;
-      padding: clamp(28px, 4vw, 54px) 0;
-    }
-    .cinematic-quote-wrap { max-width: 740px; }
+    .cinematic-quote-wrap { max-width: 520px; }
     .cinematic-quote {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
@@ -601,7 +608,7 @@
       font-size: 12px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--rose-light);
+      color: var(--brass-light);
       font-weight: 600;
     }
 
@@ -633,8 +640,8 @@
     }
     .gallery-item {
       position: relative;
-      aspect-ratio: 4 / 3;
-      border-radius: 10px;
+      aspect-ratio: 3 / 2;
+      border-radius: var(--radius-img);
       overflow: hidden;
       cursor: pointer;
       border: 1px solid rgba(73, 55, 41, 0.12);
@@ -691,7 +698,7 @@
     }
     .cabin-btn:hover {
       background: rgba(247, 243, 233, 0.12);
-      border-color: var(--rose-light);
+      border-color: var(--brass-light);
     }
     .cabin-btn.active {
       background: var(--cream);
@@ -703,7 +710,7 @@
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.14em;
-      color: var(--rose-light);
+      color: var(--brass-light);
       display: block;
       margin-bottom: 4px;
     }
@@ -749,7 +756,7 @@
       padding: 4px 12px;
       border-radius: 999px;
       background: rgba(199, 143, 136, 0.2);
-      color: var(--rose-light);
+      color: var(--brass-light);
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.12em;
@@ -807,7 +814,7 @@
     }
     .video-card:hover {
       transform: translateY(-4px);
-      border-color: var(--rose-light);
+      border-color: var(--brass-light);
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.24);
     }
     .video-thumb {
@@ -864,7 +871,7 @@
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--rose-light);
+      color: var(--brass-light);
       margin-bottom: 6px;
     }
     .video-title {
@@ -902,8 +909,8 @@
     .form-card {
       background: #FCF9F2;
       border-radius: 14px;
-      border: 1px solid var(--border-rose);
-      border-top: 4px solid var(--rose);
+      border: 1px solid var(--border-brass);
+      border-top: 4px solid var(--brass);
       padding: clamp(26px, 3.5vw, 40px);
       box-shadow: var(--shadow-soft);
     }
@@ -987,7 +994,7 @@
     .footer-brand img { height: 42px; width: auto; }
     .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
     .footer-links a { color: rgba(247, 243, 233, 0.82); text-decoration: none; font-size: 14px; }
-    .footer-links a:hover { color: var(--rose-light); }
+    .footer-links a:hover { color: var(--brass-light); }
     .footer-bottom {
       margin-top: 28px;
       padding-top: 20px;
@@ -1011,7 +1018,7 @@
       background: rgba(59, 44, 33, 0.94);
       backdrop-filter: blur(12px);
       color: var(--cream);
-      border: 1px solid rgba(199, 143, 136, 0.42);
+      border: 1px solid rgba(181, 144, 91, 0.42);
       border-radius: 999px;
       padding: 10px 12px 10px 22px;
       display: flex;
@@ -1046,7 +1053,7 @@
       width: 100%;
       overflow: hidden;
       box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
-      border: 1px solid var(--border-rose);
+      border: 1px solid var(--border-brass);
     }
     .modal-top {
       display: flex;
@@ -1095,16 +1102,16 @@
     @media (max-width: 1080px) {
       .main-nav, .header-phone { display: none; }
       .hamburger { display: inline-flex; }
-      .hero-ribbon-grid, .weekend-grid, .chapel-spread, .cabins-explorer, .brochure-grid {
+      .hero-estate-grid, .cinematic-spread, .weekend-grid, .chapel-spread, .cabins-explorer, .brochure-grid {
         grid-template-columns: 1fr;
       }
-      .hero-stats { padding-left: 0; border-left: none; padding-top: 18px; border-top: 1px solid rgba(199, 143, 136, 0.28); }
+      .hero-stats { padding-left: 0; border-left: none; padding-top: 18px; border-top: 1px solid rgba(181, 144, 91, 0.28); }
       .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 720px) {
       .header-actions .btn { display: none; }
-      .hero-photo-frame { height: 280px; }
+      .hero-photo-frame { aspect-ratio: 3 / 2; }
       .hero-stats { grid-template-columns: 1fr; gap: 14px; }
       .spaces-duo, .cabin-list, .video-grid, .form-grid { grid-template-columns: 1fr; }
       .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -1163,38 +1170,36 @@
   </div>
 
   <main id="top">
-    <section class="hero-wrap textured" aria-label="Hero">
+    <section class="hero-wrap textured textured-dark" aria-label="Hero">
       <div class="container">
-        <div class="hero-photo-frame">
-          <img src="photos/08-flagstone-aisle-chapel.jpg" alt="The Little White Chapel at the end of the flagstone aisle framed by floral benches at 7F Lodge" />
-        </div>
-      </div>
-      <div class="hero-ribbon textured textured-dark">
-        <div class="container hero-ribbon-grid">
-          <div>
+        <div class="hero-estate-grid">
+          <div class="hero-photo-frame">
+            <img src="photos/08-flagstone-aisle-chapel.jpg" alt="The Little White Chapel at 7F Lodge viewed down the flagstone aisle with white ceremony benches and East Texas pines" />
+          </div>
+          <div class="hero-copy-col">
             <span class="kicker kicker-light">College Station, Texas · 14 Wooded Acres · Family Owned 25 Years</span>
             <h1 class="hero-title">A Little White Chapel in the Woods, Built for <em>Your Whole Wedding Weekend.</em></h1>
-            <p class="hero-sub">Celebrate with 12 to 250 guests across our iconic little white chapel, covered flagstone patio, climate-controlled reception hall, Bridal Cottage, and eight private overnight cabins.</p>
+            <p class="hero-sub">Celebrate with 12 to 250 guests across our iconic little white chapel, covered flagstone patio, wood-beamed reception hall, Bridal Cottage, and eight private overnight cabins.</p>
             <div class="hero-cta-row">
               <a class="btn btn-olive" href="#brochure">Download Wedding Brochure</a>
               <a class="btn btn-outline-light" href="#weekend">Explore the Weekend</a>
             </div>
-          </div>
-          <div class="hero-stats">
-            <div>
-              <div class="hero-stat-num">12 to 250</div>
-              <div class="hero-stat-lbl">Seated Guests</div>
-              <div class="hero-stat-desc">Intimate elopements to full chapel celebrations</div>
-            </div>
-            <div>
-              <div class="hero-stat-num">8 Cabins</div>
-              <div class="hero-stat-lbl">Stay On Site</div>
-              <div class="hero-stat-desc">Private themed B&amp;B stays steps from the aisle</div>
-            </div>
-            <div>
-              <div class="hero-stat-num">25 Years</div>
-              <div class="hero-stat-lbl">Family Owned</div>
-              <div class="hero-stat-desc">Warm Texas hospitality minutes from Texas A&amp;M</div>
+            <div class="hero-stats">
+              <div>
+                <div class="hero-stat-num">12 to 250</div>
+                <div class="hero-stat-lbl">Seated Guests</div>
+                <div class="hero-stat-desc">Intimate elopements to full chapel celebrations</div>
+              </div>
+              <div>
+                <div class="hero-stat-num">8 Cabins</div>
+                <div class="hero-stat-lbl">Stay On Site</div>
+                <div class="hero-stat-desc">Handcrafted B&amp;B stays steps from the aisle</div>
+              </div>
+              <div>
+                <div class="hero-stat-num">25 Years</div>
+                <div class="hero-stat-lbl">Family Owned</div>
+                <div class="hero-stat-desc">Warm Texas hospitality near Texas A&amp;M</div>
+              </div>
             </div>
           </div>
         </div>
@@ -1305,13 +1310,17 @@
       </div>
     </section>
 
-    <section class="cinematic-break" aria-label="Real couple reflection">
-      <img src="photos/07-recessional-golden-hour.jpg" alt="Newlyweds celebrating down the aisle in golden hour Texas light with the chapel behind them" />
-      <div class="cinematic-vignette">
-        <div class="container">
-          <div class="cinematic-quote-wrap" data-reveal>
+    <section class="cinematic-break textured textured-dark" aria-label="Real couple reflection">
+      <div class="container">
+        <div class="cinematic-spread" data-reveal>
+          <div class="cinematic-media">
+            <img src="photos/07-recessional-golden-hour.jpg" alt="Newlyweds celebrating down the aisle in golden hour Texas light with the chapel behind them" />
+          </div>
+          <div class="cinematic-quote-wrap">
+            <span class="kicker kicker-light" style="margin-bottom:14px;">Golden Hour on the Flagstone Aisle</span>
             <p class="cinematic-quote">"The moment we walked out of the chapel under the trees, time slowed down. Every single guest felt like they were on a weekend getaway."</p>
-            <div class="cinematic-attr">Real 7F Lodge Couple · College Station, Texas</div>
+            <div class="cinematic-attr" style="margin-bottom:24px;">Real 7F Lodge Couple · College Station, Texas</div>
+            <a class="btn btn-outline-light" href="#brochure">Request Pricing &amp; Dates</a>
           </div>
         </div>
       </div>
@@ -1530,7 +1539,7 @@
           <span class="stage-pill" id="vmBadge" style="align-self:center;">Film</span>
           <h3 class="serif" id="vmHeadline" style="font-size:32px;font-weight:500;"></h3>
           <p id="vmSummary" style="max-width:52ch;font-size:15px;color:rgba(247,243,233,0.9);"></p>
-          <div style="font-size:12.5px;color:var(--rose-light);letter-spacing:0.06em;">On-Site Player · Self-hosted on 7flodge.com so couples stay right here to request the brochure.</div>
+          <div style="font-size:12.5px;color:var(--brass-light);letter-spacing:0.06em;">On-Site Player · Self-hosted on 7flodge.com so couples stay right here to request the brochure.</div>
         </div>
       </div>
       <div class="modal-foot">
@@ -1541,9 +1550,9 @@
   </div>
 
   <script>
-    const PHOTOS = [{"id":1,"file":"photos/01-grounds-aerial-chapel-pond.jpg","cat":"cabins","title":"14 Wooded Acres","caption":"Aerial view of the little white chapel, pond with fountain, windmill, and ceremony lawn"},{"id":2,"file":"photos/02-little-white-chapel-portrait.jpg","cat":"chapel","title":"The Little White Chapel","caption":"Signature chapel facade framed with a floral arch and white ceremony benches"},{"id":3,"file":"photos/03-chapel-ceremony-kiss.jpg","cat":"chapel","title":"Ceremony at the Doors","caption":"Outdoor chapel ceremony overlooking the pond and wooded grounds"},{"id":4,"file":"photos/04-couple-chapel-steps-veil.jpg","cat":"couples","title":"Chapel Steps Portrait","caption":"Veil flowing on the chapel steps under a fresh floral garland"},{"id":5,"file":"photos/05-bethany-darren-chapel-side.jpg","cat":"couples","title":"Evening Glow","caption":"Couple portrait beside the lit windows of the little white chapel"},{"id":6,"file":"photos/06-recessional-confetti.jpg","cat":"couples","title":"Flagstone Recessional","caption":"Newlyweds walking down the flagstone aisle under a shower of confetti"},{"id":7,"file":"photos/07-recessional-golden-hour.jpg","cat":"couples","title":"Golden Hour Celebration","caption":"Late afternoon Texas light behind the chapel as guests cheer"},{"id":8,"file":"photos/08-flagstone-aisle-chapel.jpg","cat":"chapel","title":"The Flagstone Aisle","caption":"Ceremony benches lined with florals leading up to the chapel"},{"id":9,"file":"photos/09-indoor-reception-room.jpg","cat":"receptions","title":"Indoor Reception Hall","caption":"Climate-controlled indoor reception space with wood beams and chandeliers"},{"id":10,"file":"photos/10-outdoor-reception-tablescape.jpg","cat":"receptions","title":"Patio Under Market Lights","caption":"Long reception dining table on the flagstone patio beneath string lights"},{"id":11,"file":"photos/11-sweetheart-tablescape-detail.jpg","cat":"receptions","title":"Reception Tablescape","caption":"Blush runner, gold chargers, taper candles, and timeless dining details"},{"id":12,"file":"photos/12-mr-mrs-cake.jpg","cat":"receptions","title":"Sweet Celebration Details","caption":"Two-tier wedding cake styled on natural wood alongside bridal florals"},{"id":13,"file":"photos/13-vintage-ford-truck-boots.jpg","cat":"couples","title":"Texas Estate Character","caption":"Bridal portrait with the venue's vintage turquoise Ford truck"},{"id":14,"file":"photos/14-the-barn-cabin-tub.jpg","cat":"cabins","title":"The Barn cabin","caption":"Inside The Barn cabin: reclaimed wood walls, curtained soaking tub, and cozy bookshelves"},{"id":15,"file":"photos/15-hill-country-lodge-cabin.jpg","cat":"cabins","title":"Hill Country Lodge Cabin","caption":"Warm Texas cabin retreat with handcrafted twig bed and tin ceiling"},{"id":16,"file":"photos/16-batts-ferry-cabin-tub.jpg","cat":"cabins","title":"Batt's Ferry Log Cabin","caption":"Knotty pine log cabin corner soaking tub designed for a quiet weekend stay"}];
+    const PHOTOS = [{"id":1,"file":"photos/01-grounds-aerial-chapel-pond.jpg","cat":"cabins","title":"14 Wooded Acres","caption":"Aerial view of the little white chapel, pond with fountain, windmill, and ceremony lawn"},{"id":2,"file":"photos/17-bridal-cottage-interior.jpg","cat":"receptions","title":"The Bridal Cottage","caption":"Wood-paneled bridal suite lounge with warm natural light for relaxed wedding morning prep"},{"id":3,"file":"photos/03-chapel-ceremony-kiss.jpg","cat":"chapel","title":"Ceremony at the Doors","caption":"Outdoor chapel ceremony overlooking the pond and wooded grounds"},{"id":4,"file":"photos/04-couple-chapel-steps-veil.jpg","cat":"couples","title":"Chapel Steps Portrait","caption":"Veil flowing on the chapel steps under a fresh floral garland"},{"id":5,"file":"photos/18-france-cabin.jpg","cat":"cabins","title":"France Cabin","caption":"Vaulted timber ceiling, canopy bed, and private soaking tub in one of eight themed cabins"},{"id":6,"file":"photos/06-recessional-confetti.jpg","cat":"couples","title":"Flagstone Recessional","caption":"Newlyweds walking down the flagstone aisle under a shower of confetti"},{"id":7,"file":"photos/07-recessional-golden-hour.jpg","cat":"couples","title":"Golden Hour Celebration","caption":"Late afternoon Texas light behind the chapel as guests cheer"},{"id":8,"file":"photos/08-flagstone-aisle-chapel.jpg","cat":"chapel","title":"The Flagstone Aisle","caption":"Ceremony benches lined with florals leading up to the chapel"},{"id":9,"file":"photos/09-indoor-reception-room.jpg","cat":"receptions","title":"Indoor Reception Hall","caption":"Climate-controlled indoor reception space with wood beams and chandeliers"},{"id":10,"file":"photos/10-outdoor-reception-tablescape.jpg","cat":"receptions","title":"Patio Under Market Lights","caption":"Long reception dining table on the flagstone patio beneath string lights"},{"id":11,"file":"photos/11-sweetheart-tablescape-detail.jpg","cat":"receptions","title":"Reception Tablescape","caption":"Blush runner, gold chargers, taper candles, and timeless dining details"},{"id":12,"file":"photos/12-mr-mrs-cake.jpg","cat":"receptions","title":"Sweet Celebration Details","caption":"Two-tier wedding cake styled on natural wood alongside bridal florals"},{"id":13,"file":"photos/13-vintage-ford-truck-boots.jpg","cat":"couples","title":"Texas Estate Character","caption":"Bridal portrait with the venue's vintage turquoise Ford truck"},{"id":14,"file":"photos/14-the-barn-cabin-tub.jpg","cat":"cabins","title":"The Barn cabin","caption":"Inside The Barn cabin: reclaimed wood walls, curtained soaking tub, and cozy bookshelves"},{"id":15,"file":"photos/15-hill-country-lodge-cabin.jpg","cat":"cabins","title":"Hill Country Lodge Cabin","caption":"Warm Texas cabin retreat with handcrafted twig bed and tin ceiling"},{"id":16,"file":"photos/16-batts-ferry-cabin-tub.jpg","cat":"cabins","title":"Batt's Ferry Log Cabin","caption":"Knotty pine log cabin corner soaking tub designed for a quiet weekend stay"}];
     const WEEKEND = [{"id":"friday","step":"01","time":"Friday Evening","label":"Arrive & Settle Into the Cabins","title":"Unpack Once, Breathe Out, and Welcome Your Favorite People","copy":"Your wedding party and closest family check into eight private themed cabins tucked among 14 wooded acres. Pour a glass on the porch, walk the grounds at dusk, and let the weekend begin without rushing across town.","note":"Your wedding party never has to leave the property.","photo":"photos/15-hill-country-lodge-cabin.jpg","photoAlt":"Hill Country Lodge overnight cabin interior at 7F Lodge","caption":"Hill Country Lodge Cabin · One of 8 private overnight B&B cabins on property"},{"id":"saturday","step":"02","time":"Saturday Morning","label":"Unhurried Prep in the Bridal Cottage","title":"Soft Morning Light, Coffee, and Quiet Laughter Together","copy":"Step into the Bridal Cottage, our wood-paneled Sunday House lounge filled with vintage upholstered seating and warm natural light. Hair, makeup, and morning toasts unfold steps from the ceremony aisle.","note":"Dedicated private prep suite reserved exclusively for your day.","photo":"photos/17-bridal-cottage-interior.jpg","photoAlt":"Inside the Bridal Cottage Sunday House lounge at 7F Lodge","caption":"The Bridal Cottage · Wood-paneled lounge with vintage seating and French doors"},{"id":"golden","step":"03","time":"Golden Hour","label":"Vows at the Little White Chapel","title":"Walk the Flagstone Aisle Under Towering Texas Trees","copy":"Guests gather on white benches overlooking the pond and fountain as you exchange vows beneath the floral arch of our iconic little white chapel. Every photograph feels luminous, intimate, and unmistakably yours.","note":"Seating for 12 to 250 guests with effortless flow to cocktail hour.","photo":"photos/03-chapel-ceremony-kiss.jpg","photoAlt":"Bride and groom kissing at the doors of the Little White Chapel during ceremony","caption":"The Little White Chapel · Iconic ceremony doors framed by fresh florals"},{"id":"stars","step":"04","time":"Under the Stars","label":"Dinner & Dancing on the Flagstone Patio","title":"Long Tables, Warm Market Lights, and an Easy Stroll Home","copy":"Dine beneath glowing string lights on the flagstone patio or inside our climate-controlled reception hall with wood beams and chandeliers. When the last song fades, your honeymoon cabin is just a quiet walk away.","note":"Indoor and outdoor reception spaces included for every season.","photo":"photos/10-outdoor-reception-tablescape.jpg","photoAlt":"Outdoor wedding reception table on the flagstone patio under string lights","caption":"Flagstone Patio · Candlelit dining beneath warm market lights"}];
-    const CABINS = [{"num":"01","name":"The Barn cabin","vibe":"Rustic Romantic · Honeymoon Favorite","summary":"Reclaimed wood walls, a curtained soaking tub, cozy bookshelves, and a private porch overlooking the wooded grounds.","details":["Curtained deep soaking tub","Reclaimed timber interiors","Private wooded porch"],"photo":"photos/14-the-barn-cabin-tub.jpg","photoCaption":"Inside The Barn cabin: reclaimed wood walls and curtained soaking tub"},{"num":"02","name":"Hill Country Lodge","vibe":"Handcrafted Texas Retreat","summary":"Custom twig bed frame, warm pressed-tin ceiling, and serene Texas lodge character ideal for parents or close family.","details":["Handcrafted twig bed frame","Warm tin ceiling","Steps from the flagstone aisle"],"photo":"photos/15-hill-country-lodge-cabin.jpg","photoCaption":"Hill Country Lodge cabin interior with handcrafted twig bed and tin ceiling"},{"num":"03","name":"Batt's Ferry Log Cabin","vibe":"Quiet Knotty Pine Hideaway","summary":"Authentic knotty pine walls and a corner soaking tub built for slow, restful mornings after a night of dancing.","details":["Corner soaking tub","Warm knotty pine walls","Peaceful wooded setting"],"photo":"photos/16-batts-ferry-cabin-tub.jpg","photoCaption":"Batt's Ferry Log Cabin corner soaking tub in warm knotty pine"},{"num":"04","name":"Sugar Shack","vibe":"Cozy Wooded Escape","summary":"An intimate, tucked-away B&B retreat surrounded by trees, tailored for couples or best friends celebrating all weekend.","details":["Tucked among mature trees","Private B&B suite comfort","Easy walk to the chapel"],"photo":"photos/01-grounds-aerial-chapel-pond.jpg","photoCaption":"14 private wooded acres surrounding all eight overnight cabins at 7F Lodge"},{"num":"05","name":"Spain","vibe":"Old World Warmth","summary":"Rich Mediterranean tones, inviting Old World textures, and unhurried overnight comfort right on the 7F grounds.","details":["Warm Old World styling","Private overnight sanctuary","On-property weekend stay"],"photo":"photos/01-grounds-aerial-chapel-pond.jpg","photoCaption":"Private wooded estate setting for the Spain themed cabin"},{"num":"06","name":"France","vibe":"Romantic European Suite","summary":"Soft European-inspired B&B charm that bridal parties and newlyweds love for quiet morning coffee and slow evenings.","details":["Romantic European touches","Beloved by bridal parties","Steps from the Bridal Cottage"],"photo":"photos/01-grounds-aerial-chapel-pond.jpg","photoCaption":"Tree-lined 7F Lodge grounds home to the France themed cabin"},{"num":"07","name":"Mexico","vibe":"Vibrant Southwestern Comfort","summary":"Warm Southwestern character with welcoming porch seating just a short stroll from the flagstone patio and pond.","details":["Southwestern warmth","Inviting private porch","Short walk to the patio"],"photo":"photos/01-grounds-aerial-chapel-pond.jpg","photoCaption":"7F Lodge pond, chapel, and wooded grounds near the Mexico cabin"},{"num":"08","name":"Sully's Place","vibe":"Classic Aggieland Heritage","summary":"A timeless College Station heritage cabin welcoming family and lifelong friends to settle in for the whole celebration.","details":["Aggieland heritage character","Minutes from Texas A&M","Full-weekend guest comfort"],"photo":"photos/01-grounds-aerial-chapel-pond.jpg","photoCaption":"14 quiet wooded acres in College Station surrounding Sully's Place"}];
+    const CABINS = [{"num":"01","name":"The Barn cabin","vibe":"Rustic Romantic · Honeymoon Favorite","summary":"Reclaimed wood walls, a curtained soaking tub, cozy bookshelves, and a private porch overlooking the wooded grounds.","details":["Curtained deep soaking tub","Reclaimed timber interiors","Private wooded porch"],"photo":"photos/14-the-barn-cabin-tub.jpg","photoCaption":"Inside The Barn cabin: reclaimed wood walls and curtained soaking tub"},{"num":"02","name":"Hill Country Lodge","vibe":"Handcrafted Texas Retreat","summary":"Custom twig bed frame, warm pressed-tin ceiling, and serene Texas lodge character ideal for parents or close family.","details":["Handcrafted twig bed frame","Warm tin ceiling","Steps from the flagstone aisle"],"photo":"photos/15-hill-country-lodge-cabin.jpg","photoCaption":"Hill Country Lodge cabin interior with handcrafted twig bed and tin ceiling"},{"num":"03","name":"Batt's Ferry Log Cabin","vibe":"Quiet Knotty Pine Hideaway","summary":"Authentic knotty pine walls and a corner soaking tub built for slow, restful mornings after a night of dancing.","details":["Corner soaking tub","Warm knotty pine walls","Peaceful wooded setting"],"photo":"photos/16-batts-ferry-cabin-tub.jpg","photoCaption":"Batt's Ferry Log Cabin corner soaking tub in warm knotty pine"},{"num":"04","name":"Sugar Shack","vibe":"Cozy Wooded Escape","summary":"An intimate, tucked-away B&B retreat surrounded by trees, tailored for couples or best friends celebrating all weekend.","details":["Tucked among mature trees","Private B&B suite comfort","Easy walk to the chapel"],"photo":"photos/01-grounds-aerial-chapel-pond.jpg","photoCaption":"14 private wooded acres surrounding all eight overnight cabins at 7F Lodge"},{"num":"05","name":"Spain","vibe":"Old World Warmth","summary":"Rich Mediterranean tones, inviting Old World textures, and unhurried overnight comfort right on the 7F grounds.","details":["Warm Old World styling","Private overnight sanctuary","On-property weekend stay"],"photo":"photos/01-grounds-aerial-chapel-pond.jpg","photoCaption":"Private wooded estate setting for the Spain themed cabin"},{"num":"06","name":"France","vibe":"Romantic European Suite","summary":"Soft European-inspired B&B charm that bridal parties and newlyweds love for quiet morning coffee and slow evenings.","details":["Romantic European touches","Beloved by bridal parties","Steps from the Bridal Cottage"],"photo":"photos/18-france-cabin.jpg","photoCaption":"Vaulted timber ceiling, canopy bed, and soaking tub inside the France themed cabin"},{"num":"07","name":"Mexico","vibe":"Vibrant Southwestern Comfort","summary":"Warm Southwestern character with welcoming porch seating just a short stroll from the flagstone patio and pond.","details":["Southwestern warmth","Inviting private porch","Short walk to the patio"],"photo":"photos/01-grounds-aerial-chapel-pond.jpg","photoCaption":"7F Lodge pond, chapel, and wooded grounds near the Mexico cabin"},{"num":"08","name":"Sully's Place","vibe":"Classic Aggieland Heritage","summary":"A timeless College Station heritage cabin welcoming family and lifelong friends to settle in for the whole celebration.","details":["Aggieland heritage character","Minutes from Texas A&M","Full-weekend guest comfort"],"photo":"photos/01-grounds-aerial-chapel-pond.jpg","photoCaption":"14 quiet wooded acres in College Station surrounding Sully's Place"}];
     const VIDEOS = [{"id":"tour","badge":"Live Property Walkthrough","title":"7F Lodge Tour: Chapel, Pavilion & 8 Themed Cabins","duration":"2:06","thumb":"photos/01-grounds-aerial-chapel-pond.jpg","summary":"Walk through all 14 wooded acres, the little white chapel, the covered pavilion, the climate-controlled reception hall, and our eight overnight cabins."},{"id":"wedding","badge":"Real Wedding Day Film","title":"7F Lodge Little White Chapel Wedding Day","duration":"2:06","thumb":"photos/03-chapel-ceremony-kiss.jpg","summary":"See how a real wedding weekend flows from quiet morning prep in the Bridal Cottage to vows at the chapel doors and dancing under market lights."},{"id":"reviews","badge":"Verified Couple Reviews","title":"What Couples Say About 7F Lodge","duration":"0:46","thumb":"photos/06-recessional-confetti.jpg","summary":"Hear directly from past brides, grooms, and families about the calm weekend pace, attentive 25-year family hospitality, and unforgettable setting."}];
 
     // Scroll reveal with immediate viewport + fallback safety
