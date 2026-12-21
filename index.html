@@ -307,6 +307,81 @@
       .fb-cover img.bg { height: 180px; }
       .fb-avatar { margin-top: 0; }
     }
+    /* Slide 04 expanded preview */
+    .slide[data-slide="04"] { max-width: none; width: min(1440px, 98vw); padding: 10px 0 18px; }
+    .slide[data-slide="04"] .preview-toolbar {
+      flex-wrap: nowrap;
+      padding: 6px 12px;
+      min-height: 36px;
+      gap: 10px 16px;
+    }
+    .s04-title { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; flex-wrap: nowrap; min-width: 0; white-space: nowrap; flex-shrink: 0; }
+    .slide[data-slide="04"] .toggle-btn { white-space: nowrap; flex-shrink: 0; }
+    .slide[data-slide="04"] .preview-controls, .slide[data-slide="04"] .layout-toggle { flex-shrink: 0; }
+    .s04-title .slide-kicker { margin-bottom: 0; font-size: 13px; color: var(--sage); white-space: nowrap; }
+    .s04-title .slide-title { font-size: 26px; line-height: 1.1; color: var(--cream); }
+    .slide[data-slide="04"] .toggle-btn { padding: 6px 12px; font-size: 14px; }
+    .slide[data-slide="04"] .preview-controls { gap: 10px; flex-wrap: nowrap; }
+    .slide[data-slide="04"] .layout-toggle { padding-right: 10px; }
+    .tool-btn { text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap; border-color: rgba(247, 243, 233, 0.6); }
+    .tool-btn:hover { background: rgba(247, 243, 233, 0.14); }
+    .tool-btn-primary { background: var(--cream); color: var(--espresso-deep); border-color: var(--cream); font-weight: 700; }
+    .tool-btn-primary:hover { background: var(--sage); border-color: var(--sage); }
+    .tool-btn-exit { display: none; background: var(--rose); border-color: var(--rose); color: var(--espresso-deep); font-weight: 700; }
+    .slide[data-slide="04"] .preview-stage { padding: 8px; }
+    .slide[data-slide="04"] .preview-iframe { width: 100%; height: calc(100vh - 150px); min-height: 760px; }
+    .slide[data-slide="04"] .preview-iframe.mobile-mode { width: 390px; max-width: 100%; height: calc(100vh - 160px); min-height: 720px; }
+
+    @media (min-width: 1361px) {
+      .slide[data-slide="04"] .preview-toolbar { padding: 6px 10px; gap: 10px 12px; }
+      .slide[data-slide="04"] .toggle-btn { padding: 6px 9px; }
+      .slide[data-slide="04"] .preview-controls { gap: 7px; }
+      .slide[data-slide="04"] .layout-toggle { padding-right: 7px; }
+      .slide[data-slide="04"] .s04-title .slide-title { font-size: 22px; }
+    }
+    .preview-shell.fs-active {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      width: 100vw;
+      height: 100vh;
+      background: var(--espresso-deep);
+      display: flex;
+      flex-direction: column;
+    }
+    .preview-shell.fs-active .preview-toolbar {
+      height: 44px;
+      flex: 0 0 44px;
+      padding: 4px 12px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      border: none;
+    }
+    .preview-shell.fs-active .s04-title { display: none; }
+    .preview-shell.fs-active .preview-controls { margin-left: auto; flex-wrap: nowrap; }
+    .preview-shell.fs-active .tool-btn-primary { display: none; }
+    .preview-shell.fs-active .tool-btn-exit { display: inline-flex; }
+    .preview-shell.fs-active .preview-stage { flex: 1 1 auto; padding: 0; border: none; background: #E7E1D3; height: calc(100vh - 44px); }
+    .preview-shell.fs-active .preview-iframe,
+    .preview-shell.fs-active .preview-iframe.mobile-mode { height: calc(100vh - 44px); min-height: 0; border-radius: 0; }
+    .preview-shell.fs-active .preview-iframe { width: 100%; border: none; }
+    .preview-shell.fs-active .preview-iframe.mobile-mode { width: 390px; max-width: 100%; border: none; border-left: 1px solid var(--espresso-deep); border-right: 1px solid var(--espresso-deep); box-shadow: none; }
+    body.fs-lock { overflow: hidden; }
+    .slide[data-slide="04"] .view-toggle { flex-wrap: nowrap; }
+    .slide[data-slide="04"] .s04-title .slide-title { font-size: 24px; }
+    @media (max-width: 1360px) {
+      .slide[data-slide="04"] .preview-toolbar { flex-wrap: wrap; }
+      .s04-title { white-space: normal; flex-shrink: 1; }
+      .s04-title .slide-title { white-space: normal; }
+      .slide[data-slide="04"] .preview-controls { flex-wrap: wrap; }
+      .slide[data-slide="04"] .view-toggle { flex-wrap: wrap; }
+      .slide[data-slide="04"] .preview-controls { flex-shrink: 1; max-width: 100%; min-width: 0; }
+      .slide[data-slide="04"] .layout-toggle { flex-shrink: 1; max-width: 100%; }
+    }
+    @media (max-width: 1024px) {
+      .slide[data-slide="04"] { width: 100%; padding: 10px 12px 18px; }
+      .slide[data-slide="04"] .preview-iframe { min-height: 640px; }
+    }
   </style>
 </head>
 <body>
@@ -550,18 +625,11 @@
   </section>
 
   <section class="slide" data-slide="04">
-    <div class="slide-header">
-      <div>
-        <div class="slide-kicker">04 · Bespoke Website Redesign (Interactive Preview)</div>
+    <div class="preview-shell" id="previewShell">
+    <div class="preview-toolbar" id="previewToolbar">
+      <div class="s04-title">
+        <div class="slide-kicker">04 &middot; Bespoke Website Redesign</div>
         <h2 class="slide-title">Editorial Texas Hospitality, Built to Convert</h2>
-      </div>
-      <p class="slide-sub">Two bespoke layouts, no generic AI template look. <strong>Option A</strong> is the editorial chapter layout; <strong>Option B</strong> is a timeless classic estate layout with simple Spaces, Gallery, Cabins, Stories, Brochure navigation. Switch layouts, toggle Desktop and Mobile below, test the 16-photo real wedding gallery filters, open the lightbox, and test the mobile hamburger drawer.</p>
-    </div>
-
-    <div class="preview-toolbar">
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-        <span class="mono" style="font-size:14px;color:var(--sage);">7flodge.com · Live Interactive Redesign</span>
-        <span style="font-size:14px;opacity:0.85;">All links, filters, lightbox, and form states stay inside this preview.</span>
       </div>
       <div class="preview-controls">
       <div class="view-toggle layout-toggle" role="group" aria-label="Website layout option">
@@ -569,13 +637,17 @@
         <button type="button" class="toggle-btn" id="btnOptionB">Option B &middot; Classic Estate</button>
       </div>
       <div class="view-toggle">
-        <button type="button" class="toggle-btn active" id="btnDesktop">Desktop View</button>
-        <button type="button" class="toggle-btn" id="btnMobile">Mobile View (390px)</button>
+        <button type="button" class="toggle-btn active" id="btnDesktop">Desktop</button>
+        <button type="button" class="toggle-btn" id="btnMobile">Mobile</button>
       </div>
+      <a class="toggle-btn tool-btn" id="btnOpenTab" href="option-a.html" target="_blank" rel="noopener">Open in New Tab &#8599;</a>
+      <button type="button" class="toggle-btn tool-btn tool-btn-primary" id="btnFullScreen">&#9974; Full Screen</button>
+      <button type="button" class="toggle-btn tool-btn tool-btn-exit" id="btnExitFullScreen">&#10005; Exit Full Screen (Esc)</button>
       </div>
     </div>
     <div class="preview-stage">
       <iframe id="websitePreviewFrame" class="preview-iframe" title="7F Lodge Bespoke Website Redesign Preview"></iframe>
+    </div>
     </div>
   </section>
 
@@ -1016,6 +1088,41 @@
       btnMobile.classList.add('active');
       btnDesktop.classList.remove('active');
     });
+
+    // Slide 04: Open in New Tab + Full Screen
+    const previewShell = document.getElementById('previewShell');
+    const btnOpenTab = document.getElementById('btnOpenTab');
+    const btnFullScreen = document.getElementById('btnFullScreen');
+    const btnExitFullScreen = document.getElementById('btnExitFullScreen');
+    function syncOpenTab() {
+      btnOpenTab.setAttribute('href', currentLayout === 'B' ? 'option-b.html' : 'option-a.html');
+    }
+    document.getElementById('btnOptionA').addEventListener('click', syncOpenTab);
+    document.getElementById('btnOptionB').addEventListener('click', syncOpenTab);
+    syncOpenTab();
+
+    function enterFullScreen() {
+      previewShell.classList.add('fs-active');
+      document.body.classList.add('fs-lock');
+      btnExitFullScreen.focus({ preventScroll: true });
+    }
+    function exitFullScreen() {
+      if (!previewShell.classList.contains('fs-active')) return;
+      previewShell.classList.remove('fs-active');
+      document.body.classList.remove('fs-lock');
+      btnFullScreen.focus({ preventScroll: true });
+    }
+    function isFullScreen() { return previewShell.classList.contains('fs-active'); }
+    btnFullScreen.addEventListener('click', enterFullScreen);
+    btnExitFullScreen.addEventListener('click', exitFullScreen);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isFullScreen()) exitFullScreen(); });
+    function bindFrameEscape() {
+      try {
+        iframe.contentWindow.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isFullScreen()) exitFullScreen(); });
+      } catch (err) {}
+    }
+    iframe.addEventListener('load', bindFrameEscape);
+    document.querySelectorAll('.slide-tab, [data-jump], #prevSlide, #nextSlide').forEach(b => b.addEventListener('click', exitFullScreen));
 
     const initHash = window.location.hash.replace('#', '');
     if (SLIDE_IDS.includes(initHash)) goToSlide(initHash);
