@@ -9,39 +9,66 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --olive: #62683E;
+      --olive-deep: #4E5534;
+      --olive-hover: #525833;
       --cream: #F7F3E9;
-      --linen: #EFE9DC;
-      --sage-mist: #E7E8DF;
+      --linen: #EFE8DA;
+      --sage: #A4AC91;
+      --sage-mist: #E4E7DC;
+      --rose: #C78F88;
+      --rose-soft: #F4E8E6;
+      --rose-light: #E2B3AC;
       --espresso: #493729;
       --espresso-deep: #3B2C21;
-      --olive: #4E5534;
-      --olive-hover: #3D4327;
-      --sage: #C4CBAE;
-      --ink: #2B2119;
-      --muted: #65574B;
-      --rule: rgba(73, 55, 41, 0.16);
-      --rule-light: rgba(247, 243, 233, 0.18);
+      --muted: #6E5B4C;
+      --border: rgba(73, 55, 41, 0.14);
+      --border-rose: rgba(199, 143, 136, 0.36);
+      --radius-img: 12px;
+      --radius-btn: 6px;
       --container: 1400px;
+      --shadow-soft: 0 18px 46px rgba(59, 44, 33, 0.10);
     }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--cream);
-      color: var(--ink);
-      font-size: 16px;
+      color: var(--espresso);
       line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
+      font-size: 16px;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    img { display: block; max-width: 100%; }
-    a { color: inherit; }
+
     .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
-    .container {
-      width: 100%;
-      max-width: var(--container);
-      margin-inline: auto;
-      padding-inline: clamp(20px, 4vw, 64px);
+    .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); position: relative; z-index: 2; }
+
+    /* Tactile cotton-paper grain overlay */
+    .textured { position: relative; }
+    .textured::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 180px 180px;
+      opacity: 0.042;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .textured-dark::before { opacity: 0.05; mix-blend-mode: soft-light; }
+
+    /* Scroll reveals */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      [data-reveal] { opacity: 1; transform: none; transition: none; }
     }
 
     /* Buttons */
@@ -50,1101 +77,1020 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 14px 28px;
-      font-family: inherit;
-      font-size: 13px;
+      padding: 13px 26px;
+      border-radius: var(--radius-btn);
+      font-size: 14px;
       font-weight: 600;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
+      letter-spacing: 0.03em;
       text-decoration: none;
-      border: 1px solid transparent;
       cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+      font-family: inherit;
     }
-    .btn-olive { background: var(--olive); color: var(--cream); border-color: var(--olive); }
-    .btn-olive:hover { background: var(--olive-hover); border-color: var(--olive-hover); }
-    .btn-outline { background: transparent; color: var(--espresso-deep); border-color: var(--espresso); }
-    .btn-outline:hover { background: var(--espresso-deep); color: var(--cream); }
-    .btn-cream { background: var(--cream); color: var(--espresso-deep); border-color: var(--cream); }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-olive { background: var(--olive); color: var(--cream); box-shadow: 0 8px 22px rgba(98, 104, 62, 0.24); }
+    .btn-olive:hover { background: var(--olive-hover); box-shadow: 0 12px 26px rgba(98, 104, 62, 0.32); }
+    .btn-cream { background: var(--cream); color: var(--espresso-deep); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16); }
     .btn-cream:hover { background: #FFFFFF; }
+    .btn-outline-dark { background: transparent; color: var(--espresso); border-color: rgba(73, 55, 41, 0.32); }
+    .btn-outline-dark:hover { background: rgba(73, 55, 41, 0.06); border-color: var(--espresso); }
+    .btn-outline-light { background: transparent; color: var(--cream); border-color: rgba(247, 243, 233, 0.45); }
+    .btn-outline-light:hover { background: rgba(247, 243, 233, 0.10); border-color: var(--cream); }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--olive);
+    }
+    .kicker::before { content: ""; width: 22px; height: 1px; background: var(--rose); display: inline-block; }
+    .kicker-center { justify-content: center; }
+    .kicker-center::after { content: ""; width: 22px; height: 1px; background: var(--rose); display: inline-block; }
+    .kicker-light { color: var(--rose-light); }
+    .kicker-light::before, .kicker-light::after { background: var(--rose-light); }
+    .flourish-svg { width: 156px; height: 20px; color: var(--rose); display: block; margin: 12px auto 0; }
 
     /* Header */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(247, 243, 233, 0.97);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--rule);
+      background: rgba(247, 243, 233, 0.93);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
     .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
-      height: 82px;
+      gap: 20px;
+      height: 74px;
     }
-    .brand {
-      display: flex;
+    .brand-link {
+      display: inline-flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       text-decoration: none;
+      color: var(--espresso-deep);
       flex-shrink: 0;
     }
-    .brand img { height: 42px; width: auto; }
-    .brand-text .name {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 24px;
-      font-weight: 600;
-      line-height: 1.05;
-      color: var(--espresso-deep);
-    }
-    .brand-text .loc {
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .nav-links { display: flex; align-items: center; gap: 32px; }
-    .nav-links a {
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: var(--espresso);
-      transition: color 0.2s ease;
-    }
-    .nav-links a:hover { color: var(--olive); }
-    .header-actions { display: flex; align-items: center; gap: 18px; }
-    .header-phone { font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; white-space: nowrap; }
+    .brand-link img { height: 42px; width: auto; display: block; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600; }
+    .brand-loc { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .main-nav { display: flex; align-items: center; gap: 26px; }
+    .main-nav a { text-decoration: none; color: var(--espresso); font-size: 14px; font-weight: 500; transition: color 0.2s ease; }
+    .main-nav a:hover { color: var(--olive); }
+    .header-actions { display: flex; align-items: center; gap: 16px; }
+    .header-phone { text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 600; }
+    .header-phone:hover { color: var(--espresso-deep); }
     .hamburger {
       display: none;
-      align-items: center;
-      gap: 8px;
       background: transparent;
-      border: 1px solid var(--espresso);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-btn);
+      padding: 8px 12px;
       color: var(--espresso-deep);
-      padding: 9px 14px;
-      font-family: inherit;
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
       cursor: pointer;
+      font-family: inherit;
     }
 
     /* Mobile Drawer */
     .mobile-drawer {
+      display: none;
       position: fixed;
       inset: 0;
-      z-index: 120;
-      background: rgba(31, 23, 17, 0.55);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
+      z-index: 90;
+      background: rgba(59, 44, 33, 0.48);
+      backdrop-filter: blur(4px);
     }
-    .mobile-drawer.open { opacity: 1; pointer-events: auto; }
+    .mobile-drawer.open { display: flex; justify-content: flex-end; }
     .drawer-panel {
-      position: absolute;
-      top: 0; right: 0; bottom: 0;
-      width: min(340px, 88vw);
+      width: min(330px, 88vw);
+      height: 100%;
       background: var(--cream);
-      padding: 28px 24px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      transform: translateX(100%);
-      transition: transform 0.25s ease;
-    }
-    .mobile-drawer.open .drawer-panel { transform: translateX(0); }
-    .drawer-top {
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--rule);
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.22);
     }
-    .drawer-close {
-      background: transparent;
-      border: 1px solid var(--rule);
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--espresso-deep);
-      cursor: pointer;
-    }
-    .drawer-nav { display: flex; flex-direction: column; }
-    .drawer-nav a {
-      padding: 15px 0;
-      border-bottom: 1px solid var(--rule);
+    .drawer-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .drawer-links { display: flex; flex-direction: column; gap: 6px; margin: 22px 0; }
+    .drawer-links a {
       text-decoration: none;
+      color: var(--espresso-deep);
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 26px;
-      color: var(--espresso-deep);
+      font-weight: 500;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(73, 55, 41, 0.08);
     }
+    .drawer-foot { font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 12px; }
 
-    /* HERO: Tight 44 / 56 Side-by-Side Split, Entire Chapel Above the Fold */
-    .estate-hero {
+    /* Option B Hero: Tightened 44/56 Split Estate Hero (100% Above the Fold at 1440, 1920, 2560!) */
+    .hero-estate {
       background: var(--cream);
-      padding-block: clamp(20px, 2.4vw, 36px) clamp(24px, 3vw, 44px);
+      padding: clamp(26px, 3vw, 44px) 0 clamp(36px, 4vw, 56px);
+      border-bottom: 1px solid var(--border);
     }
     .hero-split {
       display: grid;
-      grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
-      gap: clamp(28px, 3.4vw, 56px);
-      align-items: stretch;
-      height: clamp(540px, calc(100vh - 148px), 680px);
+      grid-template-columns: 44% 56%;
+      gap: clamp(28px, 3.6vw, 54px);
+      align-items: center;
     }
-    .hero-copy {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background: transparent;
-      border: none;
-      padding: 0;
-      min-width: 0;
-    }
-    .eyebrow {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--olive);
-    }
-    .hero-copy h1 {
+    .hero-copy-col { display: flex; flex-direction: column; align-items: flex-start; }
+    .hero-h1 {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(38px, 3.7vw, 62px);
+      font-size: clamp(38px, 3.7vw, 58px);
       font-weight: 500;
-      line-height: 1.04;
+      line-height: 1.06;
       color: var(--espresso-deep);
-      margin: 16px 0 18px;
-      letter-spacing: -0.01em;
+      margin: 12px 0 16px;
     }
-    .hero-copy h1 em { font-style: italic; font-weight: 400; color: var(--olive); }
-    .hero-sub {
-      font-size: 17px;
-      line-height: 1.6;
-      color: var(--muted);
-      max-width: 520px;
-      margin: 0 0 28px;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-    .hero-trust {
+    .hero-h1 em { font-style: italic; color: var(--olive); font-weight: 400; }
+    .hero-sub { color: var(--muted); font-size: 16px; max-width: 48ch; margin-bottom: 24px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .trust-strip {
+      width: 100%;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      margin-top: clamp(28px, 4vh, 48px);
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
+      gap: 14px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-rose);
     }
-    .hero-trust .trust-cell {
-      padding: 16px 10px;
-      text-align: left;
-      border-right: 1px solid var(--rule);
+    .trust-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--espresso-deep);
+      line-height: 1.05;
     }
-    .hero-trust .trust-cell:first-child { padding-left: 0; }
-    .hero-trust .trust-cell:last-child { border-right: none; padding-right: 0; }
-    .hero-trust .trust-val { color: var(--espresso-deep); font-size: clamp(22px, 1.7vw, 28px); }
-    .hero-actions .btn { padding: 14px 20px; white-space: nowrap; }
-    .hero-trust { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); }
-    .hero-trust .trust-val { white-space: nowrap; }
-    .hero-trust .trust-lbl { color: var(--muted); letter-spacing: 0.08em; font-size: 11px; }
-    /* ZERO text, ZERO boxes, ZERO overlays over the Little White Chapel */
-    .hero-panorama {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
+    .trust-lbl { font-size: 11.5px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 3px; }
+
+    .hero-media-frame {
+      padding: 10px;
       background: var(--linen);
+      border: 1px solid var(--border-rose);
+      border-radius: 16px;
+      box-shadow: var(--shadow-soft);
     }
-    .hero-panorama img {
+    .hero-media-inner {
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      max-height: clamp(380px, 58vh, 560px);
+      width: 100%;
+    }
+    .hero-media-inner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 45%;
+      display: block;
+      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .trust-band {
-      background: var(--espresso-deep);
-      color: var(--cream);
-    }
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-    .trust-cell {
-      padding: 26px 24px;
-      border-right: 1px solid var(--rule-light);
-      text-align: center;
-    }
-    .trust-cell:first-child { padding-left: 0; }
-    .trust-cell:last-child { border-right: none; padding-right: 0; }
-    .trust-val {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 28px;
-      font-weight: 500;
-      line-height: 1.1;
-      color: var(--cream);
-    }
-    .trust-lbl {
-      font-size: 12px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--sage);
-      margin-top: 5px;
-    }
+    .hero-media-frame:hover img { transform: scale(1.028); }
 
-    /* THE SPACES: Interactive Architectural Tabbed Showcase (Zero Box Grids) */
-    .spaces-band {
-      background: var(--cream);
-      padding-block: clamp(76px, 8vw, 124px);
-    }
+    /* Bands */
+    .band { padding: clamp(68px, 7vw, 106px) 0; scroll-margin-top: 84px; }
+    .band-linen { background: var(--linen); }
+    .band-cream { background: var(--cream); }
+    .band-sage { background: var(--sage-mist); }
+    .band-olive { background: var(--olive-deep); color: var(--cream); }
+    .band-espresso { background: var(--espresso-deep); color: var(--cream); }
+
+    .section-center { text-align: center; max-width: 720px; margin: 0 auto 44px; }
     .section-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(36px, 3.8vw, 56px);
+      font-size: clamp(34px, 3.4vw, 52px);
       font-weight: 500;
-      line-height: 1.06;
-      color: var(--espresso-deep);
+      line-height: 1.08;
       margin-top: 10px;
+      color: var(--espresso-deep);
     }
-    .spaces-header {
+    .band-olive .section-title, .band-espresso .section-title { color: var(--cream); }
+    .section-title em { font-style: italic; color: var(--olive); }
+    .band-olive .section-title em, .band-espresso .section-title em { color: var(--rose-light); }
+    .section-lead { color: var(--muted); font-size: 16px; margin-top: 12px; }
+    .band-olive .section-lead, .band-espresso .section-lead { color: rgba(247, 243, 233, 0.84); }
+
+    /* Horizontal Wedding Weekend Timeline */
+    .wk-ribbon {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .wk-tab {
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: 10px;
+      background: rgba(247, 243, 233, 0.72);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.24s ease;
+      font-family: inherit;
+    }
+    .wk-tab:hover { background: var(--cream); border-color: var(--rose); }
+    .wk-tab.active {
+      background: var(--olive);
+      color: var(--cream);
+      border-color: var(--olive);
+      box-shadow: 0 12px 28px rgba(98, 104, 62, 0.24);
+    }
+    .wk-tab-time {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 4px;
+    }
+    .wk-tab.active .wk-tab-time { color: var(--rose-light); }
+    .wk-tab-lbl {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--espresso-deep);
+      line-height: 1.15;
+    }
+    .wk-tab.active .wk-tab-lbl { color: var(--cream); }
+
+    .wk-stage {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      background: var(--cream);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-rose);
+      box-shadow: var(--shadow-soft);
+    }
+    .wk-stage-media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--linen); }
+    .wk-stage-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.3s ease, transform 0.75s ease;
+    }
+    .wk-stage:hover .wk-stage-media img { transform: scale(1.03); }
+    .wk-stage-body {
+      padding: clamp(24px, 3vw, 40px);
       display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 32px;
-      flex-wrap: wrap;
-      margin-bottom: 36px;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
     }
+    .stage-pill {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--rose-soft);
+      color: var(--espresso-deep);
+      border: 1px solid var(--border-rose);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .wk-stage-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(28px, 2.4vw, 36px);
+      font-weight: 500;
+      line-height: 1.14;
+      color: var(--espresso-deep);
+    }
+    .wk-stage-copy { color: var(--muted); font-size: 15.5px; }
+    .wk-stage-note {
+      margin-top: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--olive-deep);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .wk-stage-note::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: var(--rose); flex-shrink: 0; }
+
+    /* Interactive Tabbed Spaces Showcase */
     .space-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 28px;
-      border-bottom: 1px solid var(--rule);
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 34px;
     }
     .space-tab {
-      background: transparent;
-      border: none;
-      border-bottom: 2px solid transparent;
-      padding: 12px 2px 14px;
-      margin-bottom: -1px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      cursor: pointer;
-      transition: color 0.2s ease, border-color 0.2s ease;
-    }
-    .space-tab:hover { color: var(--espresso-deep); }
-    .space-tab.active { color: var(--espresso-deep); border-bottom-color: var(--olive); }
-
-    .space-stage {
-      display: grid;
-      grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
-      gap: clamp(32px, 4.5vw, 72px);
-      align-items: center;
-    }
-    .space-photo {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
       background: var(--linen);
-    }
-    .space-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .space-detail h3 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(32px, 3vw, 46px);
-      font-weight: 500;
-      line-height: 1.08;
-      color: var(--espresso-deep);
-      margin: 10px 0 16px;
-    }
-    .space-detail p { font-size: 16px; color: var(--muted); margin-bottom: 24px; }
-    .spec-list { border-top: 1px solid var(--rule); margin-bottom: 28px; }
-    .spec-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--rule);
-      font-size: 14px;
-    }
-    .spec-row span:first-child {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
       color: var(--espresso);
-    }
-    .spec-row span:last-child { color: var(--muted); text-align: right; }
-
-    .space-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 32px;
-      padding-top: 24px;
-      border-top: 1px solid var(--rule);
-    }
-    .strip-btn {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: transparent;
-      border: none;
-      padding: 8px 0;
-      text-align: left;
-      cursor: pointer;
-      opacity: 0.62;
-      transition: opacity 0.2s ease;
-    }
-    .strip-btn:hover, .strip-btn.active { opacity: 1; }
-    .strip-btn img {
-      width: 68px;
-      height: 50px;
-      object-fit: cover;
-      flex-shrink: 0;
-    }
-    .strip-btn strong {
-      display: block;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 20px;
+      font-size: 14px;
       font-weight: 600;
-      color: var(--espresso-deep);
-      line-height: 1.1;
-    }
-    .strip-btn span { font-size: 12px; color: var(--muted); }
-
-    /* GALLERY: Full-Bleed Soft Linen, Borderless Editorial Mosaic */
-    .gallery-band {
-      background: var(--linen);
-      padding-block: clamp(72px, 8vw, 116px);
-    }
-    .gallery-top {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 28px;
-      flex-wrap: wrap;
-      margin-bottom: 36px;
-    }
-    .filter-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px;
-      border-bottom: 1px solid var(--rule);
-    }
-    .filter-tab {
-      background: transparent;
-      border: none;
-      border-bottom: 2px solid transparent;
-      padding: 10px 2px 12px;
-      margin-bottom: -1px;
+      cursor: pointer;
+      transition: all 0.22s ease;
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      cursor: pointer;
     }
-    .filter-tab.active { color: var(--espresso-deep); border-bottom-color: var(--olive); }
-
-    .mosaic-grid {
+    .space-tab:hover { border-color: var(--rose); color: var(--espresso-deep); }
+    .space-tab.active {
+      background: var(--olive);
+      color: var(--cream);
+      border-color: var(--olive);
+      box-shadow: 0 8px 20px rgba(98, 104, 62, 0.24);
+    }
+    .space-panel {
       display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(28px, 4vw, 56px);
+      align-items: center;
+      margin-bottom: 52px;
     }
-    .mosaic-tile {
-      position: relative;
+    .space-feature-media {
+      border-radius: 14px;
       overflow: hidden;
-      background: #DCD4C5;
-      cursor: pointer;
-      border: none;
-      padding: 0;
-      text-align: left;
-      grid-column: span 4;
+      aspect-ratio: 3 / 2;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-rose);
+      background: var(--linen);
+      transition: border-radius 0.4s ease;
+    }
+    .space-feature-media.is-arch {
+      border-radius: 260px 260px 14px 14px;
       aspect-ratio: 4 / 3;
     }
-    .mosaic-tile.span-third { grid-column: span 4; }
-    .mosaic-tile.span-quarter { grid-column: span 3; }
-    .mosaic-tile.span-half { grid-column: span 6; }
-    .mosaic-tile img {
+    .space-feature-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.55s ease;
-    }
-    .mosaic-tile:hover img { transform: scale(1.04); }
-    .mosaic-overlay {
-      position: absolute;
-      inset: auto 0 0 0;
-      padding: 28px 18px 16px;
-      background: linear-gradient(to top, rgba(31, 22, 16, 0.82), rgba(31, 22, 16, 0));
-      color: var(--cream);
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-    .mosaic-tile:hover .mosaic-overlay,
-    .mosaic-tile:focus-visible .mosaic-overlay { opacity: 1; }
-    .mosaic-overlay strong {
       display: block;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 22px;
-      font-weight: 500;
-      line-height: 1.1;
+      transition: transform 0.75s ease;
     }
-    .mosaic-overlay span { font-size: 12px; opacity: 0.88; }
-
-    /* STAY THE WEEKEND: Full-Bleed Warm Sage Mist Band */
-    .cabins-band {
+    .space-feature-media:hover img { transform: scale(1.035); }
+    .space-feature-copy h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(32px, 3vw, 44px);
+      font-weight: 500;
+      color: var(--espresso-deep);
+      line-height: 1.1;
+      margin: 10px 0 14px;
+    }
+    .space-feature-copy p { color: var(--muted); font-size: 16px; margin-bottom: 20px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 24px; }
+    .pill-tag {
+      padding: 7px 14px;
+      border-radius: 999px;
       background: var(--sage-mist);
-      padding-block: clamp(76px, 8vw, 124px);
-    }
-    .cabins-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-      gap: clamp(36px, 5vw, 80px);
-      align-items: start;
-    }
-    .cabin-duo {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    .cabin-duo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-    .cabin-duo figcaption {
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-top: 10px;
-    }
-    .cabin-lead { font-size: 16px; color: var(--muted); margin: 16px 0 32px; }
-    .cabin-index {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      column-gap: 32px;
-      border-top: 1px solid var(--rule);
-    }
-    .cabin-item {
-      padding: 18px 0;
-      border-bottom: 1px solid var(--rule);
-    }
-    .cabin-item h3 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 25px;
-      font-weight: 600;
       color: var(--espresso-deep);
-      margin-bottom: 4px;
-    }
-    .cabin-item p { font-size: 14px; color: var(--muted); line-height: 1.5; }
-
-    /* COUPLE STORIES & FILMS: Full-Bleed Deep Espresso Band (Zero Outbound Links) */
-    .stories-band {
-      background: var(--espresso-deep);
-      color: var(--cream);
-      padding-block: clamp(76px, 8vw, 124px);
-    }
-    .stories-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 32px;
-      flex-wrap: wrap;
-      margin-bottom: 44px;
-    }
-    .stories-band .eyebrow { color: var(--sage); }
-    .stories-quote {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: clamp(28px, 3.2vw, 44px);
-      font-weight: 400;
-      line-height: 1.2;
-      color: var(--cream);
-      max-width: 820px;
-      margin-top: 12px;
-    }
-    .films-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      gap: 24px;
-      align-items: stretch;
-    }
-    .film-feature, .film-secondary {
-      position: relative;
-      display: block;
-      width: 100%;
-      padding: 0;
-      border: none;
-      overflow: hidden;
-      cursor: pointer;
-      text-align: left;
-      background: #1C140E;
-      color: var(--cream);
-      font-family: inherit;
-    }
-    .film-feature { min-height: 440px; }
-    .film-stack { display: grid; grid-template-rows: 1fr 1fr; gap: 24px; }
-    .film-secondary { min-height: 208px; }
-    .film-feature img, .film-secondary img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.78;
-      transition: transform 0.55s ease, opacity 0.25s ease;
-    }
-    .film-feature:hover img, .film-secondary:hover img { transform: scale(1.03); opacity: 0.88; }
-    .film-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(22, 15, 10, 0.90) 0%, rgba(22, 15, 10, 0.22) 55%, rgba(22, 15, 10, 0.08) 100%);
-    }
-    .film-info {
-      position: relative;
-      z-index: 2;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 24px;
-    }
-    .play-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      align-self: flex-start;
-      padding: 8px 14px;
-      background: rgba(247, 243, 233, 0.92);
-      color: var(--espresso-deep);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-    .film-kind {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--sage);
-      display: block;
-      margin-bottom: 6px;
-    }
-    .film-feature h3 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 34px;
-      font-weight: 500;
-      line-height: 1.1;
-    }
-    .film-secondary h3 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 25px;
-      font-weight: 500;
-      line-height: 1.15;
-    }
-
-    /* BROCHURE & PRIVATE TOURS */
-    .brochure-band {
-      background: var(--cream);
-      padding-block: clamp(76px, 8vw, 124px);
-    }
-    .brochure-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 5fr) minmax(0, 6.5fr);
-      gap: clamp(36px, 5vw, 84px);
-      align-items: start;
-    }
-    .brochure-copy p { font-size: 16px; color: var(--muted); margin: 18px 0 28px; }
-    .contact-list { border-top: 1px solid var(--rule); }
-    .contact-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--rule);
-      font-size: 15px;
-    }
-    .contact-row strong {
-      font-size: 12px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--espresso);
-    }
-    .form-surface {
-      background: #FFFFFF;
-      border: 1px solid var(--rule);
-      padding: clamp(28px, 3.5vw, 44px);
-    }
-    .form-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-bottom: 1px solid var(--rule);
-      margin-bottom: 26px;
-    }
-    .form-tab {
-      background: transparent;
-      border: none;
-      border-bottom: 2px solid transparent;
-      padding: 12px 8px;
-      margin-bottom: -1px;
-      font-family: inherit;
       font-size: 13px;
       font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      cursor: pointer;
+      border: 1px solid rgba(98, 104, 62, 0.22);
     }
-    .form-tab.active { color: var(--espresso-deep); border-bottom-color: var(--olive); }
-    .field-row { margin-bottom: 18px; }
-    .field-row label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--espresso);
-      margin-bottom: 7px;
-    }
-    .field-row input, .field-row select {
-      width: 100%;
-      padding: 13px 14px;
-      font-family: inherit;
-      font-size: 15px;
-      color: var(--ink);
-      background: var(--cream);
-      border: 1px solid rgba(73, 55, 41, 0.24);
-      outline: none;
-    }
-    .field-row input:focus, .field-row select:focus { border-color: var(--olive); background: #FFFFFF; }
-    .field-pair {
+
+    /* Aligned 3-Column Estate Highlights */
+    .trio-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border);
+    }
+    .trio-card { display: flex; flex-direction: column; }
+    .trio-media {
+      aspect-ratio: 3 / 2;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 26px rgba(59, 44, 33, 0.08);
+    }
+    .trio-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s ease; }
+    .trio-card:hover .trio-media img { transform: scale(1.04); }
+    .trio-card h4 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 25px; font-weight: 600; color: var(--espresso-deep); margin-bottom: 4px; }
+    .trio-card p { font-size: 14.5px; color: var(--muted); }
+
+    /* Full-Bleed Cinematic Atmosphere Interlude */
+    .cinematic-break {
+      position: relative;
+      height: clamp(380px, 54vh, 560px);
+      width: 100%;
+      overflow: hidden;
+      background: var(--espresso-deep);
+    }
+    .cinematic-break img { width: 100%; height: 100%; object-fit: cover; object-position: center 48%; display: block; }
+    .cinematic-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(42, 30, 22, 0.84) 0%, rgba(42, 30, 22, 0.24) 40%, rgba(42, 30, 22, 0) 70%);
+      display: flex;
+      align-items: flex-end;
+      padding: clamp(28px, 4vw, 52px) 0;
+    }
+    .cinematic-quote-wrap { max-width: 740px; }
+    .cinematic-quote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(24px, 2.5vw, 36px);
+      line-height: 1.24;
+      color: var(--cream);
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+    }
+    .cinematic-attr {
+      margin-top: 10px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rose-light);
+      font-weight: 600;
+    }
+
+    /* 16-Photo Gallery */
+    .filter-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 28px; }
+    .filter-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(247, 243, 233, 0.78);
+      color: var(--espresso);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      font-family: inherit;
+    }
+    .filter-btn:hover { border-color: var(--olive); }
+    .filter-btn.active { background: var(--olive); color: var(--cream); border-color: var(--olive); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid rgba(73, 55, 41, 0.12);
+      background: var(--cream);
+      box-shadow: 0 10px 26px rgba(59, 44, 33, 0.08);
+      padding: 0;
+      display: block;
+      width: 100%;
+    }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s ease; }
+    .gallery-item:hover img { transform: scale(1.045); }
+    .gallery-cap {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px 14px 12px;
+      background: linear-gradient(to top, rgba(42, 30, 22, 0.84), rgba(42, 30, 22, 0));
+      color: var(--cream);
+      text-align: left;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+    .gallery-item:hover .gallery-cap, .gallery-item:focus-visible .gallery-cap { opacity: 1; }
+    .gallery-cap strong { display: block; font-size: 14px; font-weight: 600; }
+    .gallery-cap span { font-size: 12px; color: rgba(247, 243, 233, 0.82); }
+
+    /* Interactive 8-Cabin Explorer (Deep Olive) */
+    .cabins-explorer {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(28px, 4vw, 54px);
       align-items: start;
     }
-    .field-pair .field-row { min-width: 0; }
-    .form-note { font-size: 13px; color: var(--muted); margin-top: 12px; text-align: center; }
-    .form-success {
-      display: none;
-      margin-top: 18px;
+    .cabin-spotlight {
+      background: rgba(247, 243, 233, 0.08);
+      border: 1px solid rgba(199, 143, 136, 0.36);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.24);
+    }
+    .cabin-spot-media { aspect-ratio: 16 / 10; overflow: hidden; }
+    .cabin-spot-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s ease; }
+    .cabin-spotlight:hover .cabin-spot-media img { transform: scale(1.03); }
+    .cabin-spot-body { padding: 26px 28px 30px; }
+    .cabin-spot-vibe {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(199, 143, 136, 0.22);
+      color: var(--rose-light);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .cabin-spot-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; font-weight: 500; color: var(--cream); line-height: 1.1; margin-bottom: 10px; }
+    .cabin-spot-summary { color: rgba(247, 243, 233, 0.86); font-size: 15.5px; margin-bottom: 16px; }
+    .cabin-spot-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .cabin-spot-tag { padding: 6px 12px; border-radius: 999px; background: rgba(247, 243, 233, 0.12); color: var(--cream); font-size: 12.5px; border: 1px solid rgba(247, 243, 233, 0.18); }
+    .cabin-spot-cap { font-size: 12.5px; color: rgba(247, 243, 233, 0.68); margin-bottom: 18px; }
+
+    .cabin-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .cabin-btn {
+      text-align: left;
       padding: 16px 18px;
-      background: #EDF1E6;
-      border-left: 3px solid var(--olive);
-      color: var(--espresso-deep);
-      font-size: 15px;
+      border-radius: 10px;
+      background: rgba(247, 243, 233, 0.07);
+      border: 1px solid rgba(247, 243, 233, 0.18);
+      color: var(--cream);
+      cursor: pointer;
+      transition: all 0.24s ease;
+      font-family: inherit;
+    }
+    .cabin-btn:hover { background: rgba(247, 243, 233, 0.14); border-color: var(--rose-light); }
+    .cabin-btn.active { background: var(--cream); color: var(--espresso-deep); border-color: var(--cream); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22); }
+    .cabin-btn-num { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: var(--rose-light); display: block; margin-bottom: 4px; }
+    .cabin-btn.active .cabin-btn-num { color: var(--olive); }
+    .cabin-btn-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600; line-height: 1.15; display: block; }
+    .cabin-btn-vibe { font-size: 12px; color: rgba(247, 243, 233, 0.72); display: block; margin-top: 3px; }
+    .cabin-btn.active .cabin-btn-vibe { color: var(--muted); }
+
+    /* Couple Video Stories (Deep Espresso) */
+    .video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .video-card {
+      text-align: left;
+      background: rgba(247, 243, 233, 0.07);
+      border: 1px solid rgba(247, 243, 233, 0.18);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      color: var(--cream);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      font-family: inherit;
+    }
+    .video-card:hover { transform: translateY(-4px); border-color: var(--rose-light); box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28); }
+    .video-thumb { position: relative; aspect-ratio: 16 / 10; overflow: hidden; width: 100%; }
+    .video-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s ease; }
+    .video-card:hover .video-thumb img { transform: scale(1.045); }
+    .play-halo { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(42, 30, 22, 0.24); }
+    .play-circle {
+      width: 58px; height: 58px; border-radius: 999px;
+      background: rgba(247, 243, 233, 0.94); color: var(--espresso-deep);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; padding-left: 3px;
+      box-shadow: 0 0 0 10px rgba(247, 243, 233, 0.2);
+      transition: transform 0.25s ease;
+    }
+    .video-card:hover .play-circle { transform: scale(1.08); }
+    .video-dur {
+      position: absolute; right: 12px; bottom: 12px; padding: 4px 10px;
+      border-radius: 999px; background: rgba(42, 30, 22, 0.78); color: var(--cream);
+      font-size: 12px; font-weight: 600;
+    }
+    .video-body { padding: 20px 22px 24px; }
+    .video-badge { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rose-light); margin-bottom: 6px; }
+    .video-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 25px; font-weight: 500; line-height: 1.18; color: var(--cream); }
+
+    /* Brochure Form */
+    .brochure-grid { display: grid; grid-template-columns: 0.88fr 1.12fr; gap: clamp(32px, 5vw, 68px); align-items: start; }
+    .estate-details { margin-top: 26px; display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .estate-row strong { display: block; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--olive); margin-bottom: 2px; }
+    .estate-row span { font-size: 16px; color: var(--espresso-deep); }
+    .form-card {
+      background: #FCF9F2;
+      border-radius: 14px;
+      border: 1px solid var(--border-rose);
+      border-top: 4px solid var(--olive);
+      padding: clamp(26px, 3.5vw, 40px);
+      box-shadow: var(--shadow-soft);
+    }
+    .mode-tabs { display: inline-flex; background: var(--linen); padding: 4px; border-radius: 8px; margin-bottom: 24px; border: 1px solid var(--border); }
+    .mode-tab { padding: 9px 18px; border: none; background: transparent; border-radius: 6px; font-size: 13.5px; font-weight: 600; color: var(--muted); cursor: pointer; font-family: inherit; transition: all 0.2s ease; }
+    .mode-tab.active { background: var(--olive); color: var(--cream); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 13px; font-weight: 600; color: var(--espresso-deep); }
+    .field input, .field select {
+      width: 100%; padding: 12px 14px; border-radius: var(--radius-btn);
+      border: 1px solid rgba(73, 55, 41, 0.24); background: #FFFFFF;
+      color: var(--espresso-deep); font-size: 15px; font-family: inherit;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--olive); box-shadow: 0 0 0 3px rgba(98, 104, 62, 0.16); }
+    .form-foot { font-size: 13px; color: var(--muted); margin-top: 12px; text-align: center; }
+    .form-success {
+      display: none; margin-top: 18px; padding: 18px 20px; border-radius: 10px;
+      background: var(--sage-mist); border: 1px solid rgba(98, 104, 62, 0.35);
+      color: var(--espresso-deep); font-size: 14.5px;
     }
     .form-success.show { display: block; }
 
     /* Footer */
     .site-footer {
       background: var(--espresso-deep);
-      color: rgba(247, 243, 233, 0.82);
-      padding-block: 56px 40px;
+      color: rgba(247, 243, 233, 0.8);
+      padding: 54px 0 96px;
+      border-top: 1px solid rgba(199, 143, 136, 0.24);
     }
-    .footer-inner {
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+    .footer-brand { display: flex; align-items: center; gap: 14px; }
+    .footer-brand img { height: 42px; width: auto; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links a { color: rgba(247, 243, 233, 0.82); text-decoration: none; font-size: 14px; }
+    .footer-links a:hover { color: var(--rose-light); }
+    .footer-bottom {
+      margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(247, 243, 233, 0.12);
+      font-size: 13px; color: rgba(247, 243, 233, 0.62);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+
+    /* Sticky Floating Conversion Bar */
+    .sticky-cta {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translate(-50%, 120%);
+      opacity: 0;
+      z-index: 70;
+      background: rgba(59, 44, 33, 0.94);
+      backdrop-filter: blur(12px);
+      color: var(--cream);
+      border: 1px solid rgba(199, 143, 136, 0.42);
+      border-radius: 999px;
+      padding: 10px 12px 10px 22px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 28px;
-      padding-bottom: 32px;
-      border-bottom: 1px solid var(--rule-light);
+      gap: 16px;
+      box-shadow: 0 18px 42px rgba(28, 18, 12, 0.34);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      max-width: calc(100vw - 28px);
     }
-    .footer-brand { display: flex; align-items: center; gap: 14px; }
-    .footer-brand img { height: 40px; width: auto; }
-    .footer-nav { display: flex; flex-wrap: wrap; gap: 24px; }
-    .footer-nav a {
-      font-size: 13px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-decoration: none;
-      color: rgba(247, 243, 233, 0.84);
-    }
-    .footer-nav a:hover { color: var(--cream); }
-    .footer-bottom {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-top: 24px;
-      font-size: 13px;
-      color: rgba(247, 243, 233, 0.62);
-    }
+    .sticky-cta.visible { transform: translate(-50%, 0); opacity: 1; }
+    .sticky-cta-text { font-size: 13.5px; color: rgba(247, 243, 233, 0.92); white-space: nowrap; }
+    .sticky-cta .btn { padding: 9px 18px; border-radius: 999px; font-size: 13px; }
 
     /* Modals */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: rgba(24, 18, 13, 0.90);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
+      display: none; position: fixed; inset: 0; z-index: 100;
+      background: rgba(34, 24, 18, 0.86); backdrop-filter: blur(6px);
+      align-items: center; justify-content: center; padding: 20px;
     }
     .modal-backdrop.open { display: flex; }
-    .lightbox-box { width: min(1040px, 94vw); color: var(--cream); display: flex; flex-direction: column; gap: 14px; }
-    .lightbox-top { display: flex; justify-content: space-between; align-items: center; }
-    .lightbox-img { width: 100%; max-height: 74vh; object-fit: contain; background: #140F0B; }
-    .lightbox-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .modal-btn {
-      background: transparent;
-      border: 1px solid rgba(247, 243, 233, 0.45);
-      color: var(--cream);
-      padding: 8px 16px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
+    .modal-box {
+      background: var(--cream); color: var(--espresso-deep); border-radius: 14px;
+      max-width: 960px; width: 100%; overflow: hidden;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45); border: 1px solid var(--border-rose);
     }
-    .video-box { width: min(820px, 94vw); background: var(--cream); color: var(--ink); overflow: hidden; }
-    .video-stage { position: relative; aspect-ratio: 16 / 9; background: #140F0B; }
-    .video-stage img { width: 100%; height: 100%; object-fit: cover; opacity: 0.86; }
-    .video-badge {
-      position: absolute;
-      bottom: 16px; left: 16px;
-      background: rgba(31, 22, 16, 0.86);
-      color: var(--cream);
-      padding: 8px 14px;
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+    .modal-top { display: flex; align-items: center; justify-content: space-between; padding: 16px 22px; border-bottom: 1px solid var(--border); }
+    .modal-close { background: transparent; border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px; cursor: pointer; color: var(--espresso-deep); font-weight: 600; font-family: inherit; }
+    .lightbox-img-wrap { background: #1E1611; display: flex; align-items: center; justify-content: center; max-height: 68vh; }
+    .lightbox-img-wrap img { max-width: 100%; max-height: 68vh; object-fit: contain; display: block; }
+    .modal-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 22px; flex-wrap: wrap; }
+    .video-modal-stage { position: relative; aspect-ratio: 16 / 9; background: #1E1611; overflow: hidden; }
+    .video-modal-stage img { width: 100%; height: 100%; object-fit: cover; opacity: 0.72; display: block; }
+    .video-modal-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(34, 24, 18, 0.9), rgba(34, 24, 18, 0.25));
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 28px; color: var(--cream); gap: 12px;
     }
-    .video-body { padding: 26px 28px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
 
     /* Responsive */
-    @media (max-width: 560px) {
-      .field-pair { grid-template-columns: 1fr; gap: 0; }
-    }
-    /* Responsive */
     @media (max-width: 1080px) {
-      .nav-links, .header-phone, .header-cta { display: none; }
+      .main-nav, .header-phone { display: none; }
       .hamburger { display: inline-flex; }
-      .trust-grid { grid-template-columns: 1fr 1fr; }
-      .hero-split { grid-template-columns: 1fr; height: auto; gap: 28px; }
-      .hero-copy { padding-right: 0; }
-      .hero-panorama { height: auto; aspect-ratio: 16 / 10; }
-      .trust-cell { border-bottom: 1px solid var(--rule-light); }
-      .space-stage, .cabins-grid, .films-layout, .brochure-layout { grid-template-columns: 1fr; }
-      .space-strip { grid-template-columns: 1fr 1fr; }
+      .hero-split, .wk-stage, .space-panel, .cabins-explorer, .brochure-grid { grid-template-columns: 1fr; }
+      .wk-ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .trio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 720px) {
-      .header-inner { height: 70px; }
-      .brand img { height: 34px; }
-      .brand-text .name { font-size: 20px; }
-      .hero-panorama { aspect-ratio: 4 / 3; height: auto; }
-      .trust-grid { grid-template-columns: 1fr; }
-      .trust-cell { border-right: none; padding: 18px 0 !important; }
-      .space-strip { grid-template-columns: 1fr; }
-      .mosaic-grid { grid-template-columns: 1fr; gap: 12px; }
-      .mosaic-tile, .mosaic-tile.span-third, .mosaic-tile.span-half, .mosaic-tile.span-quarter { grid-column: span 1; aspect-ratio: 4 / 3; }
-      .cabin-duo, .cabin-index { grid-template-columns: 1fr; }
-      .film-feature { min-height: 300px; }
-      .contact-row { flex-direction: column; gap: 4px; }
+      .header-actions .btn { display: none; }
+      .trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .wk-ribbon, .trio-grid, .cabin-list, .video-grid, .form-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .sticky-cta-text { display: none; }
+      .sticky-cta { padding: 8px; }
     }
   </style>
 </head>
-<body id="top">
+<body>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand" data-scroll="top">
-        <img src="./logo/7f-logo-espresso.svg" alt="7F Lodge and Events logo" />
-        <div class="brand-text">
-          <div class="name">7F Lodge &amp; Events</div>
-          <div class="loc">College Station, Texas</div>
-        </div>
+      <a class="brand-link" href="#top">
+        <img src="logo/7f-logo-espresso.svg" alt="7F Lodge and Events logo" />
+        <span class="brand-text">
+          <span class="brand-name">7F Lodge &amp; Events</span>
+          <span class="brand-loc">College Station, Texas</span>
+        </span>
       </a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#spaces" data-scroll="spaces">Spaces</a>
-        <a href="#gallery" data-scroll="gallery">Gallery</a>
-        <a href="#cabins" data-scroll="cabins">Cabins</a>
-        <a href="#stories" data-scroll="stories">Stories</a>
-        <a href="#brochure" data-scroll="brochure">Brochure</a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#weekend">Weekend</a>
+        <a href="#spaces">Spaces</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#cabins">Cabins</a>
+        <a href="#stories">Stories</a>
       </nav>
       <div class="header-actions">
-        <a href="#brochure" data-scroll="brochure" class="header-phone">(979) 690-0073</a>
-        <a href="#brochure" data-scroll="brochure" class="btn btn-olive header-cta">Download Brochure</a>
-        <button type="button" class="hamburger" id="menuOpenBtn" aria-label="Open menu">Menu &#9776;</button>
+        <a class="header-phone" href="tel:9796900073">(979) 690-0073</a>
+        <a class="btn btn-olive" href="#brochure">Request Brochure</a>
+        <button type="button" class="hamburger" id="btnMenuOpen" aria-label="Open menu">Menu &#9776;</button>
       </div>
     </div>
   </header>
 
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <div class="drawer-panel">
-      <div class="drawer-top">
-        <span class="serif" style="font-size:22px;font-weight:600;color:var(--espresso-deep);">7F Lodge &amp; Events</span>
-        <button type="button" class="drawer-close" id="menuCloseBtn" aria-label="Close menu">Close &#10005;</button>
+      <div>
+        <div class="drawer-top">
+          <span class="serif" style="font-size:24px;font-weight:600;">7F Lodge &amp; Events</span>
+          <button type="button" class="modal-close" id="btnMenuClose">Close &#10005;</button>
+        </div>
+        <div class="drawer-links">
+          <a href="#weekend">Your Wedding Weekend</a>
+          <a href="#spaces">The Spaces</a>
+          <a href="#gallery">Real Weddings Gallery</a>
+          <a href="#cabins">8 Overnight Cabins</a>
+          <a href="#stories">Couple Films</a>
+          <a href="#brochure">Request Brochure</a>
+        </div>
       </div>
-      <nav class="drawer-nav" aria-label="Mobile navigation">
-        <a href="#spaces" data-scroll="spaces">The Spaces</a>
-        <a href="#gallery" data-scroll="gallery">Real Weddings Gallery</a>
-        <a href="#cabins" data-scroll="cabins">8 Themed Cabins</a>
-        <a href="#stories" data-scroll="stories">Couple Stories</a>
-        <a href="#brochure" data-scroll="brochure">Brochure &amp; Tours</a>
-      </nav>
-      <a href="#brochure" data-scroll="brochure" class="btn btn-olive" style="width:100%;margin-top:8px;">Download Wedding Brochure</a>
-      <p style="font-size:13px;color:var(--muted);margin-top:auto;">16611 Royder Rd., College Station, TX 77845<br />(979) 690-0073 · Private Tours by Appointment</p>
+      <div class="drawer-foot">
+        <a class="btn btn-olive" href="#brochure" style="width:100%;">Request Wedding Brochure</a>
+        <div>16611 Royder Rd., College Station, TX 77845<br />(979) 690-0073 · Private Tours by Appointment</div>
+      </div>
     </div>
   </div>
 
-  <main>
-    <!-- HERO: 44 / 56 Split, Copy + Trust Facts Left, 100% Unobstructed Little White Chapel Right -->
-    <section class="estate-hero" aria-label="Hero">
+  <main id="top">
+    <section class="hero-estate textured" aria-label="Estate Hero">
       <div class="container hero-split">
-        <div class="hero-copy">
-          <div class="eyebrow">14 Wooded Acres · College Station, Texas</div>
-          <h1>A Little White Chapel in the Woods, Built for Your <em>Whole Wedding Weekend</em></h1>
-          <p class="hero-sub">Gather 12 to 250 guests across our iconic little white chapel, covered pavilion, climate-controlled reception hall, and eight overnight cabins.</p>
-          <div class="hero-actions">
-            <a href="#brochure" data-scroll="brochure" class="btn btn-olive">Download Wedding Brochure</a>
-            <a href="#spaces" data-scroll="spaces" class="btn btn-outline">Explore the Spaces</a>
+        <div class="hero-copy-col">
+          <span class="kicker">College Station, Texas · 14 Wooded Acres</span>
+          <h1 class="hero-h1">Timeless Chapel Weddings, <em>Unhurried Estate Weekends.</em></h1>
+          <p class="hero-sub">Gather 12 to 250 guests around our iconic little white chapel, covered flagstone patio, climate-controlled reception hall, Bridal Cottage, and eight private overnight cabins.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-olive" href="#brochure">Request Wedding Brochure</a>
+            <a class="btn btn-outline-dark" href="#weekend">See Your Weekend</a>
           </div>
-          <div class="hero-trust" aria-label="7F Lodge at a glance">
-            <div class="trust-cell"><div class="trust-val">25 Years</div><div class="trust-lbl">Family-Owned Estate</div></div>
-            <div class="trust-cell"><div class="trust-val">12 to 250</div><div class="trust-lbl">Seated Wedding Guests</div></div>
-            <div class="trust-cell"><div class="trust-val">All-Inclusive</div><div class="trust-lbl">Curated Packages</div></div>
-            <div class="trust-cell"><div class="trust-val">8 Cabins</div><div class="trust-lbl">On-Site Overnight Stays</div></div>
+          <div class="trust-strip">
+            <div>
+              <div class="trust-num">12 to 250</div>
+              <div class="trust-lbl">Guests Seated</div>
+            </div>
+            <div>
+              <div class="trust-num">8 Cabins</div>
+              <div class="trust-lbl">On Property</div>
+            </div>
+            <div>
+              <div class="trust-num">14 Acres</div>
+              <div class="trust-lbl">Wooded Estate</div>
+            </div>
+            <div>
+              <div class="trust-num">25 Years</div>
+              <div class="trust-lbl">Family Owned</div>
+            </div>
           </div>
         </div>
-        <div class="hero-panorama">
-          <img src="./photos/01-grounds-aerial-chapel-pond.jpg" alt="Unobstructed aerial view of the Little White Chapel, pond with fountain, windmill, and wooded grounds at 7F Lodge" />
+        <div class="hero-media-frame">
+          <div class="hero-media-inner">
+            <img src="photos/08-flagstone-aisle-chapel.jpg" alt="The Little White Chapel framed by floral ceremony benches at the end of the flagstone aisle at 7F Lodge" />
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- THE SPACES: Interactive Architectural Tabbed Showcase -->
-    <section class="spaces-band" id="spaces">
+    <section class="band band-linen textured" id="weekend">
       <div class="container">
-        <div class="spaces-header">
-          <div>
-            <div class="eyebrow">The Spaces</div>
-            <h2 class="section-title">Every Moment on One Private Estate</h2>
-          </div>
-          <div class="space-tabs" role="tablist" aria-label="Venue spaces">
-            <button type="button" class="space-tab active" data-space="0">Little White Chapel</button>
-            <button type="button" class="space-tab" data-space="1">Outdoor Pavilion</button>
-            <button type="button" class="space-tab" data-space="2">Indoor Reception</button>
-            <button type="button" class="space-tab" data-space="3">Bridal Cottage</button>
-          </div>
+        <div class="section-center" data-reveal>
+          <span class="kicker kicker-center">Your Wedding Weekend</span>
+          <h2 class="section-title">Picture Your Entire Weekend <em>On One Private Estate</em></h2>
+          <svg class="flourish-svg" viewBox="0 0 180 24" fill="none" aria-hidden="true">
+  <line x1="0" y1="12" x2="66" y2="12" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
+  <path d="M76 12 C82 5, 98 5, 104 12 C98 19, 82 19, 76 12 Z" stroke="currentColor" stroke-width="1.1" fill="none"/>
+  <path d="M90 4 L90 20" stroke="currentColor" stroke-opacity="0.55" stroke-width="1"/>
+  <circle cx="90" cy="12" r="2.2" fill="currentColor"/>
+  <line x1="114" y1="12" x2="180" y2="12" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
+</svg>
+          <p class="section-lead">Click through each moment of a 7F Lodge celebration, from Friday cabin check-in to dancing beneath the market lights.</p>
         </div>
 
-        <div class="space-stage" id="spaceStage">
-          <div class="space-photo"><img id="spImg" src="./photos/08-flagstone-aisle-chapel.jpg" alt="The Little White Chapel" /></div>
-          <div class="space-detail">
-            <div class="eyebrow" id="spKicker">Ceremony · 12 to 250 Guests</div>
+        <div class="wk-ribbon" id="wkRibbon" role="tablist" aria-label="Wedding weekend steps" data-reveal></div>
+
+        <div class="wk-stage" id="wkStage" aria-live="polite" data-reveal>
+          <div class="wk-stage-media">
+            <img id="wkImg" src="photos/15-hill-country-lodge-cabin.jpg" alt="Hill Country Lodge overnight cabin interior" />
+          </div>
+          <div class="wk-stage-body">
+            <span class="stage-pill" id="wkTime">Friday Evening</span>
+            <h3 class="wk-stage-title" id="wkTitle">Unpack Once, Breathe Out, and Welcome Your Favorite People</h3>
+            <p class="wk-stage-copy" id="wkCopy"></p>
+            <div class="wk-stage-note" id="wkNote"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-cream textured" id="spaces">
+      <div class="container">
+        <div class="section-center" data-reveal>
+          <span class="kicker kicker-center">Explore the Grounds</span>
+          <h2 class="section-title">Five Distinct Settings, <em>All Within Walking Distance</em></h2>
+          <p class="section-lead">Select any space below to tour the exact photography, seating flow, and hospitality details included on our 14 wooded acres.</p>
+        </div>
+
+        <div class="space-tabs" id="spaceTabs" role="tablist" aria-label="Venue spaces" data-reveal></div>
+
+        <div class="space-panel" id="spacePanel" aria-live="polite" data-reveal>
+          <div class="space-feature-media is-arch" id="spMediaWrap">
+            <img id="spImg" src="photos/02-little-white-chapel-portrait.jpg" alt="The Little White Chapel" />
+          </div>
+          <div class="space-feature-copy">
+            <span class="kicker" id="spEyebrow">Ceremony Centerpiece</span>
             <h3 id="spTitle">The Little White Chapel</h3>
-            <p id="spDesc">Our signature white chapel sits at the end of a flagstone aisle overlooking the pond, ready for intimate elopements or full seated celebrations surrounded by mature Texas trees.</p>
-            <div class="spec-list" id="spSpecs">
-              <div class="spec-row"><span>Capacity</span><span>12 to 250 seated guests</span></div>
-              <div class="spec-row"><span>Setting</span><span>Flagstone aisle overlooking the pond</span></div>
-              <div class="spec-row"><span>Experience</span><span>Private wooded backdrop minutes from Texas A&amp;M</span></div>
+            <p id="spCopy"></p>
+            <div class="pill-row" id="spPills"></div>
+            <a class="btn btn-olive" href="#brochure">Request Packages &amp; Availability</a>
+          </div>
+        </div>
+
+        <div class="trio-grid" data-reveal>
+          <article class="trio-card">
+            <div class="trio-media">
+              <img src="photos/04-couple-chapel-steps-veil.jpg" alt="Bride and groom kissing on the steps of the Little White Chapel" />
             </div>
-            <a href="#brochure" data-scroll="brochure" class="btn btn-olive">Request Wedding Brochure</a>
-          </div>
-        </div>
-
-        <div class="space-strip" aria-label="Quick space selector">
-          <button type="button" class="strip-btn active" data-space="0">
-            <img src="./photos/08-flagstone-aisle-chapel.jpg" alt="Little White Chapel" />
-            <div><strong>Little White Chapel</strong><span>12 to 250 guests</span></div>
-          </button>
-          <button type="button" class="strip-btn" data-space="1">
-            <img src="./photos/10-outdoor-reception-tablescape.jpg" alt="Covered Pavilion" />
-            <div><strong>Covered Pavilion</strong><span>Market lights &amp; patio</span></div>
-          </button>
-          <button type="button" class="strip-btn" data-space="2">
-            <img src="./photos/09-indoor-reception-room.jpg" alt="Indoor Reception Hall" />
-            <div><strong>Indoor Reception</strong><span>Climate-controlled</span></div>
-          </button>
-          <button type="button" class="strip-btn" data-space="3">
-            <img src="./photos/17-bridal-cottage-interior.jpg" alt="Bridal Cottage" />
-            <div><strong>Bridal Cottage</strong><span>All-inclusive ease</span></div>
-          </button>
+            <h4>The Chapel Steps</h4>
+            <p>Crisp white architecture framed with fresh florals for iconic portraits right after your vows.</p>
+          </article>
+          <article class="trio-card">
+            <div class="trio-media">
+              <img src="photos/11-sweetheart-tablescape-detail.jpg" alt="Wedding tablescape with blush runner, gold chargers, and taper candles" />
+            </div>
+            <h4>Candlelit Dining Details</h4>
+            <p>Warm indoor and flagstone patio reception spaces styled for effortless family-style or plated dining.</p>
+          </article>
+          <article class="trio-card">
+            <div class="trio-media">
+              <img src="photos/17-bridal-cottage-interior.jpg" alt="Inside the Bridal Cottage lounge with vintage upholstered seating" />
+            </div>
+            <h4>Bridal Cottage Lounge</h4>
+            <p>Our private wood-paneled Sunday House reserved for unhurried morning prep steps from the aisle.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- REAL WEDDINGS GALLERY: Full-Bleed Soft Linen, Borderless Mosaic -->
-    <section class="gallery-band" id="gallery">
-      <div class="container">
-        <div class="gallery-top">
-          <div>
-            <div class="eyebrow">Real Weddings</div>
-            <h2 class="section-title">Celebrations Across the Grounds</h2>
-          </div>
-          <div class="filter-tabs" role="tablist" aria-label="Filter gallery">
-            <button type="button" class="filter-tab active" data-cat="all">All (16)</button>
-            <button type="button" class="filter-tab" data-cat="chapel">Chapel</button>
-            <button type="button" class="filter-tab" data-cat="couples">Couples</button>
-            <button type="button" class="filter-tab" data-cat="receptions">Receptions</button>
-            <button type="button" class="filter-tab" data-cat="cabins">Cabins &amp; Grounds</button>
+    <section class="cinematic-break" aria-label="Estate aerial atmosphere">
+      <img src="photos/01-grounds-aerial-chapel-pond.jpg" alt="Aerial view of the Little White Chapel, pond with fountain, windmill, and 14 wooded acres at 7F Lodge" />
+      <div class="cinematic-vignette">
+        <div class="container">
+          <div class="cinematic-quote-wrap" data-reveal>
+            <p class="cinematic-quote">"Everything felt calm, personal, and deeply cared for. Having our chapel ceremony, patio dinner, and cabins all in one place made it the best weekend of our lives."</p>
+            <div class="cinematic-attr">Real 7F Lodge Couple · 25 Years of Family Hospitality</div>
           </div>
         </div>
-        <div class="mosaic-grid" id="galleryGrid"></div>
       </div>
     </section>
 
-    <!-- STAY THE WEEKEND: Full-Bleed Warm Sage Mist Band -->
-    <section class="cabins-band" id="cabins">
+    <section class="band band-sage textured" id="gallery">
       <div class="container">
-        <div class="cabins-grid">
-          <div class="cabin-duo">
-            <figure>
-              <img src="./photos/14-the-barn-cabin-tub.jpg" alt="Inside The Barn cabin with reclaimed wood walls and soaking tub" />
-              <figcaption>The Barn cabin · Overnight B&amp;B Stay</figcaption>
-            </figure>
-            <figure>
-              <img src="./photos/16-batts-ferry-cabin-tub.jpg" alt="Batt's Ferry Log Cabin corner soaking tub" />
-              <figcaption>Batt's Ferry Log Cabin · Knotty Pine Retreat</figcaption>
-            </figure>
-          </div>
-          <div>
-            <div class="eyebrow">Stay the Weekend</div>
-            <h2 class="section-title">Eight Themed Overnight Cabins</h2>
-            <p class="cabin-lead">Turn your wedding day into an unhurried weekend retreat. Your wedding party and closest family stay steps from the chapel across eight private B&amp;B cabins.</p>
-            <div class="cabin-index">
-              <div class="cabin-item"><h3>The Barn cabin</h3><p>Reclaimed wood walls, curtained soaking tub, and private wooded porch.</p></div>
-              <div class="cabin-item"><h3>Hill Country Lodge</h3><p>Handcrafted twig bed frame, warm tin ceiling, and serene Texas lodge style.</p></div>
-              <div class="cabin-item"><h3>Batt's Ferry Log Cabin</h3><p>Knotty pine walls and a quiet corner soaking tub for a restful morning.</p></div>
-              <div class="cabin-item"><h3>Sugar Shack</h3><p>Cozy wooded hideaway tailored for couples or close family celebrating.</p></div>
-              <div class="cabin-item"><h3>Spain</h3><p>Warm Old World textures and intimate overnight comfort on the grounds.</p></div>
-              <div class="cabin-item"><h3>France</h3><p>Romantic European-inspired B&amp;B suite popular with bridal parties.</p></div>
-              <div class="cabin-item"><h3>Mexico</h3><p>Vibrant Southwestern warmth and private porch seating near the patio.</p></div>
-              <div class="cabin-item"><h3>Sully's Place</h3><p>Classic Aggieland heritage cabin welcoming guests for the full weekend.</p></div>
+        <div class="section-center" data-reveal>
+          <span class="kicker kicker-center">Real Weddings Gallery</span>
+          <h2 class="section-title">Real Couples, <em>Real Texas Light</em></h2>
+          <p class="section-lead">Browse 16 authentic photographs from 7F Lodge weddings, spaces, and cabins. Click any photo to expand.</p>
+        </div>
+
+        <div class="filter-bar" id="galleryFilters" role="tablist" aria-label="Filter gallery photos">
+          <button type="button" class="filter-btn active" data-cat="all">All (16)</button>
+          <button type="button" class="filter-btn" data-cat="chapel">Chapel</button>
+          <button type="button" class="filter-btn" data-cat="couples">Couples</button>
+          <button type="button" class="filter-btn" data-cat="receptions">Receptions</button>
+          <button type="button" class="filter-btn" data-cat="cabins">Cabins &amp; Grounds</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid" data-reveal></div>
+      </div>
+    </section>
+
+    <section class="band band-olive textured textured-dark" id="cabins">
+      <div class="container">
+        <div class="section-center" data-reveal>
+          <span class="kicker kicker-center kicker-light">Stay the Weekend</span>
+          <h2 class="section-title">Eight Themed Cabins <em>Tucked Among the Trees</em></h2>
+          <p class="section-lead">Keep your wedding party and closest family right on property. Select any of our eight private overnight B&amp;B cabins to explore its character.</p>
+        </div>
+
+        <div class="cabins-explorer" data-reveal>
+          <div class="cabin-spotlight" id="cabinSpotlight" aria-live="polite">
+            <div class="cabin-spot-media">
+              <img id="cabImg" src="photos/14-the-barn-cabin-tub.jpg" alt="Inside The Barn cabin at 7F Lodge" />
+            </div>
+            <div class="cabin-spot-body">
+              <span class="cabin-spot-vibe" id="cabVibe">Rustic Romantic · Honeymoon Favorite</span>
+              <h3 class="cabin-spot-name" id="cabName">The Barn cabin</h3>
+              <p class="cabin-spot-summary" id="cabSummary"></p>
+              <div class="cabin-spot-tags" id="cabTags"></div>
+              <div class="cabin-spot-cap" id="cabCap"></div>
+              <a class="btn btn-cream" href="#brochure">Request Weekend Cabin Packages</a>
             </div>
           </div>
+          <div class="cabin-list" id="cabinList" role="tablist" aria-label="Eight overnight cabins"></div>
         </div>
       </div>
     </section>
 
-    <!-- COUPLE STORIES & FILMS: Full-Bleed Deep Espresso Band (Zero Outbound Links) -->
-    <section class="stories-band" id="stories">
+    <section class="band band-espresso textured textured-dark" id="stories">
       <div class="container">
-        <div class="stories-top">
-          <div>
-            <div class="eyebrow">Couple Stories &amp; Walkthroughs</div>
-            <blockquote class="stories-quote">"Our guests are still talking about the little white chapel, staying in the cabins together, and how calm the entire weekend felt."</blockquote>
-          </div>
-          <a href="#brochure" data-scroll="brochure" class="btn btn-cream">Request Wedding Brochure</a>
+        <div class="section-center" data-reveal>
+          <span class="kicker kicker-center kicker-light">Couple Films &amp; Walkthroughs</span>
+          <h2 class="section-title">See 7F Lodge <em>Come to Life</em></h2>
+          <p class="section-lead">Watch real walkthroughs and couple stories right here on our page, then request your wedding brochure below.</p>
         </div>
 
-        <div class="films-layout">
-          <button type="button" class="film-feature" data-video="0">
-            <img src="./photos/01-grounds-aerial-chapel-pond.jpg" alt="7F Lodge Tour aerial view" />
-            <div class="film-scrim"></div>
-            <div class="film-info">
-              <span class="play-pill">&#9654; Play Film · 2:06</span>
-              <div>
-                <span class="film-kind">Live Property Walkthrough · Plays Right Here</span>
-                <h3>7F Lodge Tour: Chapel, Pavilion &amp; 8 Themed Cabins</h3>
+        <div class="video-grid" id="videoGrid" data-reveal></div>
+      </div>
+    </section>
+
+    <section class="band band-cream textured" id="brochure">
+      <div class="container">
+        <div class="brochure-grid">
+          <div data-reveal>
+            <span class="kicker">Plan Your Celebration</span>
+            <h2 class="section-title">Request Our Wedding <em>Brochure &amp; Availability</em></h2>
+            <p class="section-lead">Receive our complete guide to all-inclusive wedding packages, elopements, and weekend cabin stays immediately, with private tours available by appointment.</p>
+            <div class="estate-details">
+              <div class="estate-row">
+                <strong>Address</strong>
+                <span>16611 Royder Rd., College Station, TX 77845</span>
+              </div>
+              <div class="estate-row">
+                <strong>Phone</strong>
+                <span>(979) 690-0073</span>
+              </div>
+              <div class="estate-row">
+                <strong>Hospitality</strong>
+                <span>Family Owned for 25 Years · Private Tours by Appointment</span>
               </div>
             </div>
-          </button>
-          <div class="film-stack">
-            <button type="button" class="film-secondary" data-video="1">
-              <img src="./photos/03-chapel-ceremony-kiss.jpg" alt="Little White Chapel Wedding Day" />
-              <div class="film-scrim"></div>
-              <div class="film-info">
-                <span class="play-pill">&#9654; 2:06</span>
-                <div>
-                  <span class="film-kind">Real Wedding Day Film</span>
-                  <h3>7F Lodge Little White Chapel Wedding Day</h3>
+          </div>
+
+          <div class="form-card" data-reveal>
+            <div class="mode-tabs" role="tablist" aria-label="Inquiry type">
+              <button type="button" class="mode-tab active" data-mode="brochure">Wedding Brochure</button>
+              <button type="button" class="mode-tab" data-mode="tour">Schedule a Tour</button>
+            </div>
+            <form id="brochureForm">
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="fName">Your Full Name</label>
+                  <input id="fName" name="name" type="text" required placeholder="e.g., Claire &amp; Austin Bennett" />
                 </div>
-              </div>
-            </button>
-            <button type="button" class="film-secondary" data-video="2">
-              <img src="./photos/06-recessional-confetti.jpg" alt="What Couples Say About 7F Lodge" />
-              <div class="film-scrim"></div>
-              <div class="film-info">
-                <span class="play-pill">&#9654; 0:46</span>
-                <div>
-                  <span class="film-kind">Verified Couple Reviews</span>
-                  <h3>What Couples Say About 7F Lodge</h3>
-                </div>
-              </div>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- WEDDING BROCHURE & PRIVATE TOURS -->
-    <section class="brochure-band" id="brochure">
-      <div class="container">
-        <div class="brochure-layout">
-          <div class="brochure-copy">
-            <div class="eyebrow">Wedding Brochure &amp; Private Tours</div>
-            <h2 class="section-title">Start Planning Your Wedding Weekend</h2>
-            <p>See what is included in our all-inclusive wedding packages, elopements, and weekend cabin stays. Your brochure arrives immediately after you submit your details, and our team is happy to arrange a private tour by appointment.</p>
-            <div class="contact-list">
-              <div class="contact-row"><strong>Location</strong><span>16611 Royder Rd., College Station, TX 77845</span></div>
-              <div class="contact-row"><strong>Phone</strong><span>(979) 690-0073</span></div>
-              <div class="contact-row"><strong>Tours</strong><span>Private Tours by Appointment</span></div>
-            </div>
-          </div>
-          <div class="form-surface">
-            <div class="form-tabs">
-              <button type="button" class="form-tab active" data-mode="brochure">Wedding Brochure</button>
-              <button type="button" class="form-tab" data-mode="tour">Schedule a Tour</button>
-            </div>
-            <form id="previewLeadForm">
-              <div class="field-row">
-                <label for="fName">Your Full Name</label>
-                <input id="fName" type="text" placeholder="Hannah &amp; Colton" required />
-              </div>
-              <div class="field-pair">
-                <div class="field-row">
+                <div class="field">
                   <label for="fEmail">Email Address</label>
-                  <input id="fEmail" type="email" placeholder="couple@email.com" required />
+                  <input id="fEmail" name="email" type="email" required placeholder="you@example.com" />
                 </div>
-                <div class="field-row">
+                <div class="field">
                   <label for="fPhone">Phone Number</label>
-                  <input id="fPhone" type="tel" placeholder="(979) 555-0199" required />
+                  <input id="fPhone" name="phone" type="tel" required placeholder="(979) 555-0199" />
                 </div>
-              </div>
-              <div class="field-pair">
-                <div class="field-row">
+                <div class="field">
                   <label for="fDate">Target Wedding Date</label>
-                  <input id="fDate" type="text" placeholder="Month and Year" />
+                  <input id="fDate" name="date" type="date" />
                 </div>
-                <div class="field-row">
+                <div class="field">
                   <label for="fGuests">Estimated Guest Count</label>
-                  <select id="fGuests">
-                  <option>Elopement / Intimate (12 to 40 guests)</option>
-                  <option selected>Classic Celebration (50 to 150 guests)</option>
-                  <option>Full Chapel Celebration (150 to 250 guests)</option>
+                  <select id="fGuests" name="guests">
+                    <option value="12-40">Elopement / Intimate (12 to 40 guests)</option>
+                    <option value="50-150" selected>Classic Celebration (50 to 150 guests)</option>
+                    <option value="150-250">Full Chapel Celebration (150 to 250 guests)</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="fSource">How Did You Find Us?</label>
+                  <select id="fSource" name="source">
+                    <option value="Google Search">Google Search</option>
+                    <option value="Instagram">Instagram (@7f.lodge)</option>
+                    <option value="Couple Reviews">YouTube / Couple Reviews</option>
+                    <option value="The Knot">The Knot / WeddingWire</option>
+                    <option value="Referral">Friend or Family Referral</option>
                   </select>
                 </div>
               </div>
-              <div class="field-row">
-                <label for="fSource">How Did You Find Us?</label>
-                <select id="fSource">
-                  <option>Google Search</option>
-                  <option>Instagram (@7f.lodge)</option>
-                  <option>YouTube / Couple Reviews</option>
-                  <option>The Knot / WeddingWire</option>
-                  <option>Friend or Family Referral</option>
-                </select>
+              <button type="submit" class="btn btn-olive" id="fSubmit" style="width:100%;margin-top:20px;padding:15px 24px;">Download Your Copy Now</button>
+              <p class="form-foot">Instant brochure delivery · No obligation · Private tours by appointment</p>
+              <div class="form-success" id="formSuccess" role="status">
+                <strong>Thank you!</strong> In the live site, this submits directly to 7F Lodge's existing Wedding Booking System form and delivers your Wedding Brochure immediately.
               </div>
-              <button type="submit" class="btn btn-olive" id="formSubmitBtn" style="width:100%;">Download Your Copy Now</button>
-              <p class="form-note">Instant brochure delivery · No obligation · Private tours by appointment</p>
-              <div class="form-success" id="formSuccess">Thank you. In the live site, this submits directly to 7F Lodge's existing Wedding Booking System form and delivers your Wedding Brochure immediately.</div>
             </form>
           </div>
         </div>
@@ -1152,242 +1098,326 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer textured textured-dark">
     <div class="container">
       <div class="footer-inner">
         <div class="footer-brand">
-          <img src="./logo/7f-logo-cream.svg" alt="7F Lodge and Events" />
+          <img src="logo/7f-logo-cream.svg" alt="7F Lodge and Events cream logo" />
           <div>
-            <div class="serif" style="font-size:22px;color:var(--cream);">7F Lodge &amp; Events</div>
-            <div style="font-size:13px;">16611 Royder Rd., College Station, TX 77845 · (979) 690-0073</div>
+            <div class="serif" style="font-size:24px;color:var(--cream);line-height:1.1;">7F Lodge &amp; Events</div>
+            <div style="font-size:13px;color:rgba(247,243,233,0.72);">16611 Royder Rd., College Station, TX 77845 · (979) 690-0073</div>
           </div>
         </div>
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="#spaces" data-scroll="spaces">Spaces</a>
-          <a href="#gallery" data-scroll="gallery">Gallery</a>
-          <a href="#cabins" data-scroll="cabins">Cabins</a>
-          <a href="#stories" data-scroll="stories">Stories</a>
-          <a href="#brochure" data-scroll="brochure">Brochure</a>
-        </nav>
+        <div class="footer-links">
+          <a href="#weekend">Weekend</a>
+          <a href="#spaces">Spaces</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#cabins">Cabins</a>
+          <a href="#stories">Stories</a>
+          <a href="#brochure">Brochure</a>
+        </div>
       </div>
       <div class="footer-bottom">
         <span>Family Owned for 25 Years · College Station, Texas</span>
-        <span>Private Tours by Appointment · All-Inclusive Wedding Venue &amp; 8 Themed Overnight Cabins</span>
+        <span>Private Tours by Appointment · Little White Chapel, Reception Hall &amp; 8 Themed Overnight Cabins</span>
       </div>
     </div>
   </footer>
 
-  <!-- Lightbox Modal -->
+  <div class="sticky-cta" id="stickyCta" aria-label="Quick brochure request">
+    <span class="sticky-cta-text">Ready to see packages &amp; availability?</span>
+    <a class="btn btn-olive" href="#brochure">Get the Wedding Brochure</a>
+  </div>
+
   <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Photo gallery viewer">
-    <div class="lightbox-box">
-      <div class="lightbox-top">
-        <span id="lbCounter" style="font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:var(--sage);"></span>
-        <button type="button" class="modal-btn" id="lbClose">Close &#10005;</button>
+    <div class="modal-box">
+      <div class="modal-top">
+        <strong id="lbTitle" class="serif" style="font-size:24px;">Photo Title</strong>
+        <button type="button" class="modal-close" id="lbClose">Close &#10005;</button>
       </div>
-      <img class="lightbox-img" id="lbImg" src="./photos/01-grounds-aerial-chapel-pond.jpg" alt="" />
-      <div class="lightbox-foot">
-        <div>
-          <div class="serif" id="lbTitle" style="font-size:26px;color:var(--cream);"></div>
-          <div id="lbCaption" style="font-size:14px;color:rgba(247,243,233,0.78);"></div>
-        </div>
-        <div style="display:flex;gap:10px;">
-          <button type="button" class="modal-btn" id="lbPrev">&#8592; Prev</button>
-          <button type="button" class="modal-btn" id="lbNext">Next &#8594;</button>
+      <div class="lightbox-img-wrap">
+        <img id="lbImg" src="photos/01-grounds-aerial-chapel-pond.jpg" alt="7F Lodge photo preview" />
+      </div>
+      <div class="modal-foot">
+        <span id="lbCap" style="font-size:14px;color:var(--muted);"></span>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-outline-dark" id="lbPrev" style="padding:8px 16px;">&#8592; Prev</button>
+          <button type="button" class="btn btn-outline-dark" id="lbNext" style="padding:8px 16px;">Next &#8594;</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- On-Page Video Modal -->
   <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-label="Couple story film preview">
-    <div class="video-box">
-      <div class="video-stage">
-        <img id="vmImg" src="./photos/01-grounds-aerial-chapel-pond.jpg" alt="" />
-        <div class="video-badge">On-Site Player · <span id="vmLabel"></span></div>
+    <div class="modal-box" style="max-width:780px;">
+      <div class="modal-top">
+        <strong id="vmTitle" class="serif" style="font-size:24px;">Couple Story Film</strong>
+        <button type="button" class="modal-close" id="vmClose">Close &#10005;</button>
       </div>
-      <div class="video-body">
-        <div>
-          <div class="eyebrow" id="vmKind"></div>
-          <div class="serif" id="vmTitle" style="font-size:28px;color:var(--espresso-deep);margin-top:4px;"></div>
-          <p style="font-size:14px;color:var(--muted);margin-top:4px;">Plays natively on 7flodge.com so couples stay right here to request the brochure.</p>
+      <div class="video-modal-stage">
+        <img id="vmImg" src="photos/01-grounds-aerial-chapel-pond.jpg" alt="7F Lodge film preview" />
+        <div class="video-modal-overlay">
+          <span class="stage-pill" id="vmBadge" style="align-self:center;">Film</span>
+          <h3 class="serif" id="vmHeadline" style="font-size:32px;font-weight:500;"></h3>
+          <p id="vmSummary" style="max-width:52ch;font-size:15px;color:rgba(247,243,233,0.9);"></p>
+          <div style="font-size:12.5px;color:var(--rose-light);letter-spacing:0.06em;">On-Site Player · Self-hosted on 7flodge.com so couples stay right here to request the brochure.</div>
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-olive" id="vmBrochure">Request Wedding Brochure</button>
-          <button type="button" class="modal-btn" id="vmClose" style="color:var(--espresso-deep);border-color:var(--rule);">Close</button>
-        </div>
+      </div>
+      <div class="modal-foot">
+        <span id="vmDur" style="font-size:13.5px;color:var(--muted);font-weight:600;"></span>
+        <a class="btn btn-olive" href="#brochure" id="vmCta">Request Wedding Brochure</a>
       </div>
     </div>
   </div>
 
   <script>
-    const PHOTOS = [{"id":1,"file":"photos/01-grounds-aerial-chapel-pond.jpg","cat":"cabins","title":"14 Wooded Acres","caption":"Aerial view of the little white chapel, pond with fountain, windmill, and ceremony lawn","span":"wide"},{"id":2,"file":"photos/02-little-white-chapel-portrait.jpg","cat":"chapel","title":"The Little White Chapel","caption":"Signature chapel facade framed with a floral arch and white ceremony benches","span":"tall"},{"id":3,"file":"photos/03-chapel-ceremony-kiss.jpg","cat":"chapel","title":"Ceremony at the Doors","caption":"Outdoor chapel ceremony overlooking the pond and wooded grounds","span":"wide"},{"id":4,"file":"photos/04-couple-chapel-steps-veil.jpg","cat":"couples","title":"Chapel Steps Portrait","caption":"Veil flowing on the chapel steps under a fresh floral garland","span":"med"},{"id":5,"file":"photos/05-bethany-darren-chapel-side.jpg","cat":"couples","title":"Evening Glow","caption":"Couple portrait beside the lit windows of the little white chapel","span":"tall"},{"id":6,"file":"photos/06-recessional-confetti.jpg","cat":"couples","title":"Flagstone Recessional","caption":"Newlyweds walking down the flagstone aisle under a shower of confetti","span":"med"},{"id":7,"file":"photos/07-recessional-golden-hour.jpg","cat":"couples","title":"Golden Hour Celebration","caption":"Late afternoon Texas light behind the chapel as guests cheer","span":"wide"},{"id":8,"file":"photos/08-flagstone-aisle-chapel.jpg","cat":"chapel","title":"The Flagstone Aisle","caption":"Ceremony benches lined with florals leading up to the chapel","span":"med"},{"id":9,"file":"photos/09-indoor-reception-room.jpg","cat":"receptions","title":"Indoor Reception Hall","caption":"Climate-controlled indoor reception space with wood beams and chandeliers","span":"wide"},{"id":10,"file":"photos/10-outdoor-reception-tablescape.jpg","cat":"receptions","title":"Patio Under Market Lights","caption":"Long reception dining table on the flagstone patio beneath string lights","span":"med"},{"id":11,"file":"photos/11-sweetheart-tablescape-detail.jpg","cat":"receptions","title":"Reception Tablescape","caption":"Blush runner, gold chargers, taper candles, and timeless dining details","span":"med"},{"id":12,"file":"photos/12-mr-mrs-cake.jpg","cat":"receptions","title":"Sweet Celebration Details","caption":"Two-tier wedding cake styled on natural wood alongside bridal florals","span":"med"},{"id":13,"file":"photos/13-vintage-ford-truck-boots.jpg","cat":"couples","title":"Texas Estate Character","caption":"Bridal portrait with the venue's vintage turquoise Ford truck","span":"med"},{"id":14,"file":"photos/14-the-barn-cabin-tub.jpg","cat":"cabins","title":"The Barn cabin","caption":"Inside The Barn cabin: reclaimed wood walls, curtained soaking tub, and cozy bookshelves","span":"wide"},{"id":15,"file":"photos/15-hill-country-lodge-cabin.jpg","cat":"cabins","title":"Hill Country Lodge Cabin","caption":"Warm Texas cabin retreat with handcrafted twig bed and tin ceiling","span":"med"},{"id":16,"file":"photos/16-batts-ferry-cabin-tub.jpg","cat":"cabins","title":"Batt's Ferry Log Cabin","caption":"Knotty pine log cabin featuring a private corner soaking tub","span":"med"}];
-    const SPACES = [
-      {
-        img: "photos/08-flagstone-aisle-chapel.jpg",
-        kicker: "Ceremony · 12 to 250 Guests",
-        title: "The Little White Chapel",
-        desc: "Our signature white chapel sits at the end of a flagstone aisle overlooking the pond, ready for intimate elopements or full seated celebrations surrounded by mature Texas trees.",
-        specs: [["Capacity", "12 to 250 seated guests"], ["Setting", "Flagstone aisle overlooking the pond"], ["Experience", "Private wooded backdrop minutes from Texas A&M"]]
-      },
-      {
-        img: "photos/10-outdoor-reception-tablescape.jpg",
-        kicker: "Outdoor Dining & Dancing",
-        title: "Covered Pavilion & Flagstone Patio",
-        desc: "Host dinner beneath warm market lights with open-air Texas breezes, sunset views across the lawn, and a seamless walk from cocktail hour to your grand send-off.",
-        specs: [["Atmosphere", "Overhead market lights & open lawn"], ["Transition", "Steps from the chapel & pond"], ["Style", "Long banquet or round reception seating"]]
-      },
-      {
-        img: "photos/09-indoor-reception-room.jpg",
-        kicker: "Year-Round Comfort",
-        title: "Climate-Controlled Indoor Reception Hall",
-        desc: "Warm wood beams, soft chandelier light, and full climate control give every Texas wedding a comfortable, weather-proof celebration space in every season.",
-        specs: [["Comfort", "Full heating & air conditioning"], ["Details", "Exposed wood beams & chandeliers"], ["Flexibility", "Seamless backup or primary reception hall"]]
-      },
-      {
-        img: "photos/17-bridal-cottage-interior.jpg",
-        kicker: "Getting Ready & All-Inclusive Ease",
-        title: "Bridal Cottage & All-Inclusive Packages",
-        desc: "Start the morning relaxed in the Bridal Cottage with an experienced family team and curated decor closet so you focus on celebrating, not logistics.",
-        specs: [["Morning Prep", "Private Bridal Cottage on site"], ["Coordination", "25 years of family-owned hospitality"], ["Packages", "All-inclusive options & curated decor"]]
-      }
-    ];
-    const VIDEOS = [
-      { img: "photos/01-grounds-aerial-chapel-pond.jpg", kind: "Live Property Walkthrough", title: "7F Lodge Tour: Chapel, Pavilion & 8 Themed Cabins", dur: "2:06" },
-      { img: "photos/03-chapel-ceremony-kiss.jpg", kind: "Real Wedding Day Film", title: "7F Lodge Little White Chapel Wedding Day", dur: "2:06" },
-      { img: "photos/06-recessional-confetti.jpg", kind: "Verified Couple Reviews", title: "What Couples Say About 7F Lodge", dur: "0:46" }
-    ];
+    const PHOTOS = [{"id":1,"file":"photos/01-grounds-aerial-chapel-pond.jpg","cat":"cabins","title":"14 Wooded Acres","caption":"Aerial view of the little white chapel, pond with fountain, windmill, and ceremony lawn"},{"id":2,"file":"photos/02-little-white-chapel-portrait.jpg","cat":"chapel","title":"The Little White Chapel","caption":"Signature chapel facade framed with a floral arch and white ceremony benches"},{"id":3,"file":"photos/03-chapel-ceremony-kiss.jpg","cat":"chapel","title":"Ceremony at the Doors","caption":"Outdoor chapel ceremony overlooking the pond and wooded grounds"},{"id":4,"file":"photos/04-couple-chapel-steps-veil.jpg","cat":"couples","title":"Chapel Steps Portrait","caption":"Veil flowing on the chapel steps under a fresh floral garland"},{"id":5,"file":"photos/05-bethany-darren-chapel-side.jpg","cat":"couples","title":"Evening Glow","caption":"Couple portrait beside the lit windows of the little white chapel"},{"id":6,"file":"photos/06-recessional-confetti.jpg","cat":"couples","title":"Flagstone Recessional","caption":"Newlyweds walking down the flagstone aisle under a shower of confetti"},{"id":7,"file":"photos/07-recessional-golden-hour.jpg","cat":"couples","title":"Golden Hour Celebration","caption":"Late afternoon Texas light behind the chapel as guests cheer"},{"id":8,"file":"photos/08-flagstone-aisle-chapel.jpg","cat":"chapel","title":"The Flagstone Aisle","caption":"Ceremony benches lined with florals leading up to the chapel"},{"id":9,"file":"photos/09-indoor-reception-room.jpg","cat":"receptions","title":"Indoor Reception Hall","caption":"Climate-controlled indoor reception space with wood beams and chandeliers"},{"id":10,"file":"photos/10-outdoor-reception-tablescape.jpg","cat":"receptions","title":"Patio Under Market Lights","caption":"Long reception dining table on the flagstone patio beneath string lights"},{"id":11,"file":"photos/11-sweetheart-tablescape-detail.jpg","cat":"receptions","title":"Reception Tablescape","caption":"Blush runner, gold chargers, taper candles, and timeless dining details"},{"id":12,"file":"photos/12-mr-mrs-cake.jpg","cat":"receptions","title":"Sweet Celebration Details","caption":"Two-tier wedding cake styled on natural wood alongside bridal florals"},{"id":13,"file":"photos/13-vintage-ford-truck-boots.jpg","cat":"couples","title":"Texas Estate Character","caption":"Bridal portrait with the venue's vintage turquoise Ford truck"},{"id":14,"file":"photos/14-the-barn-cabin-tub.jpg","cat":"cabins","title":"The Barn cabin","caption":"Inside The Barn cabin: reclaimed wood walls, curtained soaking tub, and cozy bookshelves"},{"id":15,"file":"photos/15-hill-country-lodge-cabin.jpg","cat":"cabins","title":"Hill Country Lodge Cabin","caption":"Warm Texas cabin retreat with handcrafted twig bed and tin ceiling"},{"id":16,"file":"photos/16-batts-ferry-cabin-tub.jpg","cat":"cabins","title":"Batt's Ferry Log Cabin","caption":"Knotty pine log cabin corner soaking tub designed for a quiet weekend stay"}];
+    const WEEKEND = [{"id":"friday","step":"01","time":"Friday Evening","label":"Arrive & Settle Into the Cabins","title":"Unpack Once, Breathe Out, and Welcome Your Favorite People","copy":"Your wedding party and closest family check into eight private themed cabins tucked among 14 wooded acres. Pour a glass on the porch, walk the grounds at dusk, and let the weekend begin without rushing across town.","note":"Your wedding party never has to leave the property.","photo":"photos/15-hill-country-lodge-cabin.jpg","photoAlt":"Hill Country Lodge overnight cabin interior at 7F Lodge","caption":"Hill Country Lodge Cabin · One of 8 private overnight B&B cabins on property"},{"id":"saturday","step":"02","time":"Saturday Morning","label":"Unhurried Prep in the Bridal Cottage","title":"Soft Morning Light, Coffee, and Quiet Laughter Together","copy":"Step into the Bridal Cottage, our wood-paneled Sunday House lounge filled with vintage upholstered seating and warm natural light. Hair, makeup, and morning toasts unfold steps from the ceremony aisle.","note":"Dedicated private prep suite reserved exclusively for your day.","photo":"photos/17-bridal-cottage-interior.jpg","photoAlt":"Inside the Bridal Cottage Sunday House lounge at 7F Lodge","caption":"The Bridal Cottage · Wood-paneled lounge with vintage seating and French doors"},{"id":"golden","step":"03","time":"Golden Hour","label":"Vows at the Little White Chapel","title":"Walk the Flagstone Aisle Under Towering Texas Trees","copy":"Guests gather on white benches overlooking the pond and fountain as you exchange vows beneath the floral arch of our iconic little white chapel. Every photograph feels luminous, intimate, and unmistakably yours.","note":"Seating for 12 to 250 guests with effortless flow to cocktail hour.","photo":"photos/03-chapel-ceremony-kiss.jpg","photoAlt":"Bride and groom kissing at the doors of the Little White Chapel during ceremony","caption":"The Little White Chapel · Iconic ceremony doors framed by fresh florals"},{"id":"stars","step":"04","time":"Under the Stars","label":"Dinner & Dancing on the Flagstone Patio","title":"Long Tables, Warm Market Lights, and an Easy Stroll Home","copy":"Dine beneath glowing string lights on the flagstone patio or inside our climate-controlled reception hall with wood beams and chandeliers. When the last song fades, your honeymoon cabin is just a quiet walk away.","note":"Indoor and outdoor reception spaces included for every season.","photo":"photos/10-outdoor-reception-tablescape.jpg","photoAlt":"Outdoor wedding reception table on the flagstone patio under string lights","caption":"Flagstone Patio · Candlelit dining beneath warm market lights"}];
+    const SPACES = [{"id":"chapel","tab":"The Little White Chapel","eyebrow":"Ceremony Centerpiece · Up to 250 Seated","title":"The Little White Chapel","copy":"Our signature white chapel stands at the end of a flagstone aisle overlooking the pond, fountain, and mature Texas oaks. Couples exchange vows beneath floral-draped doors while guests sit comfortably on classic white benches.","highlights":["12 to 250 guests seated","Flagstone processional aisle","Pond & wooded ceremony views"],"photo":"photos/02-little-white-chapel-portrait.jpg","photoAlt":"Portrait view of the Little White Chapel framed with a floral arch and white benches","arch":true},{"id":"reception","tab":"Reception Hall","eyebrow":"Indoor Reception · Climate Controlled","title":"Climate-Controlled Reception Hall","copy":"Dine and celebrate in comfort all twelve months of the year inside our warm wood-beamed reception room with chandeliers, flexible seating layouts, and easy indoor-outdoor access to the flagstone patio.","highlights":["Exposed wood beams & chandeliers","Year-round Texas climate control","Flexible round or banquet layouts"],"photo":"photos/09-indoor-reception-room.jpg","photoAlt":"Climate-controlled indoor reception hall with wood beams and chandeliers","arch":false},{"id":"patio","tab":"Flagstone Patio","eyebrow":"Al Fresco Dining · Covered Pavilion","title":"Flagstone Patio & Covered Pavilion","copy":"Gather beneath glowing market lights for cocktail hour, long candlelit dinner tables, and first dances under the Texas sky with the covered pavilion right beside the patio.","highlights":["Market string lights overhead","Covered outdoor pavilion","Seamless flow from the chapel"],"photo":"photos/10-outdoor-reception-tablescape.jpg","photoAlt":"Long reception table on the flagstone patio under glowing market lights","arch":false},{"id":"bridal","tab":"The Bridal Cottage","eyebrow":"Private Prep Suite · Sunday House","title":"The Bridal Cottage","copy":"Begin your wedding morning slowly inside our wood-paneled Sunday House lounge, complete with a blue-gray sofa, vintage upholstered chairs, hardwood floors, and natural light pouring through French doors.","highlights":["Exclusive private bridal lounge","Wood-paneled Sunday House charm","Steps from the ceremony aisle"],"photo":"photos/17-bridal-cottage-interior.jpg","photoAlt":"Inside the Bridal Cottage Sunday House lounge with blue-gray sofa and vintage chairs","arch":false},{"id":"grounds","tab":"14 Wooded Acres","eyebrow":"Private Estate · College Station, Texas","title":"14 Quiet Wooded Acres","copy":"Minutes from Texas A&M yet worlds away from city noise, our 14-acre family-owned estate offers a fountain pond, windmill, shaded trails, and our vintage turquoise Ford truck for timeless couple portraits.","highlights":["14 private wooded acres","Fountain pond & windmill","Vintage turquoise Ford truck"],"photo":"photos/01-grounds-aerial-chapel-pond.jpg","photoAlt":"Aerial view of 7F Lodge showing the little white chapel, pond with fountain, and 14 wooded acres","arch":false}];
+    const CABINS = [{"num":"01","name":"The Barn cabin","vibe":"Rustic Romantic · Honeymoon Favorite","summary":"Reclaimed wood walls, a curtained soaking tub, cozy bookshelves, and a private porch overlooking the wooded grounds.","details":["Curtained deep soaking tub","Reclaimed timber interiors","Private wooded porch"],"photo":"photos/14-the-barn-cabin-tub.jpg","photoCaption":"Inside The Barn cabin: reclaimed wood walls and curtained soaking tub"},{"num":"02","name":"Hill Country Lodge","vibe":"Handcrafted Texas Retreat","summary":"Custom twig bed frame, warm pressed-tin ceiling, and serene Texas lodge character ideal for parents or close family.","details":["Handcrafted twig bed frame","Warm tin ceiling","Steps from the flagstone aisle"],"photo":"photos/15-hill-country-lodge-cabin.jpg","photoCaption":"Hill Country Lodge cabin interior with handcrafted twig bed and tin ceiling"},{"num":"03","name":"Batt's Ferry Log Cabin","vibe":"Quiet Knotty Pine Hideaway","summary":"Authentic knotty pine walls and a corner soaking tub built for slow, restful mornings after a night of dancing.","details":["Corner soaking tub","Warm knotty pine walls","Peaceful wooded setting"],"photo":"photos/16-batts-ferry-cabin-tub.jpg","photoCaption":"Batt's Ferry Log Cabin corner soaking tub in warm knotty pine"},{"num":"04","name":"Sugar Shack","vibe":"Cozy Wooded Escape","summary":"An intimate, tucked-away B&B retreat surrounded by trees, tailored for couples or best friends celebrating all weekend.","details":["Tucked among mature trees","Private B&B suite comfort","Easy walk to the chapel"],"photo":"photos/01-grounds-aerial-chapel-pond.jpg","photoCaption":"14 private wooded acres surrounding all eight overnight cabins at 7F Lodge"},{"num":"05","name":"Spain","vibe":"Old World Warmth","summary":"Rich Mediterranean tones, inviting Old World textures, and unhurried overnight comfort right on the 7F grounds.","details":["Warm Old World styling","Private overnight sanctuary","On-property weekend stay"],"photo":"photos/01-grounds-aerial-chapel-pond.jpg","photoCaption":"Private wooded estate setting for the Spain themed cabin"},{"num":"06","name":"France","vibe":"Romantic European Suite","summary":"Soft European-inspired B&B charm that bridal parties and newlyweds love for quiet morning coffee and slow evenings.","details":["Romantic European touches","Beloved by bridal parties","Steps from the Bridal Cottage"],"photo":"photos/01-grounds-aerial-chapel-pond.jpg","photoCaption":"Tree-lined 7F Lodge grounds home to the France themed cabin"},{"num":"07","name":"Mexico","vibe":"Vibrant Southwestern Comfort","summary":"Warm Southwestern character with welcoming porch seating just a short stroll from the flagstone patio and pond.","details":["Southwestern warmth","Inviting private porch","Short walk to the patio"],"photo":"photos/01-grounds-aerial-chapel-pond.jpg","photoCaption":"7F Lodge pond, chapel, and wooded grounds near the Mexico cabin"},{"num":"08","name":"Sully's Place","vibe":"Classic Aggieland Heritage","summary":"A timeless College Station heritage cabin welcoming family and lifelong friends to settle in for the whole celebration.","details":["Aggieland heritage character","Minutes from Texas A&M","Full-weekend guest comfort"],"photo":"photos/01-grounds-aerial-chapel-pond.jpg","photoCaption":"14 quiet wooded acres in College Station surrounding Sully's Place"}];
+    const VIDEOS = [{"id":"tour","badge":"Live Property Walkthrough","title":"7F Lodge Tour: Chapel, Pavilion & 8 Themed Cabins","duration":"2:06","thumb":"photos/01-grounds-aerial-chapel-pond.jpg","summary":"Walk through all 14 wooded acres, the little white chapel, the covered pavilion, the climate-controlled reception hall, and our eight overnight cabins."},{"id":"wedding","badge":"Real Wedding Day Film","title":"7F Lodge Little White Chapel Wedding Day","duration":"2:06","thumb":"photos/03-chapel-ceremony-kiss.jpg","summary":"See how a real wedding weekend flows from quiet morning prep in the Bridal Cottage to vows at the chapel doors and dancing under market lights."},{"id":"reviews","badge":"Verified Couple Reviews","title":"What Couples Say About 7F Lodge","duration":"0:46","thumb":"photos/06-recessional-confetti.jpg","summary":"Hear directly from past brides, grooms, and families about the calm weekend pace, attentive 25-year family hospitality, and unforgettable setting."}];
+
+    // Scroll reveal with immediate viewport + fallback safety
+    const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
+    function revealVisible() {
+      const vh = window.innerHeight || 900;
+      revealEls.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < vh * 1.08) el.classList.add('is-visible');
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -30px 0px', threshold: 0.04 });
+      revealEls.forEach(el => io.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('is-visible'));
+    }
+    revealVisible();
+    window.addEventListener('scroll', revealVisible, { passive: true });
 
     // Mobile drawer
     const drawer = document.getElementById('mobileDrawer');
-    function openDrawer() { drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); }
-    function closeDrawer() { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); }
-    document.getElementById('menuOpenBtn').addEventListener('click', openDrawer);
-    document.getElementById('menuCloseBtn').addEventListener('click', closeDrawer);
-    drawer.addEventListener('click', (e) => { if (e.target === drawer) closeDrawer(); });
+    const openMenu = () => { drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); };
+    const closeMenu = () => { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); };
+    document.getElementById('btnMenuOpen').addEventListener('click', openMenu);
+    document.getElementById('btnMenuClose').addEventListener('click', closeMenu);
+    drawer.addEventListener('click', (e) => { if (e.target === drawer) closeMenu(); });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
 
-    // Smooth in-preview scroll
-    document.querySelectorAll('[data-scroll]').forEach(el => {
-      el.addEventListener('click', (e) => {
-        e.preventDefault();
-        closeDrawer();
-        const target = document.getElementById(el.getAttribute('data-scroll'));
-        if (target) target.scrollIntoView({ behavior: 'smooth' });
+    // Horizontal Wedding Weekend Timeline
+    const wkRibbon = document.getElementById('wkRibbon');
+    const wkImg = document.getElementById('wkImg');
+    const wkTime = document.getElementById('wkTime');
+    const wkTitle = document.getElementById('wkTitle');
+    const wkCopy = document.getElementById('wkCopy');
+    const wkNote = document.getElementById('wkNote');
+
+    function selectWeekend(idx) {
+      const item = WEEKEND[idx];
+      wkRibbon.querySelectorAll('.wk-tab').forEach((btn, i) => {
+        btn.classList.toggle('active', i === idx);
+        btn.setAttribute('aria-selected', i === idx ? 'true' : 'false');
       });
+      wkImg.style.opacity = '0.35';
+      setTimeout(() => {
+        wkImg.src = item.photo;
+        wkImg.alt = item.photoAlt;
+        wkImg.style.opacity = '1';
+      }, 110);
+      wkTime.textContent = item.time;
+      wkTitle.textContent = item.title;
+      wkCopy.textContent = item.copy;
+      wkNote.textContent = item.note;
+    }
+    WEEKEND.forEach((step, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'wk-tab' + (idx === 0 ? ' active' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+      btn.innerHTML = '<span class="wk-tab-time">' + step.step + ' · ' + step.time + '</span><span class="wk-tab-lbl">' + step.label + '</span>';
+      btn.addEventListener('click', () => selectWeekend(idx));
+      wkRibbon.appendChild(btn);
     });
+    selectWeekend(0);
 
-    // Interactive Spaces tabs + strip
+    // Tabbed Spaces Showcase
+    const spaceTabs = document.getElementById('spaceTabs');
+    const spMediaWrap = document.getElementById('spMediaWrap');
+    const spImg = document.getElementById('spImg');
+    const spEyebrow = document.getElementById('spEyebrow');
+    const spTitle = document.getElementById('spTitle');
+    const spCopy = document.getElementById('spCopy');
+    const spPills = document.getElementById('spPills');
+
     function selectSpace(idx) {
       const s = SPACES[idx];
-      document.getElementById('spImg').src = './' + s.img;
-      document.getElementById('spImg').alt = s.title;
-      document.getElementById('spKicker').textContent = s.kicker;
-      document.getElementById('spTitle').textContent = s.title;
-      document.getElementById('spDesc').textContent = s.desc;
-      document.getElementById('spSpecs').innerHTML = s.specs.map(r => '<div class="spec-row"><span>' + r[0] + '</span><span>' + r[1] + '</span></div>').join('');
-      document.querySelectorAll('[data-space]').forEach(btn => {
-        btn.classList.toggle('active', Number(btn.getAttribute('data-space')) === idx);
+      spaceTabs.querySelectorAll('.space-tab').forEach((b, i) => {
+        b.classList.toggle('active', i === idx);
+        b.setAttribute('aria-selected', i === idx ? 'true' : 'false');
       });
+      spMediaWrap.classList.toggle('is-arch', !!s.arch);
+      spImg.src = s.photo;
+      spImg.alt = s.photoAlt;
+      spEyebrow.textContent = s.eyebrow;
+      spTitle.textContent = s.title;
+      spCopy.textContent = s.copy;
+      spPills.innerHTML = s.highlights.map(h => '<span class="pill-tag">' + h + '</span>').join('');
     }
-    document.querySelectorAll('[data-space]').forEach(btn => {
-      btn.addEventListener('click', () => selectSpace(Number(btn.getAttribute('data-space'))));
+    SPACES.forEach((s, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'space-tab' + (idx === 0 ? ' active' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+      btn.textContent = s.tab;
+      btn.addEventListener('click', () => selectSpace(idx));
+      spaceTabs.appendChild(btn);
     });
+    selectSpace(0);
 
-    // Gallery & Lightbox
+    // 16-Photo Gallery + Lightbox
+    const galleryGrid = document.getElementById('galleryGrid');
     let filteredPhotos = PHOTOS.slice();
     let lbIndex = 0;
-    const grid = document.getElementById('galleryGrid');
-    // Every gallery row fills the full width: 4 equal columns for All, and filtered
-    // views close their last row with equal wider tiles instead of leaving a ragged edge.
-    function gallerySpanClass(cat, idx, total) {
-      if (cat === 'all') return 'span-quarter';
-      if (total % 4 === 0) return 'span-quarter';
-      if (total % 3 === 0) return 'span-third';
-      if (total === 5) return idx < 3 ? 'span-third' : 'span-half';
-      if (total % 2 === 0) return 'span-half';
-      return '';
-    }
+
     function renderGallery(cat) {
       filteredPhotos = cat === 'all' ? PHOTOS.slice() : PHOTOS.filter(p => p.cat === cat);
-      grid.innerHTML = filteredPhotos.map((p, idx) => {
-        const spanClass = gallerySpanClass(cat, idx, filteredPhotos.length);
-        return '<button type="button" class="mosaic-tile ' + spanClass + '" data-idx="' + idx + '" aria-label="View ' + p.title + '">'
-          + '<img src="./' + p.file + '" alt="' + p.caption + '" />'
-          + '<span class="mosaic-overlay"><strong>' + p.title + '</strong><span>' + p.caption + '</span></span>'
-          + '</button>';
-      }).join('');
-      grid.querySelectorAll('.mosaic-tile').forEach(btn => {
-        btn.addEventListener('click', () => openLightbox(Number(btn.getAttribute('data-idx'))));
+      galleryGrid.innerHTML = '';
+      filteredPhotos.forEach((p, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'gallery-item';
+        btn.setAttribute('aria-label', 'View ' + p.title);
+        btn.innerHTML = '<img src="' + p.file + '" alt="' + p.caption + '" /><div class="gallery-cap"><strong>' + p.title + '</strong><span>' + p.caption + '</span></div>';
+        btn.addEventListener('click', () => openLightbox(idx));
+        galleryGrid.appendChild(btn);
       });
     }
-    document.querySelectorAll('.filter-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        renderGallery(tab.getAttribute('data-cat'));
+    document.querySelectorAll('#galleryFilters .filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#galleryFilters .filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderGallery(btn.getAttribute('data-cat'));
       });
     });
     renderGallery('all');
 
     const lbModal = document.getElementById('lightboxModal');
-    function showLightbox(i) {
-      lbIndex = (i + filteredPhotos.length) % filteredPhotos.length;
+    const lbImg = document.getElementById('lbImg');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbCap = document.getElementById('lbCap');
+    function showLightboxPhoto(idx) {
+      lbIndex = (idx + filteredPhotos.length) % filteredPhotos.length;
       const p = filteredPhotos[lbIndex];
-      document.getElementById('lbImg').src = './' + p.file;
-      document.getElementById('lbImg').alt = p.caption;
-      document.getElementById('lbTitle').textContent = p.title;
-      document.getElementById('lbCaption').textContent = p.caption;
-      document.getElementById('lbCounter').textContent = (lbIndex + 1) + ' / ' + filteredPhotos.length;
+      lbImg.src = p.file;
+      lbImg.alt = p.caption;
+      lbTitle.textContent = p.title;
+      lbCap.textContent = p.caption;
     }
-    function openLightbox(i) { showLightbox(i); lbModal.classList.add('open'); }
+    function openLightbox(idx) { showLightboxPhoto(idx); lbModal.classList.add('open'); }
     function closeLightbox() { lbModal.classList.remove('open'); }
     document.getElementById('lbClose').addEventListener('click', closeLightbox);
-    document.getElementById('lbPrev').addEventListener('click', () => showLightbox(lbIndex - 1));
-    document.getElementById('lbNext').addEventListener('click', () => showLightbox(lbIndex + 1));
+    document.getElementById('lbPrev').addEventListener('click', () => showLightboxPhoto(lbIndex - 1));
+    document.getElementById('lbNext').addEventListener('click', () => showLightboxPhoto(lbIndex + 1));
     lbModal.addEventListener('click', (e) => { if (e.target === lbModal) closeLightbox(); });
 
-    // Video modal
-    const vm = document.getElementById('videoModal');
-    function openVideo(i) {
-      const v = VIDEOS[i];
-      document.getElementById('vmImg').src = './' + v.img;
-      document.getElementById('vmImg').alt = v.title;
-      document.getElementById('vmKind').textContent = v.kind;
-      document.getElementById('vmTitle').textContent = v.title;
-      document.getElementById('vmLabel').textContent = v.dur;
-      vm.classList.add('open');
+    // Interactive 8-Cabin Explorer
+    const cabinList = document.getElementById('cabinList');
+    const cabImg = document.getElementById('cabImg');
+    const cabVibe = document.getElementById('cabVibe');
+    const cabName = document.getElementById('cabName');
+    const cabSummary = document.getElementById('cabSummary');
+    const cabTags = document.getElementById('cabTags');
+    const cabCap = document.getElementById('cabCap');
+
+    function selectCabin(idx) {
+      const c = CABINS[idx];
+      cabinList.querySelectorAll('.cabin-btn').forEach((b, i) => {
+        b.classList.toggle('active', i === idx);
+        b.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+      });
+      cabImg.src = c.photo;
+      cabImg.alt = c.photoCaption;
+      cabVibe.textContent = c.vibe;
+      cabName.textContent = c.name;
+      cabSummary.textContent = c.summary;
+      cabCap.textContent = c.photoCaption;
+      cabTags.innerHTML = c.details.map(d => '<span class="cabin-spot-tag">' + d + '</span>').join('');
     }
-    function closeVideo() { vm.classList.remove('open'); }
-    document.querySelectorAll('[data-video]').forEach(btn => {
-      btn.addEventListener('click', () => openVideo(Number(btn.getAttribute('data-video'))));
+    CABINS.forEach((c, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cabin-btn' + (idx === 0 ? ' active' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+      btn.innerHTML = '<span class="cabin-btn-num">' + c.num + '</span><span class="cabin-btn-name">' + c.name + '</span><span class="cabin-btn-vibe">' + c.vibe + '</span>';
+      btn.addEventListener('click', () => selectCabin(idx));
+      cabinList.appendChild(btn);
+    });
+    selectCabin(0);
+
+    // Couple Video Stories Modal
+    const videoGrid = document.getElementById('videoGrid');
+    const videoModal = document.getElementById('videoModal');
+    function openVideo(v) {
+      document.getElementById('vmTitle').textContent = v.title;
+      document.getElementById('vmImg').src = v.thumb;
+      document.getElementById('vmImg').alt = v.title;
+      document.getElementById('vmBadge').textContent = v.badge;
+      document.getElementById('vmHeadline').textContent = v.title;
+      document.getElementById('vmSummary').textContent = v.summary;
+      document.getElementById('vmDur').textContent = 'Film Length: ' + v.duration;
+      videoModal.classList.add('open');
+    }
+    function closeVideo() { videoModal.classList.remove('open'); }
+    VIDEOS.forEach(v => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'video-card';
+      card.innerHTML = '<div class="video-thumb"><img src="' + v.thumb + '" alt="' + v.title + '" /><div class="play-halo"><span class="play-circle">&#9654;</span></div><span class="video-dur">' + v.duration + '</span></div><div class="video-body"><div class="video-badge">' + v.badge + '</div><div class="video-title">' + v.title + '</div></div>';
+      card.addEventListener('click', () => openVideo(v));
+      videoGrid.appendChild(card);
     });
     document.getElementById('vmClose').addEventListener('click', closeVideo);
-    vm.addEventListener('click', (e) => { if (e.target === vm) closeVideo(); });
-    document.getElementById('vmBrochure').addEventListener('click', () => {
-      closeVideo();
-      const b = document.getElementById('brochure');
-      if (b) b.scrollIntoView({ behavior: 'smooth' });
-    });
+    document.getElementById('vmCta').addEventListener('click', closeVideo);
+    videoModal.addEventListener('click', (e) => { if (e.target === videoModal) closeVideo(); });
 
-    // Form tabs & submit
-    const formSubmitBtn = document.getElementById('formSubmitBtn');
-    document.querySelectorAll('.form-tab').forEach(tab => {
+    // Brochure form
+    const fSubmit = document.getElementById('fSubmit');
+    document.querySelectorAll('.mode-tab').forEach(tab => {
       tab.addEventListener('click', () => {
-        document.querySelectorAll('.form-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
         tab.classList.add('active');
-        formSubmitBtn.textContent = tab.getAttribute('data-mode') === 'tour' ? 'Request Private Tour' : 'Download Your Copy Now';
+        fSubmit.textContent = tab.getAttribute('data-mode') === 'tour' ? 'Request My Private Tour' : 'Download Your Copy Now';
       });
     });
-    document.getElementById('previewLeadForm').addEventListener('submit', (e) => {
+    document.getElementById('brochureForm').addEventListener('submit', (e) => {
       e.preventDefault();
       document.getElementById('formSuccess').classList.add('show');
     });
 
+    // Sticky floating conversion bar
+    const stickyCta = document.getElementById('stickyCta');
+    const brochureSec = document.getElementById('brochure');
+    function updateSticky() {
+      const y = window.scrollY || 0;
+      const bRect = brochureSec.getBoundingClientRect();
+      const nearBrochure = bRect.top < (window.innerHeight || 900) * 0.78;
+      stickyCta.classList.toggle('visible', y > 560 && !nearBrochure);
+    }
+    window.addEventListener('scroll', updateSticky, { passive: true });
+    updateSticky();
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { closeLightbox(); closeVideo(); closeDrawer(); }
-      if (lbModal.classList.contains('open')) {
-        if (e.key === 'ArrowRight') showLightbox(lbIndex + 1);
-        if (e.key === 'ArrowLeft') showLightbox(lbIndex - 1);
-      }
+      if (e.key === 'Escape') { closeLightbox(); closeVideo(); closeMenu(); }
     });
   </script>
 </body>
