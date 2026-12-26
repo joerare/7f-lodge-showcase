@@ -10,7 +10,7 @@
     * { box-sizing: border-box; }
     html, body {
       margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden;
-      background-color: #2C1F16; color: #F6F2E8;
+      background-color: #2C1F16; color: #F7F3E9;
       font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
@@ -18,46 +18,46 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .deck-tab { transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
-    .deck-tab.is-active { background-color: #565E36; border-color: #D6B889; color: #FFFFFF; }
+    .deck-tab.is-active { background-color: #62683E; border-color: #C78F88; color: #FFFFFF; }
     .deck-tab:not(.is-active):hover { background-color: rgba(255,255,255,0.08); color: #FFFFFF; }
     .deck-frame {
       position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
-      background-color: #F6F2E8; opacity: 0; pointer-events: none; visibility: hidden;
+      background-color: #F7F3E9; opacity: 0; pointer-events: none; visibility: hidden;
       transition: opacity 180ms ease;
     }
     .deck-frame.is-active { opacity: 1; pointer-events: auto; visibility: visible; z-index: 10; }
 
     /* ===== WBS Master Showcase shell: dropdown navigation ===== */
-    .wbs-header { position: relative; z-index: 60; flex-shrink: 0; height: 60px; width: 100%; background: #2C1F16; color: #F6F2E8; border-bottom: 1px solid rgba(228,217,188,0.22); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px; }
+    .wbs-header { position: relative; z-index: 60; flex-shrink: 0; height: 60px; width: 100%; background: #2C1F16; color: #F7F3E9; border-bottom: 1px solid rgba(228,217,188,0.22); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px; }
     .wbs-header-left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1 1 auto; }
     .wbs-brand { display: flex; align-items: center; flex-shrink: 0; background: none; border: 0; padding: 0; cursor: pointer; }
     .wbs-brand > div { width: auto; }
     .wbs-divider { width: 1px; height: 22px; background: rgba(255,255,255,0.16); flex-shrink: 0; }
     .wbs-menu { position: relative; min-width: 0; }
     .wbs-menu-trigger { max-width: none; }
-    .wbs-menu-trigger { display: flex; align-items: center; gap: 10px; max-width: 100%; min-height: 40px; padding: 7px 14px; border-radius: 10px; border: 1px solid rgba(228,217,188,0.55); background: rgba(255,255,255,0.06); color: #F6F2E8; font: 600 15px/1.2 'Montserrat', sans-serif; cursor: pointer; transition: background 150ms ease, border-color 150ms ease; }
-    .wbs-menu-trigger:hover, .wbs-menu-trigger[aria-expanded="true"] { background: rgba(255,255,255,0.12); border-color: #D6B889; }
-    .wbs-menu-trigger:focus-visible, .wbs-nav-btn:focus-visible, .wbs-brand:focus-visible { outline: 2px solid #D6B889; outline-offset: 2px; }
-    .wbs-menu-kicker { font: 600 11px/1 'JetBrains Mono', monospace; letter-spacing: 0.16em; text-transform: uppercase; color: #D6B889; opacity: 0.85; }
+    .wbs-menu-trigger { display: flex; align-items: center; gap: 10px; max-width: 100%; min-height: 40px; padding: 7px 14px; border-radius: 10px; border: 1px solid rgba(228,217,188,0.55); background: rgba(255,255,255,0.06); color: #F7F3E9; font: 600 15px/1.2 'Montserrat', sans-serif; cursor: pointer; transition: background 150ms ease, border-color 150ms ease; }
+    .wbs-menu-trigger:hover, .wbs-menu-trigger[aria-expanded="true"] { background: rgba(255,255,255,0.12); border-color: #C78F88; }
+    .wbs-menu-trigger:focus-visible, .wbs-nav-btn:focus-visible, .wbs-brand:focus-visible { outline: 2px solid #C78F88; outline-offset: 2px; }
+    .wbs-menu-kicker { font: 600 11px/1 'JetBrains Mono', monospace; letter-spacing: 0.16em; text-transform: uppercase; color: #C78F88; opacity: 0.85; }
     .wbs-menu-current { display: flex; align-items: center; gap: 8px; white-space: nowrap; min-width: 0; }
     .wbs-menu-current #deckMenuTitle { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-    .wbs-menu-current .num { font: 600 13px/1 'JetBrains Mono', monospace; color: #D6B889; }
-    .wbs-menu-caret { width: 10px; height: 10px; border-right: 2px solid #D6B889; border-bottom: 2px solid #D6B889; transform: rotate(45deg) translate(-2px, -2px); transition: transform 160ms ease; flex-shrink: 0; }
+    .wbs-menu-current .num { font: 600 13px/1 'JetBrains Mono', monospace; color: #C78F88; }
+    .wbs-menu-caret { width: 10px; height: 10px; border-right: 2px solid #C78F88; border-bottom: 2px solid #C78F88; transform: rotate(45deg) translate(-2px, -2px); transition: transform 160ms ease; flex-shrink: 0; }
     .wbs-menu-trigger[aria-expanded="true"] .wbs-menu-caret { transform: rotate(225deg) translate(-2px, -2px); }
-    .wbs-menu-panel { position: absolute; top: calc(100% + 10px); left: 0; width: 340px; max-width: calc(100vw - 24px); max-height: calc(100vh - 84px); overflow-y: auto; padding: 8px; border-radius: 14px; background: #F6F2E8; color: #3B2B1F; border: 1px solid #D6B889; box-shadow: 0 24px 60px rgba(10,14,7,0.45); display: none; z-index: 80; }
+    .wbs-menu-panel { position: absolute; top: calc(100% + 10px); left: 0; width: 340px; max-width: calc(100vw - 24px); max-height: calc(100vh - 84px); overflow-y: auto; padding: 8px; border-radius: 14px; background: #F7F3E9; color: #493729; border: 1px solid #C78F88; box-shadow: 0 24px 60px rgba(10,14,7,0.45); display: none; z-index: 80; }
     .wbs-menu-panel.is-open { display: block; }
-    .wbs-menu-head { padding: 8px 12px 10px; font: 600 11px/1 'JetBrains Mono', monospace; letter-spacing: 0.16em; text-transform: uppercase; color: #565E36; border-bottom: 1px solid #D6B889; margin-bottom: 6px; }
-    .wbs-menu-item { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px 12px; border-radius: 9px; border: 0; background: transparent; color: #2C1F16; font: 500 15px/1.25 'Montserrat', sans-serif; cursor: pointer; }
-    .wbs-menu-item .num { flex-shrink: 0; width: 30px; font: 600 13px/1 'JetBrains Mono', monospace; color: #565E36; }
+    .wbs-menu-head { padding: 8px 12px 10px; font: 600 11px/1 'JetBrains Mono', monospace; letter-spacing: 0.16em; text-transform: uppercase; color: #62683E; border-bottom: 1px solid #C78F88; margin-bottom: 6px; }
+    .wbs-menu-item { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px 12px; border-radius: 9px; border: 0; background: transparent; color: #493729; font: 500 15px/1.25 'Montserrat', sans-serif; cursor: pointer; }
+    .wbs-menu-item .num { flex-shrink: 0; width: 30px; font: 600 13px/1 'JetBrains Mono', monospace; color: #62683E; }
     .wbs-menu-item .ttl { flex: 1 1 auto; }
-    .wbs-menu-item .chk { flex-shrink: 0; font-size: 13px; color: #D6B889; opacity: 0; }
-    .wbs-menu-item:hover, .wbs-menu-item:focus-visible { background: #ECE5D6; outline: none; }
-    .wbs-menu-item.is-active { background: #3B2B1F; color: #FFFFFF; }
-    .wbs-menu-item.is-active .num { color: #D6B889; }
+    .wbs-menu-item .chk { flex-shrink: 0; font-size: 13px; color: #C78F88; opacity: 0; }
+    .wbs-menu-item:hover, .wbs-menu-item:focus-visible { background: #EFE8DA; outline: none; }
+    .wbs-menu-item.is-active { background: #493729; color: #FFFFFF; }
+    .wbs-menu-item.is-active .num { color: #C78F88; }
     .wbs-menu-item.is-active .chk { opacity: 1; }
     .wbs-header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .wbs-counter { font: 600 13px/1 'JetBrains Mono', monospace; color: #D6B889; padding: 0 6px; white-space: nowrap; }
-    .wbs-nav-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 6px 13px; border-radius: 9px; border: 1px solid rgba(228,217,188,0.45); background: transparent; color: #F6F2E8; font: 600 14px/1 'Montserrat', sans-serif; cursor: pointer; }
+    .wbs-counter { font: 600 13px/1 'JetBrains Mono', monospace; color: #C78F88; padding: 0 6px; white-space: nowrap; }
+    .wbs-nav-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 6px 13px; border-radius: 9px; border: 1px solid rgba(228,217,188,0.45); background: transparent; color: #F7F3E9; font: 600 14px/1 'Montserrat', sans-serif; cursor: pointer; }
     .wbs-nav-btn:hover:not(:disabled) { background: rgba(255,255,255,0.1); }
     .wbs-nav-btn:disabled { opacity: 0.32; cursor: default; }
     @media (max-width: 640px) {
@@ -75,16 +75,16 @@
     /* ===== Full Screen website overlay ===== */
     .wbs-fs { position: fixed; inset: 0; z-index: 200; display: none; flex-direction: column; background: #1E150F; }
     .wbs-fs.is-open { display: flex; }
-    .wbs-fs-bar { flex-shrink: 0; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 16px; background: #2C1F16; border-bottom: 1px solid rgba(228,217,188,0.25); color: #F6F2E8; flex-wrap: wrap; }
-    .wbs-fs-title { font: 600 14px/1.3 'Montserrat', sans-serif; color: #D6B889; }
+    .wbs-fs-bar { flex-shrink: 0; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 16px; background: #2C1F16; border-bottom: 1px solid rgba(228,217,188,0.25); color: #F7F3E9; flex-wrap: wrap; }
+    .wbs-fs-title { font: 600 14px/1.3 'Montserrat', sans-serif; color: #C78F88; }
     .wbs-fs-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .wbs-fs-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 13px; border-radius: 8px; border: 1px solid rgba(228,217,188,0.5); background: transparent; color: #F6F2E8; font: 600 14px/1 'Montserrat', sans-serif; cursor: pointer; text-decoration: none; }
+    .wbs-fs-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 13px; border-radius: 8px; border: 1px solid rgba(228,217,188,0.5); background: transparent; color: #F7F3E9; font: 600 14px/1 'Montserrat', sans-serif; cursor: pointer; text-decoration: none; }
     .wbs-fs-btn:hover { background: rgba(255,255,255,0.1); }
-    .wbs-fs-btn.is-active { background: #565E36; border-color: #D6B889; color: #fff; }
-    .wbs-fs-btn.exit { background: #D6B889; color: #2C1F16; border-color: #D6B889; }
-    .wbs-fs-body { flex: 1 1 auto; min-height: 0; display: flex; justify-content: center; background: #3B2B1F; }
+    .wbs-fs-btn.is-active { background: #62683E; border-color: #C78F88; color: #fff; }
+    .wbs-fs-btn.exit { background: #C78F88; color: #2C1F16; border-color: #C78F88; }
+    .wbs-fs-body { flex: 1 1 auto; min-height: 0; display: flex; justify-content: center; background: #493729; }
     .wbs-fs-body.is-mobile { padding: 16px 0; }
-    .wbs-fs-frame { width: 100%; height: 100%; border: 0; background: #F6F2E8; }
+    .wbs-fs-frame { width: 100%; height: 100%; border: 0; background: #F7F3E9; }
     .wbs-fs-frame.is-mobile { width: 390px; max-width: 100%; border: 8px solid #2C1F16; border-radius: 28px; }
     body.wbs-fs-lock { overflow: hidden; }
   </style>
@@ -166,8 +166,8 @@
     </div>
   </header>
 
-  <main class="relative flex-1 w-full overflow-hidden bg-[#F6F2E8]">
-    <div id="deckLoader" class="absolute inset-x-0 top-0 h-0.5 bg-[#D6B889] z-40 transition-opacity duration-150 opacity-0 pointer-events-none"></div>
+  <main class="relative flex-1 w-full overflow-hidden bg-[#F7F3E9]">
+    <div id="deckLoader" class="absolute inset-x-0 top-0 h-0.5 bg-[#C78F88] z-40 transition-opacity duration-150 opacity-0 pointer-events-none"></div>
     <iframe id="frame-0" title="Slide 00" class="deck-frame is-active"></iframe>
     <iframe id="frame-1" title="Slide 01" class="deck-frame"></iframe>
     <iframe id="frame-2" title="Slide 02" class="deck-frame"></iframe>
@@ -206,18 +206,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --cream: #F6F2E8;
-      --linen: #ECE5D6;
+      --cream: #F7F3E9;
+      --linen: #EFE8DA;
       --surface: #FBF9F3;
       --border: #DDD2BC;
-      --espresso: #3B2B1F;
+      --espresso: #493729;
       --espresso-deep: #2C1F16;
-      --olive: #565E36;
+      --olive: #62683E;
       --olive-deep: #434A29;
-      --sage: #939B7E;
-      --sage-mist: #E3E6DA;
-      --brass: #B5905B;
-      --brass-light: #D6B889;
+      --sage: #A4AC91;
+      --sage-mist: #E4E7DC;
+      --rose: #C78F88;
+      --rose-light: #C78F88;
+      --rose-soft: #F6EAE8;
       --muted: #655344;
       --warn: #8E3B32;
       --warn-soft: #F6E7E3;
@@ -248,11 +249,11 @@
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
     .badge { display: inline-block; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: var(--linen); color: var(--espresso); border: 1px solid var(--border); }
     .badge-olive { background: var(--olive); color: #fff; border-color: var(--olive); }
-    .badge-brass { background: rgba(181,144,91,0.16); color: #6E5327; border-color: rgba(181,144,91,0.45); }
+    .badge-rose-accent { background: rgba(199, 143, 136,0.16); color: #894D46; border-color: rgba(199, 143, 136,0.45); }
     .badge-warn { background: var(--warn-soft); color: var(--warn); border-color: #E3BFB8; }
     ul.clean { list-style: none; padding: 0; margin: 0; }
     ul.clean li { position: relative; padding-left: 22px; margin-bottom: 10px; font-size: 15px; line-height: 1.6; }
-    ul.clean li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--brass); }
+    ul.clean li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--rose); }
     table.spec { width: 100%; border-collapse: collapse; font-size: 15px; }
     table.spec th { text-align: left; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--olive); padding: 10px 10px; border-bottom: 1px solid var(--border); }
     table.spec td { padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
@@ -274,9 +275,9 @@
   </style>
   <title>7F Lodge and Events: Brand &amp; Website Showcase</title>
 </head>
-<body class="bg-[#F6F2E8] text-[#3B2B1F] min-h-screen">
+<body class="bg-[#F7F3E9] text-[#493729] min-h-screen">
 
-  <section class="relative overflow-hidden bg-[#2C1F16] text-[#F6F2E8]">
+  <section class="relative overflow-hidden bg-[#2C1F16] text-[#F7F3E9]">
     <div class="absolute inset-0">
       <img src="photos/01-grounds-aerial-chapel-pond.jpg" alt="Aerial view of the 7F Lodge little white chapel, pond, and 14 wooded acres" class="w-full h-full object-cover opacity-30" />
       <div class="absolute inset-0 bg-gradient-to-b from-[#2C1F16]/80 via-[#2C1F16]/75 to-[#2C1F16]"></div>
@@ -285,33 +286,33 @@
       <div class="flex flex-wrap items-center justify-between gap-4 mb-12">
         <div class="flex items-center gap-4">
           <img src="logo/7f-logo-cream.svg" alt="7F Lodge and Events oval heritage badge" class="h-20 sm:h-24 w-auto" />
-          <div class="font-serif-display text-2xl sm:text-3xl font-semibold text-[#F6F2E8]">7F Lodge <span class="italic text-[#D6B889]">&amp; Events</span></div>
+          <div class="font-serif-display text-2xl sm:text-3xl font-semibold text-[#F7F3E9]">7F Lodge <span class="italic text-[#C78F88]">&amp; Events</span></div>
         </div>
         <div class="flex items-center gap-3">
-          <span class="px-3.5 py-1.5 rounded-full text-[13px] font-mono-spec tracking-wider uppercase bg-[#B5905B]/30 border border-[#D6B889]/40 text-[#D6B889]">College Station, Texas &middot; Wedding Venue Showcase</span>
-          <a href="#S5" class="px-5 py-2.5 rounded-lg bg-[#565E36] hover:bg-[#434A29] text-white text-sm font-semibold tracking-wide transition">Enter Showcase &rarr;</a>
+          <span class="px-3.5 py-1.5 rounded-full text-[13px] font-mono-spec tracking-wider uppercase bg-[#C78F88]/30 border border-[#C78F88]/40 text-[#F7F3E9]">College Station, Texas &middot; Wedding Venue Showcase</span>
+          <a href="#S5" class="px-5 py-2.5 rounded-lg bg-[#62683E] hover:bg-[#434A29] text-white text-sm font-semibold tracking-wide transition">Enter Showcase &rarr;</a>
         </div>
       </div>
 
       <div class="max-w-3xl">
-        <p class="text-[13px] font-mono-spec uppercase tracking-[0.18em] text-[#D6B889] mb-4">Brand Identity &amp; Brochure Conversion System</p>
+        <p class="text-[13px] font-mono-spec uppercase tracking-[0.18em] text-[#C78F88] mb-4">Brand Identity &amp; Brochure Conversion System</p>
         <h1 class="font-serif-display text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.08] text-white mb-6">
           An Elevated Texas Wooded Estate Brand Built to Turn Visitors Into Booked Weddings.
         </h1>
-        <p class="text-base sm:text-lg text-[#F6F2E8]/90 leading-relaxed mb-8">
+        <p class="text-base sm:text-lg text-[#F7F3E9]/90 leading-relaxed mb-8">
           Prepared exclusively for Ginger Lundell and 7F Lodge and Events at 16611 Royder Rd., College Station, TX 77845. Every component preserves the 25-year oval heritage badge while upgrading the website, social profiles, ads, and brochure conversion flow.
         </p>
         <div class="flex flex-wrap items-center gap-4">
-          <a href="#S5" class="px-6 py-3 rounded-lg bg-[#F6F2E8] text-[#2C1F16] hover:bg-white text-sm font-semibold tracking-wide transition">Launch Full Showcase &rarr;</a>
-          <a href="#S5" class="px-6 py-3 rounded-lg border border-[#D6B889]/60 text-[#F6F2E8] hover:bg-white/10 text-sm font-semibold tracking-wide transition">View Inside (10 Chapters)</a>
+          <a href="#S5" class="px-6 py-3 rounded-lg bg-[#F7F3E9] text-[#493729] hover:bg-white text-sm font-semibold tracking-wide transition">Launch Full Showcase &rarr;</a>
+          <a href="#S5" class="px-6 py-3 rounded-lg border border-[#C78F88]/60 text-[#F7F3E9] hover:bg-white/10 text-sm font-semibold tracking-wide transition">View Inside (10 Chapters)</a>
         </div>
       </div>
 
-      <div class="mt-14 pt-8 border-t border-[#D6B889]/25 grid grid-cols-2 md:grid-cols-4 gap-6">
-        <div><div class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#D6B889]">14 Acres</div><div class="text-sm text-[#F6F2E8]/85 mt-1">Wooded Texas Estate</div></div>
-        <div><div class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#D6B889]">25 Years</div><div class="text-sm text-[#F6F2E8]/85 mt-1">Family Owned &middot; Oval Badge Preserved</div></div>
-        <div><div class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#D6B889]">12 to 250</div><div class="text-sm text-[#F6F2E8]/85 mt-1">Guests in the Little White Chapel</div></div>
-        <div><div class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#D6B889]">8 Cabins</div><div class="text-sm text-[#F6F2E8]/85 mt-1">Themed Overnight Stays on Site</div></div>
+      <div class="mt-14 pt-8 border-t border-[#C78F88]/25 grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div><div class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#C78F88]">14 Acres</div><div class="text-sm text-[#F7F3E9]/85 mt-1">Wooded Texas Estate</div></div>
+        <div><div class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#C78F88]">25 Years</div><div class="text-sm text-[#F7F3E9]/85 mt-1">Family Owned &middot; Oval Badge Preserved</div></div>
+        <div><div class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#C78F88]">12 to 250</div><div class="text-sm text-[#F7F3E9]/85 mt-1">Guests in the Little White Chapel</div></div>
+        <div><div class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#C78F88]">8 Cabins</div><div class="text-sm text-[#F7F3E9]/85 mt-1">Themed Overnight Stays on Site</div></div>
       </div>
     </div>
   </section>
@@ -319,18 +320,18 @@
   <section class="max-w-6xl mx-auto px-6 py-16">
     <div class="grid md:grid-cols-3 gap-6">
       <div class="bg-white rounded-2xl p-7 border border-[#DDD2BC] shadow-sm">
-        <div class="w-10 h-10 rounded-lg bg-[#2C1F16] text-[#D6B889] flex items-center justify-center font-mono-spec text-sm font-bold mb-4">01</div>
-        <h2 class="font-serif-display text-2xl font-semibold text-[#2C1F16] mb-2">More Wedding Brochure Leads</h2>
+        <div class="w-10 h-10 rounded-lg bg-[#2C1F16] text-[#C78F88] flex items-center justify-center font-mono-spec text-sm font-bold mb-4">01</div>
+        <h2 class="font-serif-display text-2xl font-semibold text-[#493729] mb-2">More Wedding Brochure Leads</h2>
         <p class="text-[15px] text-[#655344] leading-relaxed">Put the brochure request front and center above the fold, beside real chapel photos and couple review proof, and remove the 14-second mobile load that loses couples first.</p>
       </div>
       <div class="bg-white rounded-2xl p-7 border border-[#DDD2BC] shadow-sm">
-        <div class="w-10 h-10 rounded-lg bg-[#B5905B] text-white flex items-center justify-center font-mono-spec text-sm font-bold mb-4">02</div>
-        <h2 class="font-serif-display text-2xl font-semibold text-[#2C1F16] mb-2">Ginger's Sales Process Unchanged</h2>
+        <div class="w-10 h-10 rounded-lg bg-[#C78F88] text-[#2C1F16] flex items-center justify-center font-mono-spec text-sm font-bold mb-4">02</div>
+        <h2 class="font-serif-display text-2xl font-semibold text-[#493729] mb-2">Ginger's Sales Process Unchanged</h2>
         <p class="text-[15px] text-[#655344] leading-relaxed">No new sales steps and no added detours. Couples request the wedding brochure through the existing Wedding Booking System forms Ginger's team already follows up on.</p>
       </div>
       <div class="bg-white rounded-2xl p-7 border border-[#DDD2BC] shadow-sm">
-        <div class="w-10 h-10 rounded-lg bg-[#565E36] text-white flex items-center justify-center font-mono-spec text-sm font-bold mb-4">03</div>
-        <h2 class="font-serif-display text-2xl font-semibold text-[#2C1F16] mb-2">Elevated Across Every Channel</h2>
+        <div class="w-10 h-10 rounded-lg bg-[#62683E] text-white flex items-center justify-center font-mono-spec text-sm font-bold mb-4">03</div>
+        <h2 class="font-serif-display text-2xl font-semibold text-[#493729] mb-2">Elevated Across Every Channel</h2>
         <p class="text-[15px] text-[#655344] leading-relaxed">One warm Texas estate brand system across the website, Instagram, Facebook, Meta and Pinterest ads, social banners, and the printed wedding brochure.</p>
       </div>
     </div>
@@ -339,81 +340,81 @@
   <section id="S5" class="max-w-6xl mx-auto px-6 pb-20">
     <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
       <div>
-        <p class="text-[13px] font-mono-spec uppercase tracking-[0.18em] text-[#565E36] mb-2">Interactive Deliverable Index</p>
-        <h2 class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#2C1F16]">9 Production-Ready Brand Components</h2>
+        <p class="text-[13px] font-mono-spec uppercase tracking-[0.18em] text-[#62683E] mb-2">Interactive Deliverable Index</p>
+        <h2 class="font-serif-display text-3xl sm:text-4xl font-semibold text-[#493729]">9 Production-Ready Brand Components</h2>
       </div>
       <p class="text-[15px] text-[#655344]">Click any card below or use the chapter menu at the top (00-09) to explore.</p>
     </div>
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <button type="button" data-comp="1" class="comp-card text-left bg-white hover:border-[#B5905B] border border-[#DDD2BC] rounded-2xl p-7 transition shadow-sm hover:shadow-md cursor-pointer group">
-        <div class="flex items-center justify-between mb-3"><span class="font-mono-spec text-sm font-semibold text-[#565E36]">01 &rarr;</span><span class="text-xs px-3 py-1 rounded-full bg-[#ECE5D6] text-[#3B2B1F] font-medium">25-Year Oval Badge</span></div>
-        <h3 class="font-serif-display text-2xl font-semibold text-[#2C1F16] mb-2 group-hover:text-[#565E36] transition">Logo Views &amp; Heritage Lockups</h3>
+      <button type="button" data-comp="1" class="comp-card text-left bg-white hover:border-[#C78F88] border border-[#DDD2BC] rounded-2xl p-7 transition shadow-sm hover:shadow-md cursor-pointer group">
+        <div class="flex items-center justify-between mb-3"><span class="font-mono-spec text-sm font-semibold text-[#62683E]">01 &rarr;</span><span class="text-xs px-3 py-1 rounded-full bg-[#EFE8DA] text-[#493729] font-medium">25-Year Oval Badge</span></div>
+        <h3 class="font-serif-display text-2xl font-semibold text-[#493729] mb-2 group-hover:text-[#62683E] transition">Logo Views &amp; Heritage Lockups</h3>
         <p class="text-[15px] text-[#655344] leading-relaxed mb-4">The preserved 25-year 7F oval heritage badge, cleaned up from a blurry PNG into 4 crisp SVG lockups for web, print, signage, and social avatars.</p>
-        <span class="text-sm font-semibold text-[#565E36]">Open Component &rarr;</span>
+        <span class="text-sm font-semibold text-[#62683E]">Open Component &rarr;</span>
       </button>
 
-      <button type="button" data-comp="2" class="comp-card text-left bg-white hover:border-[#B5905B] border border-[#DDD2BC] rounded-2xl p-7 transition shadow-sm hover:shadow-md cursor-pointer group">
-        <div class="flex items-center justify-between mb-3"><span class="font-mono-spec text-sm font-semibold text-[#565E36]">02 &rarr;</span><span class="text-xs px-3 py-1 rounded-full bg-[#ECE5D6] text-[#3B2B1F] font-medium">Palette + Type + Voice</span></div>
-        <h3 class="font-serif-display text-2xl font-semibold text-[#2C1F16] mb-2 group-hover:text-[#565E36] transition">Brand Guidelines</h3>
+      <button type="button" data-comp="2" class="comp-card text-left bg-white hover:border-[#C78F88] border border-[#DDD2BC] rounded-2xl p-7 transition shadow-sm hover:shadow-md cursor-pointer group">
+        <div class="flex items-center justify-between mb-3"><span class="font-mono-spec text-sm font-semibold text-[#62683E]">02 &rarr;</span><span class="text-xs px-3 py-1 rounded-full bg-[#EFE8DA] text-[#493729] font-medium">Palette + Type + Voice</span></div>
+        <h3 class="font-serif-display text-2xl font-semibold text-[#493729] mb-2 group-hover:text-[#62683E] transition">Brand Guidelines</h3>
         <p class="text-[15px] text-[#655344] leading-relaxed mb-4">The Elevated Texas Wooded Estate palette, Cormorant Garamond and Montserrat typography with zero script fonts, booked-weddings brand voice, and the venue accuracy rule.</p>
-        <span class="text-sm font-semibold text-[#565E36]">Open Component &rarr;</span>
+        <span class="text-sm font-semibold text-[#62683E]">Open Component &rarr;</span>
       </button>
 
-      <button type="button" data-comp="3" class="comp-card text-left bg-white hover:border-[#B5905B] border border-[#DDD2BC] rounded-2xl p-7 transition shadow-sm hover:shadow-md cursor-pointer group">
-        <div class="flex items-center justify-between mb-3"><span class="font-mono-spec text-sm font-semibold text-[#565E36]">03 &rarr;</span><span class="text-xs px-3 py-1 rounded-full bg-[#ECE5D6] text-[#3B2B1F] font-medium">Brochure-First</span></div>
-        <h3 class="font-serif-display text-2xl font-semibold text-[#2C1F16] mb-2 group-hover:text-[#565E36] transition">Print, Brochure &amp; Lead Capture</h3>
+      <button type="button" data-comp="3" class="comp-card text-left bg-white hover:border-[#C78F88] border border-[#DDD2BC] rounded-2xl p-7 transition shadow-sm hover:shadow-md cursor-pointer group">
+        <div class="flex items-center justify-between mb-3"><span class="font-mono-spec text-sm font-semibold text-[#62683E]">03 &rarr;</span><span class="text-xs px-3 py-1 rounded-full bg-[#EFE8DA] text-[#493729] font-medium">Brochure-First</span></div>
+        <h3 class="font-serif-display text-2xl font-semibold text-[#493729] mb-2 group-hover:text-[#62683E] transition">Print, Brochure &amp; Lead Capture</h3>
         <p class="text-[15px] text-[#655344] leading-relaxed mb-4">The wedding brochure cover and lead-capture architecture that keeps Ginger's existing Wedding Booking System brochure flow, with zero public pricing and a required Phone Number field.</p>
-        <span class="text-sm font-semibold text-[#565E36]">Open Component &rarr;</span>
+        <span class="text-sm font-semibold text-[#62683E]">Open Component &rarr;</span>
       </button>
 
-      <button type="button" data-comp="4" class="comp-card text-left bg-[#2C1F16] text-white hover:border-[#D6B889] border border-[#3B2B1F] rounded-2xl p-7 transition shadow-md hover:shadow-lg cursor-pointer group">
-        <div class="flex items-center justify-between mb-3"><span class="font-mono-spec text-sm font-semibold text-[#D6B889]">04 &rarr;</span><span class="text-xs px-3 py-1 rounded-full bg-[#B5905B] text-white font-medium">Option A + Option B</span></div>
-        <h3 class="font-serif-display text-2xl font-semibold text-white mb-2 group-hover:text-[#D6B889] transition">Brochure-First Website Mockups</h3>
-        <p class="text-[15px] text-[#F6F2E8]/90 leading-relaxed mb-4">Two bespoke website directions, Option A Editorial Chapters and Option B Classic Estate, built to turn visitors into booked weddings through the wedding brochure.</p>
-        <span class="text-sm font-semibold text-[#D6B889]">Open Website Mockup &rarr;</span>
+      <button type="button" data-comp="4" class="comp-card text-left bg-[#2C1F16] text-white hover:border-[#C78F88] border border-[#493729] rounded-2xl p-7 transition shadow-md hover:shadow-lg cursor-pointer group">
+        <div class="flex items-center justify-between mb-3"><span class="font-mono-spec text-sm font-semibold text-[#C78F88]">04 &rarr;</span><span class="text-xs px-3 py-1 rounded-full bg-[#C78F88] text-[#2C1F16] font-medium">Option A + Option B</span></div>
+        <h3 class="font-serif-display text-2xl font-semibold text-white mb-2 group-hover:text-[#C78F88] transition">Brochure-First Website Mockups</h3>
+        <p class="text-[15px] text-[#F7F3E9]/90 leading-relaxed mb-4">Two bespoke website directions, Option A Editorial Chapters and Option B Classic Estate, built to turn visitors into booked weddings through the wedding brochure.</p>
+        <span class="text-sm font-semibold text-[#C78F88]">Open Website Mockup &rarr;</span>
       </button>
 
-      <button type="button" data-comp="5" class="comp-card text-left bg-white hover:border-[#B5905B] border border-[#DDD2BC] rounded-2xl p-7 transition shadow-sm hover:shadow-md cursor-pointer group">
-        <div class="flex items-center justify-between mb-3"><span class="font-mono-spec text-sm font-semibold text-[#565E36]">05 &rarr;</span><span class="text-xs px-3 py-1 rounded-full bg-[#ECE5D6] text-[#3B2B1F] font-medium">9 Ad Creatives</span></div>
-        <h3 class="font-serif-display text-2xl font-semibold text-[#2C1F16] mb-2 group-hover:text-[#565E36] transition">3x3 Wedding Ad Creative Matrix</h3>
+      <button type="button" data-comp="5" class="comp-card text-left bg-white hover:border-[#C78F88] border border-[#DDD2BC] rounded-2xl p-7 transition shadow-sm hover:shadow-md cursor-pointer group">
+        <div class="flex items-center justify-between mb-3"><span class="font-mono-spec text-sm font-semibold text-[#62683E]">05 &rarr;</span><span class="text-xs px-3 py-1 rounded-full bg-[#EFE8DA] text-[#493729] font-medium">9 Ad Creatives</span></div>
+        <h3 class="font-serif-display text-2xl font-semibold text-[#493729] mb-2 group-hover:text-[#62683E] transition">3x3 Wedding Ad Creative Matrix</h3>
         <p class="text-[15px] text-[#655344] leading-relaxed mb-4">3 brochure-first angles across 3 couple stages, using verified 7F Lodge wedding photos and brochure CTAs, with zero public pricing.</p>
-        <span class="text-sm font-semibold text-[#565E36]">Open Component &rarr;</span>
+        <span class="text-sm font-semibold text-[#62683E]">Open Component &rarr;</span>
       </button>
 
-      <button type="button" data-comp="6" class="comp-card text-left bg-white hover:border-[#B5905B] border border-[#DDD2BC] rounded-2xl p-7 transition shadow-sm hover:shadow-md cursor-pointer group">
-        <div class="flex items-center justify-between mb-3"><span class="font-mono-spec text-sm font-semibold text-[#565E36]">06 &rarr;</span><span class="text-xs px-3 py-1 rounded-full bg-[#ECE5D6] text-[#3B2B1F] font-medium">Profiles + Banners</span></div>
-        <h3 class="font-serif-display text-2xl font-semibold text-[#2C1F16] mb-2 group-hover:text-[#565E36] transition">Social Banners &amp; Lead-Tuned Profiles</h3>
+      <button type="button" data-comp="6" class="comp-card text-left bg-white hover:border-[#C78F88] border border-[#DDD2BC] rounded-2xl p-7 transition shadow-sm hover:shadow-md cursor-pointer group">
+        <div class="flex items-center justify-between mb-3"><span class="font-mono-spec text-sm font-semibold text-[#62683E]">06 &rarr;</span><span class="text-xs px-3 py-1 rounded-full bg-[#EFE8DA] text-[#493729] font-medium">Profiles + Banners</span></div>
+        <h3 class="font-serif-display text-2xl font-semibold text-[#493729] mb-2 group-hover:text-[#62683E] transition">Social Banners &amp; Lead-Tuned Profiles</h3>
         <p class="text-[15px] text-[#655344] leading-relaxed mb-4">Lead-tuned Instagram (@7f.lodge) and Facebook (/7Flodge) profile mockups plus a unified banner system, all pointing couples to the wedding brochure.</p>
-        <span class="text-sm font-semibold text-[#565E36]">Open Component &rarr;</span>
+        <span class="text-sm font-semibold text-[#62683E]">Open Component &rarr;</span>
       </button>
 
-      <button type="button" data-comp="7" class="comp-card text-left bg-[#ECE5D6] hover:border-[#B5905B] border border-[#DDD2BC] rounded-2xl p-7 transition shadow-sm hover:shadow-md cursor-pointer group">
-        <div class="flex items-center justify-between mb-3"><span class="font-mono-spec text-sm font-semibold text-[#565E36]">07 &rarr;</span><span class="text-xs px-3 py-1 rounded-full bg-white text-[#3B2B1F] font-medium">Conversion Audit</span></div>
-        <h3 class="font-serif-display text-2xl font-semibold text-[#2C1F16] mb-2 group-hover:text-[#565E36] transition">Before vs. After: Legacy Site vs. New Design</h3>
+      <button type="button" data-comp="7" class="comp-card text-left bg-[#EFE8DA] hover:border-[#C78F88] border border-[#DDD2BC] rounded-2xl p-7 transition shadow-sm hover:shadow-md cursor-pointer group">
+        <div class="flex items-center justify-between mb-3"><span class="font-mono-spec text-sm font-semibold text-[#62683E]">07 &rarr;</span><span class="text-xs px-3 py-1 rounded-full bg-white text-[#493729] font-medium">Conversion Audit</span></div>
+        <h3 class="font-serif-display text-2xl font-semibold text-[#493729] mb-2 group-hover:text-[#62683E] transition">Before vs. After: Legacy Site vs. New Design</h3>
         <p class="text-[15px] text-[#655344] leading-relaxed mb-4">Side-by-side comparison of the legacy 7flodge.com homepage and the new brochure-first Texas estate design, with the conversion leaks each upgrade fixes.</p>
-        <span class="text-sm font-semibold text-[#565E36]">Open Comparison &rarr;</span>
+        <span class="text-sm font-semibold text-[#62683E]">Open Comparison &rarr;</span>
       </button>
 
-      <button type="button" data-comp="8" class="comp-card text-left bg-white hover:border-[#B5905B] border border-[#DDD2BC] rounded-2xl p-7 transition shadow-sm hover:shadow-md cursor-pointer group">
-        <div class="flex items-center justify-between mb-3"><span class="font-mono-spec text-sm font-semibold text-[#565E36]">08 &rarr;</span><span class="text-xs px-3 py-1 rounded-full bg-[#ECE5D6] text-[#3B2B1F] font-medium">WordPress + WBS</span></div>
-        <h3 class="font-serif-display text-2xl font-semibold text-[#2C1F16] mb-2 group-hover:text-[#565E36] transition">Platform Execution Plan</h3>
+      <button type="button" data-comp="8" class="comp-card text-left bg-white hover:border-[#C78F88] border border-[#DDD2BC] rounded-2xl p-7 transition shadow-sm hover:shadow-md cursor-pointer group">
+        <div class="flex items-center justify-between mb-3"><span class="font-mono-spec text-sm font-semibold text-[#62683E]">08 &rarr;</span><span class="text-xs px-3 py-1 rounded-full bg-[#EFE8DA] text-[#493729] font-medium">WordPress + WBS</span></div>
+        <h3 class="font-serif-display text-2xl font-semibold text-[#493729] mb-2 group-hover:text-[#62683E] transition">Platform Execution Plan</h3>
         <p class="text-[15px] text-[#655344] leading-relaxed mb-4">The 4-phase WordPress and Wedding Booking System rollout with zero downtime, keeping all 83 URLs, 32 blog posts, and every existing WBS form.</p>
-        <span class="text-sm font-semibold text-[#565E36]">Open Execution Plan &rarr;</span>
+        <span class="text-sm font-semibold text-[#62683E]">Open Execution Plan &rarr;</span>
       </button>
 
-      <button type="button" data-comp="9" class="comp-card sm:col-span-2 lg:col-span-2 text-left bg-[#2C1F16] text-white hover:border-[#D6B889] border border-[#3B2B1F] rounded-2xl p-7 transition shadow-md hover:shadow-lg cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-5 group">
+      <button type="button" data-comp="9" class="comp-card sm:col-span-2 lg:col-span-2 text-left bg-[#2C1F16] text-white hover:border-[#C78F88] border border-[#493729] rounded-2xl p-7 transition shadow-md hover:shadow-lg cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-5 group">
         <div>
-          <div class="font-mono-spec text-[13px] font-semibold text-[#D6B889] mb-1">09 &middot; SEO / AEO / GEO &rarr;</div>
-          <h3 class="font-serif-display text-2xl sm:text-3xl font-semibold text-white group-hover:text-[#D6B889] transition">SEO / AEO / GEO: Get Found, Get Answered, Get Recommended</h3>
-          <p class="text-[15px] text-[#F6F2E8]/90 mt-1.5 leading-relaxed">Verified search and AI visibility audit of 7flodge.com, the live ranking scorecard, the 3-pillar plan, the 90-day rollout, and the existing Peak Video Reviews asset that keeps brochure requests coming.</p>
+          <div class="font-mono-spec text-[13px] font-semibold text-[#C78F88] mb-1">09 &middot; SEO / AEO / GEO &rarr;</div>
+          <h3 class="font-serif-display text-2xl sm:text-3xl font-semibold text-white group-hover:text-[#C78F88] transition">SEO / AEO / GEO: Get Found, Get Answered, Get Recommended</h3>
+          <p class="text-[15px] text-[#F7F3E9]/90 mt-1.5 leading-relaxed">Verified search and AI visibility audit of 7flodge.com, the live ranking scorecard, the 3-pillar plan, the 90-day rollout, and the existing Peak Video Reviews asset that keeps brochure requests coming.</p>
         </div>
-        <span class="shrink-0 px-6 py-3 rounded-lg bg-[#565E36] text-white text-sm font-semibold tracking-wide">Open SEO Strategy &rarr;</span>
+        <span class="shrink-0 px-6 py-3 rounded-lg bg-[#62683E] text-white text-sm font-semibold tracking-wide">Open SEO Strategy &rarr;</span>
       </button>
     </div>
 
     <div class="mt-10 text-center">
-      <button type="button" id="launchDeckBtn" class="px-8 py-4 rounded-xl bg-[#565E36] hover:bg-[#434A29] text-white font-semibold text-base tracking-wide transition shadow-md cursor-pointer">
+      <button type="button" id="launchDeckBtn" class="px-8 py-4 rounded-xl bg-[#62683E] hover:bg-[#434A29] text-white font-semibold text-base tracking-wide transition shadow-md cursor-pointer">
         Launch Interactive Showcase &rarr;
       </button>
     </div>
@@ -433,18 +434,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --cream: #F6F2E8;
-      --linen: #ECE5D6;
+      --cream: #F7F3E9;
+      --linen: #EFE8DA;
       --surface: #FBF9F3;
       --border: #DDD2BC;
-      --espresso: #3B2B1F;
+      --espresso: #493729;
       --espresso-deep: #2C1F16;
-      --olive: #565E36;
+      --olive: #62683E;
       --olive-deep: #434A29;
-      --sage: #939B7E;
-      --sage-mist: #E3E6DA;
-      --brass: #B5905B;
-      --brass-light: #D6B889;
+      --sage: #A4AC91;
+      --sage-mist: #E4E7DC;
+      --rose: #C78F88;
+      --rose-light: #C78F88;
+      --rose-soft: #F6EAE8;
       --muted: #655344;
       --warn: #8E3B32;
       --warn-soft: #F6E7E3;
@@ -475,11 +477,11 @@
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
     .badge { display: inline-block; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: var(--linen); color: var(--espresso); border: 1px solid var(--border); }
     .badge-olive { background: var(--olive); color: #fff; border-color: var(--olive); }
-    .badge-brass { background: rgba(181,144,91,0.16); color: #6E5327; border-color: rgba(181,144,91,0.45); }
+    .badge-rose-accent { background: rgba(199, 143, 136,0.16); color: #894D46; border-color: rgba(199, 143, 136,0.45); }
     .badge-warn { background: var(--warn-soft); color: var(--warn); border-color: #E3BFB8; }
     ul.clean { list-style: none; padding: 0; margin: 0; }
     ul.clean li { position: relative; padding-left: 22px; margin-bottom: 10px; font-size: 15px; line-height: 1.6; }
-    ul.clean li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--brass); }
+    ul.clean li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--rose); }
     table.spec { width: 100%; border-collapse: collapse; font-size: 15px; }
     table.spec th { text-align: left; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--olive); padding: 10px 10px; border-bottom: 1px solid var(--border); }
     table.spec td { padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
@@ -553,7 +555,7 @@
         <div style="background:var(--cream);height:210px;display:flex;align-items:center;justify-content:center;padding:24px;"><img src="logo/7f-logo-espresso.svg" alt="7F Lodge 02 &middot; Espresso Primary lockup" style="max-height:160px;width:auto;" /></div>
         <div style="padding:18px 20px;">
           <h3 class="t" style="font-size:24px;">02 &middot; Espresso Primary</h3>
-          <p class="small" style="margin:0 0 10px;">Primary website header, social avatars, and brochure cover (#3B2B1F).</p>
+          <p class="small" style="margin:0 0 10px;">Primary website header, social avatars, and brochure cover (#493729).</p>
           <a class="chip" style="display:inline-flex;align-items:center;text-decoration:none;" href="logo/7f-logo-espresso.svg" download="7f-logo-espresso.svg">Download SVG</a>
         </div>
       </div>
@@ -561,7 +563,7 @@
         <div style="background:var(--cream);height:210px;display:flex;align-items:center;justify-content:center;padding:24px;"><img src="logo/7f-logo-olive.svg" alt="7F Lodge 03 &middot; Wooded Olive lockup" style="max-height:160px;width:auto;" /></div>
         <div style="padding:18px 20px;">
           <h3 class="t" style="font-size:24px;">03 &middot; Wooded Olive</h3>
-          <p class="small" style="margin:0 0 10px;">Seasonal campaigns, Pinterest boards, and botanical badges (#565E36).</p>
+          <p class="small" style="margin:0 0 10px;">Seasonal campaigns, Pinterest boards, and botanical badges (#62683E).</p>
           <a class="chip" style="display:inline-flex;align-items:center;text-decoration:none;" href="logo/7f-logo-olive.svg" download="7f-logo-olive.svg">Download SVG</a>
         </div>
       </div>
@@ -569,7 +571,7 @@
         <div style="background:var(--espresso-deep);height:210px;display:flex;align-items:center;justify-content:center;padding:24px;"><img src="logo/7f-logo-cream.svg" alt="7F Lodge 04 &middot; Warm Cream lockup" style="max-height:160px;width:auto;" /></div>
         <div style="padding:18px 20px;">
           <h3 class="t" style="font-size:24px;">04 &middot; Warm Cream</h3>
-          <p class="small" style="margin:0 0 10px;">Website footer, dark video end cards, and photo watermarks (#F6F2E8).</p>
+          <p class="small" style="margin:0 0 10px;">Website footer, dark video end cards, and photo watermarks (#F7F3E9).</p>
           <a class="chip" style="display:inline-flex;align-items:center;text-decoration:none;" href="logo/7f-logo-cream.svg" download="7f-logo-cream.svg">Download SVG</a>
         </div>
       </div>
@@ -597,18 +599,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --cream: #F6F2E8;
-      --linen: #ECE5D6;
+      --cream: #F7F3E9;
+      --linen: #EFE8DA;
       --surface: #FBF9F3;
       --border: #DDD2BC;
-      --espresso: #3B2B1F;
+      --espresso: #493729;
       --espresso-deep: #2C1F16;
-      --olive: #565E36;
+      --olive: #62683E;
       --olive-deep: #434A29;
-      --sage: #939B7E;
-      --sage-mist: #E3E6DA;
-      --brass: #B5905B;
-      --brass-light: #D6B889;
+      --sage: #A4AC91;
+      --sage-mist: #E4E7DC;
+      --rose: #C78F88;
+      --rose-light: #C78F88;
+      --rose-soft: #F6EAE8;
       --muted: #655344;
       --warn: #8E3B32;
       --warn-soft: #F6E7E3;
@@ -639,11 +642,11 @@
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
     .badge { display: inline-block; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: var(--linen); color: var(--espresso); border: 1px solid var(--border); }
     .badge-olive { background: var(--olive); color: #fff; border-color: var(--olive); }
-    .badge-brass { background: rgba(181,144,91,0.16); color: #6E5327; border-color: rgba(181,144,91,0.45); }
+    .badge-rose-accent { background: rgba(199, 143, 136,0.16); color: #894D46; border-color: rgba(199, 143, 136,0.45); }
     .badge-warn { background: var(--warn-soft); color: var(--warn); border-color: #E3BFB8; }
     ul.clean { list-style: none; padding: 0; margin: 0; }
     ul.clean li { position: relative; padding-left: 22px; margin-bottom: 10px; font-size: 15px; line-height: 1.6; }
-    ul.clean li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--brass); }
+    ul.clean li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--rose); }
     table.spec { width: 100%; border-collapse: collapse; font-size: 15px; }
     table.spec th { text-align: left; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--olive); padding: 10px 10px; border-bottom: 1px solid var(--border); }
     table.spec td { padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
@@ -678,28 +681,24 @@
     <h2 class="font-serif-display" style="font-size:36px;font-weight:600;margin:0 0 18px;color:var(--espresso-deep);">The Elevated Texas Wooded Estate Palette</h2>
     <div class="grid-3">
       <div class="card" style="padding:0;overflow:hidden;">
-        <div style="height:110px;background:#F6F2E8;color:var(--espresso);display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:14px;border-bottom:1px solid var(--border);"><span>Warm Cream</span><span>#F6F2E8</span></div>
+        <div style="height:110px;background:#F7F3E9;color:var(--espresso);display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:14px;border-bottom:1px solid var(--border);"><span>Warm Cream</span><span>#F7F3E9</span></div>
         <div style="padding:14px 16px;"><p class="small" style="margin:0;">Primary canvas and keepsake paper tone across the website, brochure, and social banners.</p></div>
       </div>
       <div class="card" style="padding:0;overflow:hidden;">
-        <div style="height:110px;background:#3B2B1F;color:var(--cream);display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:14px;border-bottom:1px solid var(--border);"><span>Espresso</span><span>#3B2B1F</span></div>
+        <div style="height:110px;background:#493729;color:var(--cream);display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:14px;border-bottom:1px solid var(--border);"><span>Espresso Brown</span><span>#493729</span></div>
         <div style="padding:14px 16px;"><p class="small" style="margin:0;">Primary ink for headings, body text, logo badge, and hairline rules.</p></div>
       </div>
       <div class="card" style="padding:0;overflow:hidden;">
-        <div style="height:110px;background:#2C1F16;color:var(--cream);display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:14px;border-bottom:1px solid var(--border);"><span>Deep Espresso</span><span>#2C1F16</span></div>
-        <div style="padding:14px 16px;"><p class="small" style="margin:0;">Dark editorial bands, hero overlays, footers, and the showcase shell.</p></div>
-      </div>
-      <div class="card" style="padding:0;overflow:hidden;">
-        <div style="height:110px;background:#565E36;color:var(--cream);display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:14px;border-bottom:1px solid var(--border);"><span>Wooded Olive</span><span>#565E36</span></div>
+        <div style="height:110px;background:#62683E;color:var(--cream);display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:14px;border-bottom:1px solid var(--border);"><span>Olive Green</span><span>#62683E</span></div>
         <div style="padding:14px 16px;"><p class="small" style="margin:0;">Primary brochure CTA buttons, active states, and chapter eyebrows.</p></div>
       </div>
       <div class="card" style="padding:0;overflow:hidden;">
-        <div style="height:110px;background:#939B7E;color:var(--espresso-deep);display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:14px;border-bottom:1px solid var(--border);"><span>Sage</span><span>#939B7E</span></div>
+        <div style="height:110px;background:#A4AC91;color:var(--espresso-deep);display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:14px;border-bottom:1px solid var(--border);"><span>Sage</span><span>#A4AC91</span></div>
         <div style="padding:14px 16px;"><p class="small" style="margin:0;">Secondary botanical borders, soft section bands, and muted accents.</p></div>
       </div>
       <div class="card" style="padding:0;overflow:hidden;">
-        <div style="height:110px;background:#B5905B;color:#fff;display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:14px;border-bottom:1px solid var(--border);"><span>Antique Brass</span><span>#B5905B</span></div>
-        <div style="padding:14px 16px;"><p class="small" style="margin:0;">Warm metallic accent for dividers, numerals, and fine details.</p></div>
+        <div style="height:110px;background:#C78F88;color:#2C1F16;display:flex;align-items:flex-end;justify-content:space-between;padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:14px;border-bottom:1px solid var(--border);"><span>Dusty Rose</span><span>#C78F88</span></div>
+        <div style="padding:14px 16px;"><p class="small" style="margin:0;">Romantic editorial accent for dividers, numerals, and floral highlights.</p></div>
       </div>
     </div>
 
@@ -718,11 +717,11 @@
       <div class="card" style="border-color:var(--olive);">
         <span class="badge badge-olive" style="margin-bottom:12px;">After &middot; Elevated Texas Wooded Estate</span>
         <h3 class="t">Warm Cream, Wooded Olive &amp; Grounded Espresso</h3>
-        <p class="small" style="margin:0 0 12px;">Every hue echoes the real property: sun-warmed white chapel clapboard, 14 acres of Texas trees, natural wood beams, sage greenery, and antique brass details.</p>
+        <p class="small" style="margin:0 0 12px;">Every hue echoes the real property: sun-warmed white chapel clapboard, 14 acres of Texas trees, natural wood beams, sage greenery, and romantic bridal florals.</p>
         <ul class="clean">
           <li><strong>Espresso on Warm Cream</strong> reads at well above WCAG AA for body copy.</li>
           <li><strong>White text on Wooded Olive</strong> keeps every brochure button legible.</li>
-          <li><strong>Antique Brass</strong> is reserved for accents, never for small body text.</li>
+          <li><strong>Dusty Rose</strong> is reserved for accents, never for small body text.</li>
         </ul>
       </div>
     </div>
@@ -763,8 +762,8 @@
           <li><strong>Keep full pricing off public pages:</strong> Invite interested couples to download the wedding brochure so Ginger's team captures real inquiries instead of losing window shoppers.</li>
         </ul>
       </div>
-      <div class="card" style="border-color:var(--brass);background:#FBF6EC;">
-        <span class="badge badge-brass" style="margin-bottom:10px;">Mandatory Venue Accuracy Rule</span>
+      <div class="card" style="border-color:var(--rose);background:#F6EAE8;">
+        <span class="badge badge-rose-accent" style="margin-bottom:10px;">Mandatory Venue Accuracy Rule</span>
         <h3 class="t">Never Call 7F Lodge a "Barn Venue"</h3>
         <p style="font-size:15px;margin:0 0 12px;">7F Lodge has <strong>no barn event venue</strong>. Its ceremony centerpiece is the little white chapel, paired with a covered outdoor pavilion and climate-controlled indoor reception hall.</p>
         <p style="font-size:15px;margin:0;">One of the 8 overnight B&amp;B cabins is named <strong>"The Barn"</strong>. Across every website page, photo caption, ad, Pinterest pin, and AI summary, always write <strong>"The Barn cabin"</strong>.</p>
@@ -786,18 +785,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --cream: #F6F2E8;
-      --linen: #ECE5D6;
+      --cream: #F7F3E9;
+      --linen: #EFE8DA;
       --surface: #FBF9F3;
       --border: #DDD2BC;
-      --espresso: #3B2B1F;
+      --espresso: #493729;
       --espresso-deep: #2C1F16;
-      --olive: #565E36;
+      --olive: #62683E;
       --olive-deep: #434A29;
-      --sage: #939B7E;
-      --sage-mist: #E3E6DA;
-      --brass: #B5905B;
-      --brass-light: #D6B889;
+      --sage: #A4AC91;
+      --sage-mist: #E4E7DC;
+      --rose: #C78F88;
+      --rose-light: #C78F88;
+      --rose-soft: #F6EAE8;
       --muted: #655344;
       --warn: #8E3B32;
       --warn-soft: #F6E7E3;
@@ -828,11 +828,11 @@
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
     .badge { display: inline-block; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: var(--linen); color: var(--espresso); border: 1px solid var(--border); }
     .badge-olive { background: var(--olive); color: #fff; border-color: var(--olive); }
-    .badge-brass { background: rgba(181,144,91,0.16); color: #6E5327; border-color: rgba(181,144,91,0.45); }
+    .badge-rose-accent { background: rgba(199, 143, 136,0.16); color: #894D46; border-color: rgba(199, 143, 136,0.45); }
     .badge-warn { background: var(--warn-soft); color: var(--warn); border-color: #E3BFB8; }
     ul.clean { list-style: none; padding: 0; margin: 0; }
     ul.clean li { position: relative; padding-left: 22px; margin-bottom: 10px; font-size: 15px; line-height: 1.6; }
-    ul.clean li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--brass); }
+    ul.clean li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--rose); }
     table.spec { width: 100%; border-collapse: collapse; font-size: 15px; }
     table.spec th { text-align: left; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--olive); padding: 10px 10px; border-bottom: 1px solid var(--border); }
     table.spec td { padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
@@ -877,11 +877,11 @@
           <div style="position:absolute;inset:0;background:linear-gradient(to bottom, rgba(44,31,22,0.55), rgba(44,31,22,0.92));"></div>
           <div style="position:relative;"><img src="logo/7f-logo-cream.svg" alt="7F Lodge oval badge" style="height:84px;width:auto;" /></div>
           <div style="position:relative;">
-            <p class="mono" style="font-size:13px;letter-spacing:0.18em;text-transform:uppercase;color:var(--brass-light);margin:0 0 10px;">College Station, Texas &middot; 14 Wooded Acres</p>
+            <p class="mono" style="font-size:13px;letter-spacing:0.18em;text-transform:uppercase;color:var(--rose-light);margin:0 0 10px;">College Station, Texas &middot; 14 Wooded Acres</p>
             <div class="font-serif-display" style="font-size:46px;line-height:1.05;font-weight:600;">Your Wedding Weekend Brochure</div>
             <p style="font-size:16px;margin:14px 0 0;opacity:0.92;">Little White Chapel &middot; Covered Pavilion &middot; Indoor Reception Hall &middot; Bridal Cottage &middot; 8 Themed Cabins</p>
           </div>
-          <div style="position:relative;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;border-top:1px solid rgba(214,184,137,0.4);padding-top:14px;">
+          <div style="position:relative;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;border-top:1px solid rgba(199, 143, 136,0.4);padding-top:14px;">
             <span>7F Lodge and Events</span><span>(979) 690-0073</span>
           </div>
         </div>
@@ -911,27 +911,27 @@
       <h2 class="font-serif-display" style="font-size:36px;font-weight:600;margin:0 0 18px;color:var(--espresso-deep);">From First Visit to Booked Wedding</h2>
       <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;" class="steps5">
       <div class="card" style="padding:22px;">
-        <div class="mono" style="font-size:14px;font-weight:700;color:var(--brass);margin-bottom:6px;">01</div>
+        <div class="mono" style="font-size:14px;font-weight:700;color:#894D46;margin-bottom:6px;">01</div>
         <h3 class="t" style="font-size:24px;">Couple arrives inspired</h3>
         <p class="small" style="margin:0;">From Google, Instagram, Facebook, or a PVR review video, the couple lands on a fast page with the chapel photo, a clear headline, and the brochure button above the fold.</p>
       </div>
       <div class="card" style="padding:22px;">
-        <div class="mono" style="font-size:14px;font-weight:700;color:var(--brass);margin-bottom:6px;">02</div>
+        <div class="mono" style="font-size:14px;font-weight:700;color:#894D46;margin-bottom:6px;">02</div>
         <h3 class="t" style="font-size:24px;">Brochure request on the page</h3>
         <p class="small" style="margin:0;">The wedding brochure form sits inline on the homepage and brochure page, with real wedding photos and couple stories right beside it.</p>
       </div>
       <div class="card" style="padding:22px;">
-        <div class="mono" style="font-size:14px;font-weight:700;color:var(--brass);margin-bottom:6px;">03</div>
+        <div class="mono" style="font-size:14px;font-weight:700;color:#894D46;margin-bottom:6px;">03</div>
         <h3 class="t" style="font-size:24px;">Contact details captured</h3>
         <p class="small" style="margin:0;">Full Name, Email Address, and a required Phone Number, plus Target Wedding Date, Estimated Guest Count, and How Did You Find Us.</p>
       </div>
       <div class="card" style="padding:22px;">
-        <div class="mono" style="font-size:14px;font-weight:700;color:var(--brass);margin-bottom:6px;">04</div>
+        <div class="mono" style="font-size:14px;font-weight:700;color:#894D46;margin-bottom:6px;">04</div>
         <h3 class="t" style="font-size:24px;">Brochure delivered instantly</h3>
         <p class="small" style="margin:0;">The existing Wedding Booking System form delivers the brochure right away, and Ginger's team follows up exactly as they do today.</p>
       </div>
       <div class="card" style="padding:22px;">
-        <div class="mono" style="font-size:14px;font-weight:700;color:var(--brass);margin-bottom:6px;">05</div>
+        <div class="mono" style="font-size:14px;font-weight:700;color:#894D46;margin-bottom:6px;">05</div>
         <h3 class="t" style="font-size:24px;">Booked wedding</h3>
         <p class="small" style="margin:0;">Richer lead details and UTM source tracking help Ginger's team turn more brochure requests into booked weddings.</p>
       </div>
@@ -986,25 +986,25 @@
   <title>7F Lodge and Events: 04 Brochure-First Website Mockup</title>
   <style>
     * { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; background: #ECE5D6; color: #3B2B1F; font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing: antialiased; }
+    html, body { margin: 0; height: 100%; background: #EFE8DA; color: #493729; font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing: antialiased; }
     body { display: flex; flex-direction: column; overflow: hidden; }
     .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
     .mono { font-family: 'JetBrains Mono', monospace; }
-    .s04-bar { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 18px; background: #F6F2E8; border-bottom: 1px solid #DDD2BC; }
+    .s04-bar { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 18px; background: #F7F3E9; border-bottom: 1px solid #DDD2BC; }
     .s04-title { display: flex; align-items: baseline; gap: 12px; min-width: 0; flex-wrap: wrap; }
-    .s04-kicker { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #565E36; }
-    .s04-title h1 { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; line-height: 1.1; font-weight: 600; color: #2C1F16; }
+    .s04-kicker { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #62683E; }
+    .s04-title h1 { margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; line-height: 1.1; font-weight: 600; color: #493729; }
     .s04-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .s04-group { display: inline-flex; gap: 4px; padding: 3px; border-radius: 10px; background: #ECE5D6; border: 1px solid #DDD2BC; }
-    .s04-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 13px; border-radius: 8px; border: 1px solid #DDD2BC; background: #fff; color: #2C1F16; font: 600 14px/1 'Montserrat', sans-serif; cursor: pointer; text-decoration: none; white-space: nowrap; }
+    .s04-group { display: inline-flex; gap: 4px; padding: 3px; border-radius: 10px; background: #EFE8DA; border: 1px solid #DDD2BC; }
+    .s04-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 13px; border-radius: 8px; border: 1px solid #DDD2BC; background: #fff; color: #493729; font: 600 14px/1 'Montserrat', sans-serif; cursor: pointer; text-decoration: none; white-space: nowrap; }
     .s04-group .s04-btn { border-color: transparent; background: transparent; }
-    .s04-btn:hover { border-color: #565E36; }
-    .s04-btn.is-active, .s04-group .s04-btn.is-active { background: #2C1F16; border-color: #2C1F16; color: #F6F2E8; }
-    .s04-btn.primary { background: #565E36; border-color: #565E36; color: #fff; }
+    .s04-btn:hover { border-color: #62683E; }
+    .s04-btn.is-active, .s04-group .s04-btn.is-active { background: #2C1F16; border-color: #2C1F16; color: #F7F3E9; }
+    .s04-btn.primary { background: #62683E; border-color: #62683E; color: #fff; }
     .s04-btn.primary:hover { background: #434A29; }
-    .s04-stage { flex: 1 1 auto; min-height: 0; display: flex; justify-content: center; align-items: stretch; background: #ECE5D6; }
+    .s04-stage { flex: 1 1 auto; min-height: 0; display: flex; justify-content: center; align-items: stretch; background: #EFE8DA; }
     .s04-stage.is-mobile { padding: 14px 0; }
-    .s04-frame { width: 100%; height: 100%; border: 0; background: #F6F2E8; display: block; }
+    .s04-frame { width: 100%; height: 100%; border: 0; background: #F7F3E9; display: block; }
     .s04-frame.is-mobile { width: 390px; max-width: 100%; border: 8px solid #2C1F16; border-radius: 28px; box-shadow: 0 20px 50px rgba(44,31,22,0.25); }
     @media (max-width: 1100px) {
       .s04-title h1 { font-size: 20px; }
@@ -1100,18 +1100,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --cream: #F6F2E8;
-      --linen: #ECE5D6;
+      --cream: #F7F3E9;
+      --linen: #EFE8DA;
       --surface: #FBF9F3;
       --border: #DDD2BC;
-      --espresso: #3B2B1F;
+      --espresso: #493729;
       --espresso-deep: #2C1F16;
-      --olive: #565E36;
+      --olive: #62683E;
       --olive-deep: #434A29;
-      --sage: #939B7E;
-      --sage-mist: #E3E6DA;
-      --brass: #B5905B;
-      --brass-light: #D6B889;
+      --sage: #A4AC91;
+      --sage-mist: #E4E7DC;
+      --rose: #C78F88;
+      --rose-light: #C78F88;
+      --rose-soft: #F6EAE8;
       --muted: #655344;
       --warn: #8E3B32;
       --warn-soft: #F6E7E3;
@@ -1142,12 +1143,12 @@
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
     .badge { display: inline-block; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: var(--linen); color: var(--espresso); border: 1px solid var(--border); }
     .badge-olive { background: var(--olive); color: #fff; border-color: var(--olive); }
-    .badge-brass { background: rgba(181,144,91,0.16); color: #6E5327; border-color: rgba(181,144,91,0.45); }
-    .badge-rose { background: #FBF6EC; color: #6E5327; border-color: rgba(181,144,91,0.45); }
+    .badge-rose-accent { background: rgba(199, 143, 136,0.16); color: #894D46; border-color: rgba(199, 143, 136,0.45); }
+    .badge-rose { background: #F6EAE8; color: #894D46; border-color: rgba(199, 143, 136,0.45); }
     .badge-warn { background: var(--warn-soft); color: var(--warn); border-color: #E3BFB8; }
     ul.clean { list-style: none; padding: 0; margin: 0; }
     ul.clean li { position: relative; padding-left: 22px; margin-bottom: 10px; font-size: 15px; line-height: 1.6; }
-    ul.clean li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--brass); }
+    ul.clean li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--rose); }
     table.spec { width: 100%; border-collapse: collapse; font-size: 15px; }
     table.spec th { text-align: left; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--olive); padding: 10px 10px; border-bottom: 1px solid var(--border); }
     table.spec td { padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
@@ -1172,14 +1173,14 @@
     .ad-scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(44,31,22,0.94) 0%, rgba(44,31,22,0.72) 45%, rgba(44,31,22,0.30) 100%); }
     body.dark-mode .ad-frame img:not(.ad-logo) { display: none; }
     body.dark-mode .ad-scrim { background: var(--espresso-deep); }
-    .ad-safe { display: none; position: absolute; inset: 8%; border: 2px dashed rgba(214,184,137,0.9); border-radius: 8px; z-index: 3; pointer-events: none; }
+    .ad-safe { display: none; position: absolute; inset: 8%; border: 2px dashed rgba(199, 143, 136,0.9); border-radius: 8px; z-index: 3; pointer-events: none; }
     body.show-safe .ad-safe { display: block; }
     .ad-copy { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; padding: 6%; gap: 2.4cqw; }
     .ad-logo { height: 11cqw; width: auto; align-self: flex-start; margin-bottom: auto; flex-shrink: 0; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.35)); }
     .ad-headline { font-size: 7.6cqw; line-height: 1.05; font-weight: 600; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.35); }
     .ad-body { margin: 0; font-size: 3.6cqw; line-height: 1.45; color: rgba(255,255,255,0.94); }
     .ad-cta { align-self: flex-start; background: var(--olive); color: #fff; font-weight: 700; font-size: 3.8cqw; padding: 2.4cqw 4.4cqw; border-radius: 1.6cqw; }
-    .ad-proof { font-size: 3cqw; letter-spacing: 0.04em; color: var(--brass-light); }
+    .ad-proof { font-size: 3cqw; letter-spacing: 0.04em; color: var(--rose-light); }
     .ad-frame[style*="1.91"] .ad-copy { padding: 4% 5%; gap: 1.2cqw; }
     .ad-frame[style*="1.91"] .ad-logo { height: 7.5cqw; }
     .ad-frame[style*="1.91"] .ad-headline { font-size: 5cqw; }
@@ -1398,18 +1399,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --cream: #F6F2E8;
-      --linen: #ECE5D6;
+      --cream: #F7F3E9;
+      --linen: #EFE8DA;
       --surface: #FBF9F3;
       --border: #DDD2BC;
-      --espresso: #3B2B1F;
+      --espresso: #493729;
       --espresso-deep: #2C1F16;
-      --olive: #565E36;
+      --olive: #62683E;
       --olive-deep: #434A29;
-      --sage: #939B7E;
-      --sage-mist: #E3E6DA;
-      --brass: #B5905B;
-      --brass-light: #D6B889;
+      --sage: #A4AC91;
+      --sage-mist: #E4E7DC;
+      --rose: #C78F88;
+      --rose-light: #C78F88;
+      --rose-soft: #F6EAE8;
       --muted: #655344;
       --warn: #8E3B32;
       --warn-soft: #F6E7E3;
@@ -1440,12 +1442,12 @@
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
     .badge { display: inline-block; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: var(--linen); color: var(--espresso); border: 1px solid var(--border); }
     .badge-olive { background: var(--olive); color: #fff; border-color: var(--olive); }
-    .badge-brass { background: rgba(181,144,91,0.16); color: #6E5327; border-color: rgba(181,144,91,0.45); }
-    .badge-rose { background: #FBF6EC; color: #6E5327; border-color: rgba(181,144,91,0.45); }
+    .badge-rose-accent { background: rgba(199, 143, 136,0.16); color: #894D46; border-color: rgba(199, 143, 136,0.45); }
+    .badge-rose { background: #F6EAE8; color: #894D46; border-color: rgba(199, 143, 136,0.45); }
     .badge-warn { background: var(--warn-soft); color: var(--warn); border-color: #E3BFB8; }
     ul.clean { list-style: none; padding: 0; margin: 0; }
     ul.clean li { position: relative; padding-left: 22px; margin-bottom: 10px; font-size: 15px; line-height: 1.6; }
-    ul.clean li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--brass); }
+    ul.clean li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--rose); }
     table.spec { width: 100%; border-collapse: collapse; font-size: 15px; }
     table.spec th { text-align: left; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--olive); padding: 10px 10px; border-bottom: 1px solid var(--border); }
     table.spec td { padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
@@ -1545,12 +1547,12 @@
     .ig-avatar img, .fb-avatar img { width: 100%; height: auto; }
     .banner { position: relative; overflow: hidden; border-radius: 12px; background: var(--espresso-deep); }
     .banner img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.75; }
-    .banner .panel-b { position: absolute; top: 6%; left: 4%; bottom: 6%; width: 46%; background: rgba(246,242,232,0.95); border: 1px solid var(--espresso); padding: 4% 4%; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+    .banner .panel-b { position: absolute; top: 6%; left: 4%; bottom: 6%; width: 46%; background: rgba(247, 243, 233,0.95); border: 1px solid var(--espresso); padding: 4% 4%; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
     .banner .panel-b img { height: 30%; max-height: 64px; width: auto; align-self: flex-start; }
     .banner .panel-b h4 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(18px, 2.4vw, 30px); line-height: 1.08; margin: 0; color: var(--espresso-deep); font-weight: 600; }
     .banner .panel-b p { font-size: clamp(12px, 1.1vw, 15px); margin: 0; color: var(--espresso); }
     .banner .panel-b .cta { align-self: flex-start; background: var(--olive); color: #fff; font-size: clamp(12px, 1vw, 14px); font-weight: 700; padding: 6px 14px; border-radius: 6px; }
-    .banner .safe { position: absolute; border: 2px dashed rgba(214,184,137,0.95); pointer-events: none; }
+    .banner .safe { position: absolute; border: 2px dashed rgba(199, 143, 136,0.95); pointer-events: none; }
     @media (max-width: 1023px) { .social-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 860px) { .social-profiles .grid-2x { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 767px) {
@@ -1797,18 +1799,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --cream: #F6F2E8;
-      --linen: #ECE5D6;
+      --cream: #F7F3E9;
+      --linen: #EFE8DA;
       --surface: #FBF9F3;
       --border: #DDD2BC;
-      --espresso: #3B2B1F;
+      --espresso: #493729;
       --espresso-deep: #2C1F16;
-      --olive: #565E36;
+      --olive: #62683E;
       --olive-deep: #434A29;
-      --sage: #939B7E;
-      --sage-mist: #E3E6DA;
-      --brass: #B5905B;
-      --brass-light: #D6B889;
+      --sage: #A4AC91;
+      --sage-mist: #E4E7DC;
+      --rose: #C78F88;
+      --rose-light: #C78F88;
+      --rose-soft: #F6EAE8;
       --muted: #655344;
       --warn: #8E3B32;
       --warn-soft: #F6E7E3;
@@ -1839,12 +1842,12 @@
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
     .badge { display: inline-block; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: var(--linen); color: var(--espresso); border: 1px solid var(--border); }
     .badge-olive { background: var(--olive); color: #fff; border-color: var(--olive); }
-    .badge-brass { background: rgba(181,144,91,0.16); color: #6E5327; border-color: rgba(181,144,91,0.45); }
-    .badge-rose { background: #FBF6EC; color: #6E5327; border-color: rgba(181,144,91,0.45); }
+    .badge-rose-accent { background: rgba(199, 143, 136,0.16); color: #894D46; border-color: rgba(199, 143, 136,0.45); }
+    .badge-rose { background: #F6EAE8; color: #894D46; border-color: rgba(199, 143, 136,0.45); }
     .badge-warn { background: var(--warn-soft); color: var(--warn); border-color: #E3BFB8; }
     ul.clean { list-style: none; padding: 0; margin: 0; }
     ul.clean li { position: relative; padding-left: 22px; margin-bottom: 10px; font-size: 15px; line-height: 1.6; }
-    ul.clean li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--brass); }
+    ul.clean li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--rose); }
     table.spec { width: 100%; border-collapse: collapse; font-size: 15px; }
     table.spec th { text-align: left; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--olive); padding: 10px 10px; border-bottom: 1px solid var(--border); }
     table.spec td { padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
@@ -1914,7 +1917,7 @@
           <p class="kicker">Audit #03 &middot; Brand Look</p>
           <div class="grid-2" style="gap:18px;">
             <div class="ba-note before"><strong>Before:</strong> Stark white, heavy maroon navigation, and a dated template feel that does not match the warmth of 14 wooded acres.</div>
-            <div class="ba-note after"><strong>After:</strong> Elevated Texas Wooded Estate palette of Warm Cream, Espresso, Wooded Olive, Sage, and Antique Brass, with Cormorant Garamond headlines and Montserrat body text.</div>
+            <div class="ba-note after"><strong>After:</strong> Elevated Texas Wooded Estate palette of Warm Cream, Espresso Brown, Olive Green, Sage, and Dusty Rose, with Cormorant Garamond headlines and Montserrat body text.</div>
           </div>
         </div>
         <div class="audit-item" data-audit="3">
@@ -1985,18 +1988,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --cream: #F6F2E8;
-      --linen: #ECE5D6;
+      --cream: #F7F3E9;
+      --linen: #EFE8DA;
       --surface: #FBF9F3;
       --border: #DDD2BC;
-      --espresso: #3B2B1F;
+      --espresso: #493729;
       --espresso-deep: #2C1F16;
-      --olive: #565E36;
+      --olive: #62683E;
       --olive-deep: #434A29;
-      --sage: #939B7E;
-      --sage-mist: #E3E6DA;
-      --brass: #B5905B;
-      --brass-light: #D6B889;
+      --sage: #A4AC91;
+      --sage-mist: #E4E7DC;
+      --rose: #C78F88;
+      --rose-light: #C78F88;
+      --rose-soft: #F6EAE8;
       --muted: #655344;
       --warn: #8E3B32;
       --warn-soft: #F6E7E3;
@@ -2027,12 +2031,12 @@
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
     .badge { display: inline-block; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: var(--linen); color: var(--espresso); border: 1px solid var(--border); }
     .badge-olive { background: var(--olive); color: #fff; border-color: var(--olive); }
-    .badge-brass { background: rgba(181,144,91,0.16); color: #6E5327; border-color: rgba(181,144,91,0.45); }
-    .badge-rose { background: #FBF6EC; color: #6E5327; border-color: rgba(181,144,91,0.45); }
+    .badge-rose-accent { background: rgba(199, 143, 136,0.16); color: #894D46; border-color: rgba(199, 143, 136,0.45); }
+    .badge-rose { background: #F6EAE8; color: #894D46; border-color: rgba(199, 143, 136,0.45); }
     .badge-warn { background: var(--warn-soft); color: var(--warn); border-color: #E3BFB8; }
     ul.clean { list-style: none; padding: 0; margin: 0; }
     ul.clean li { position: relative; padding-left: 22px; margin-bottom: 10px; font-size: 15px; line-height: 1.6; }
-    ul.clean li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--brass); }
+    ul.clean li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--rose); }
     table.spec { width: 100%; border-collapse: collapse; font-size: 15px; }
     table.spec th { text-align: left; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--olive); padding: 10px 10px; border-bottom: 1px solid var(--border); }
     table.spec td { padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
@@ -2052,19 +2056,19 @@
   </style>
   <title>7F Lodge and Events: 08 Execution Plan</title>
 </head>
-<body class="bg-[#F6F2E8] text-[#3B2B1F] min-h-screen">
+<body class="bg-[#F7F3E9] text-[#493729] min-h-screen">
 
-  <section class="bg-[#2C1F16] text-[#F6F2E8]">
+  <section class="bg-[#2C1F16] text-[#F7F3E9]">
     <div class="max-w-6xl mx-auto px-6 py-14">
-      <p class="text-[13px] font-mono-spec uppercase tracking-[0.18em] text-[#D6B889] mb-3">08 &middot; Platform Execution Plan</p>
+      <p class="text-[13px] font-mono-spec uppercase tracking-[0.18em] text-[#C78F88] mb-3">08 &middot; Platform Execution Plan</p>
       <h1 class="font-serif-display text-4xl sm:text-5xl font-semibold leading-[1.08] text-white mb-5">4-Phase WordPress and WBS Launch Path, With Zero Downtime</h1>
-      <p class="text-base sm:text-lg text-[#F6F2E8]/90 leading-relaxed max-w-3xl">We deliver the finished website fully built and launched on WordPress, keeping her 32 blog posts, WooCommerce shop, Yoast SEO, and existing Wedding Booking System forms intact while stripping out Avada and Slider Revolution bloat.</p>
+      <p class="text-base sm:text-lg text-[#F7F3E9]/90 leading-relaxed max-w-3xl">We deliver the finished website fully built and launched on WordPress, keeping her 32 blog posts, WooCommerce shop, Yoast SEO, and existing Wedding Booking System forms intact while stripping out Avada and Slider Revolution bloat.</p>
     </div>
   </section>
 
   <section class="max-w-6xl mx-auto px-6 py-12">
-    <div class="bg-[#3B2B1F] text-[#F6F2E8] rounded-2xl p-7 mb-8">
-      <p class="text-[13px] font-mono-spec uppercase tracking-[0.16em] text-[#D6B889] mb-4">Live Stack Diagnosis (Verified Dec 20, 2026)</p>
+    <div class="bg-[#493729] text-[#F7F3E9] rounded-2xl p-7 mb-8">
+      <p class="text-[13px] font-mono-spec uppercase tracking-[0.16em] text-[#F7F3E9] mb-4">Live Stack Diagnosis (Verified Dec 20, 2026)</p>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
         <div><strong class="block text-lg">GoDaddy Managed WP</strong><span class="text-sm opacity-85">Behind Cloudflare CDN (cache HIT)</span></div>
         <div><strong class="block text-lg">Avada + Fusion Builder</strong><span class="text-sm opacity-85">v3.14.1 + Slider Revolution 6.8.2</span></div>
@@ -2074,19 +2078,19 @@
     </div>
 
     <div class="grid md:grid-cols-2 gap-6 mb-8">
-      <div class="bg-white rounded-2xl p-7 border-2 border-[#565E36] shadow-sm">
-        <span class="inline-block text-xs px-3 py-1 rounded-full bg-[#565E36] text-white font-semibold mb-3">Option A &middot; Recommended Path</span>
-        <h2 class="font-serif-display text-3xl font-semibold text-[#2C1F16] mb-3">Lightweight Block / Custom WordPress Rebuild on Staging</h2>
-        <ul class="space-y-2 text-[15px] text-[#3B2B1F] leading-relaxed list-disc pl-5">
+      <div class="bg-white rounded-2xl p-7 border-2 border-[#62683E] shadow-sm">
+        <span class="inline-block text-xs px-3 py-1 rounded-full bg-[#62683E] text-white font-semibold mb-3">Option A &middot; Recommended Path</span>
+        <h2 class="font-serif-display text-3xl font-semibold text-[#493729] mb-3">Lightweight Block / Custom WordPress Rebuild on Staging</h2>
+        <ul class="space-y-2 text-[15px] text-[#493729] leading-relaxed list-disc pl-5">
           <li>Builds the exact bespoke editorial design natively in WordPress using lightweight block patterns and local Cormorant + Montserrat fonts.</li>
           <li>Keeps WordPress admin, 32 blog posts, WooCommerce shop, Yoast SEO, GTM/GA4/Pixels, and all Wedding Booking System embeds.</li>
           <li>Deactivates Slider Revolution and Avada bloat at launch to target 80+ mobile Lighthouse and under 2.5s LCP.</li>
         </ul>
       </div>
-      <div class="bg-[#ECE5D6] rounded-2xl p-7 border border-[#DDD2BC]">
-        <span class="inline-block text-xs px-3 py-1 rounded-full bg-white text-[#3B2B1F] font-semibold mb-3 border border-[#DDD2BC]">Option B &middot; Fallback Only</span>
-        <h2 class="font-serif-display text-3xl font-semibold text-[#2C1F16] mb-3">Restyle Inside Existing Avada Theme</h2>
-        <ul class="space-y-2 text-[15px] text-[#3B2B1F] leading-relaxed list-disc pl-5">
+      <div class="bg-[#EFE8DA] rounded-2xl p-7 border border-[#DDD2BC]">
+        <span class="inline-block text-xs px-3 py-1 rounded-full bg-white text-[#493729] font-semibold mb-3 border border-[#DDD2BC]">Option B &middot; Fallback Only</span>
+        <h2 class="font-serif-display text-3xl font-semibold text-[#493729] mb-3">Restyle Inside Existing Avada Theme</h2>
+        <ul class="space-y-2 text-[15px] text-[#493729] leading-relaxed list-disc pl-5">
           <li>Keeps the current Fusion Builder editing workflow if Ginger's team strongly prefers Avada.</li>
           <li>Trade-off: carries Avada's legacy script weight, making sub-2.5s mobile load times and editorial layouts much harder to achieve.</li>
           <li>Recommended only if Ginger's staff explicitly requires staying inside Avada.</li>
@@ -2096,9 +2100,9 @@
 
     <div class="grid md:grid-cols-2 gap-6">
       <div class="bg-white rounded-2xl p-7 border border-[#DDD2BC] shadow-sm">
-        <p class="text-[13px] font-mono-spec uppercase tracking-[0.16em] text-[#565E36] mb-2">Phase 1 &middot; Backup &amp; Staging</p>
-        <h2 class="font-serif-display text-3xl font-semibold text-[#2C1F16] mb-4">Protect the Live Site First</h2>
-        <ul class="space-y-3 text-[15px] text-[#3B2B1F] leading-relaxed list-disc pl-5">
+        <p class="text-[13px] font-mono-spec uppercase tracking-[0.16em] text-[#62683E] mb-2">Phase 1 &middot; Backup &amp; Staging</p>
+        <h2 class="font-serif-display text-3xl font-semibold text-[#493729] mb-4">Protect the Live Site First</h2>
+        <ul class="space-y-3 text-[15px] text-[#493729] leading-relaxed list-disc pl-5">
           <li>Take a full GoDaddy files and database backup and export all 83 sitemap URLs.</li>
           <li>Spin up a noindex staging copy, so the live 7flodge.com stays online and unchanged during the build.</li>
           <li>Confirm Option A (lightweight block / custom WordPress rebuild, recommended) or Option B (restyle inside Avada, fallback only) with Ginger.</li>
@@ -2106,9 +2110,9 @@
         </ul>
       </div>
       <div class="bg-white rounded-2xl p-7 border border-[#DDD2BC] shadow-sm">
-        <p class="text-[13px] font-mono-spec uppercase tracking-[0.16em] text-[#565E36] mb-2">Phase 2 &middot; Bespoke Build</p>
-        <h2 class="font-serif-display text-3xl font-semibold text-[#2C1F16] mb-4">Build the Brochure-First Design</h2>
-        <ul class="space-y-3 text-[15px] text-[#3B2B1F] leading-relaxed list-disc pl-5">
+        <p class="text-[13px] font-mono-spec uppercase tracking-[0.16em] text-[#62683E] mb-2">Phase 2 &middot; Bespoke Build</p>
+        <h2 class="font-serif-display text-3xl font-semibold text-[#493729] mb-4">Build the Brochure-First Design</h2>
+        <ul class="space-y-3 text-[15px] text-[#493729] leading-relaxed list-disc pl-5">
           <li>Build the approved Option A or Option B design natively in WordPress with local Cormorant Garamond and Montserrat fonts.</li>
           <li>Load the SVG logos, real wedding gallery photos, spaces, Bridal Cottage, and the 8 cabin pages, always written as "The Barn cabin".</li>
           <li>Place the wedding brochure form inline with a required Phone Number field, plus PVR couple review video proof beside it.</li>
@@ -2116,9 +2120,9 @@
         </ul>
       </div>
       <div class="bg-white rounded-2xl p-7 border border-[#DDD2BC] shadow-sm">
-        <p class="text-[13px] font-mono-spec uppercase tracking-[0.16em] text-[#565E36] mb-2">Phase 3 &middot; URLs &amp; WBS Forms</p>
-        <h2 class="font-serif-display text-3xl font-semibold text-[#2C1F16] mb-4">Keep Every URL and Form Working</h2>
-        <ul class="space-y-3 text-[15px] text-[#3B2B1F] leading-relaxed list-disc pl-5">
+        <p class="text-[13px] font-mono-spec uppercase tracking-[0.16em] text-[#62683E] mb-2">Phase 3 &middot; URLs &amp; WBS Forms</p>
+        <h2 class="font-serif-display text-3xl font-semibold text-[#493729] mb-4">Keep Every URL and Form Working</h2>
+        <ul class="space-y-3 text-[15px] text-[#493729] leading-relaxed list-disc pl-5">
           <li>Preserve all 83 URLs, with a 301 map for any change.</li>
           <li>Re-verify every existing Wedding Booking System form: brochure, venue tour, all-inclusive, elopement, other events, and contact.</li>
           <li>Confirm WooCommerce and GTM/Pixel tracking still fire on staging.</li>
@@ -2126,9 +2130,9 @@
         </ul>
       </div>
       <div class="bg-white rounded-2xl p-7 border border-[#DDD2BC] shadow-sm">
-        <p class="text-[13px] font-mono-spec uppercase tracking-[0.16em] text-[#565E36] mb-2">Phase 4 &middot; QA &amp; Zero-Downtime Launch</p>
-        <h2 class="font-serif-display text-3xl font-semibold text-[#2C1F16] mb-4">Launch, Then Verify Leads</h2>
-        <ul class="space-y-3 text-[15px] text-[#3B2B1F] leading-relaxed list-disc pl-5">
+        <p class="text-[13px] font-mono-spec uppercase tracking-[0.16em] text-[#62683E] mb-2">Phase 4 &middot; QA &amp; Zero-Downtime Launch</p>
+        <h2 class="font-serif-display text-3xl font-semibold text-[#493729] mb-4">Launch, Then Verify Leads</h2>
+        <ul class="space-y-3 text-[15px] text-[#493729] leading-relaxed list-disc pl-5">
           <li>Deactivate Slider Revolution and Avada bloat to target 80+ mobile Lighthouse and under 2.5s LCP.</li>
           <li>Add missing H1s, alt text, WeddingVenue schema, and /llms.txt, and QA the mobile menu.</li>
           <li>Push staging to live, purge GoDaddy and Cloudflare caches, and test live brochure submissions end to end.</li>
@@ -2137,12 +2141,12 @@
       </div>
     </div>
 
-    <div class="mt-8 bg-[#ECE5D6] rounded-2xl p-7 border border-[#DDD2BC] flex flex-wrap items-center justify-between gap-5">
+    <div class="mt-8 bg-[#EFE8DA] rounded-2xl p-7 border border-[#DDD2BC] flex flex-wrap items-center justify-between gap-5">
       <div>
-        <strong class="block text-base text-[#2C1F16] mb-1">Ginger's 4-Item Kickoff Checklist</strong>
-        <span class="text-[15px] text-[#3B2B1F]">1) Temporary WordPress Admin login &middot; 2) GoDaddy &amp; Cloudflare access (or DNS contact) &middot; 3) Confirm Option A vs. B &middot; 4) Final palette sign-off.</span>
+        <strong class="block text-base text-[#493729] mb-1">Ginger's 4-Item Kickoff Checklist</strong>
+        <span class="text-[15px] text-[#493729]">1) Temporary WordPress Admin login &middot; 2) GoDaddy &amp; Cloudflare access (or DNS contact) &middot; 3) Confirm Option A vs. B &middot; 4) Final palette sign-off.</span>
       </div>
-      <span class="text-xs px-3 py-1.5 rounded-full bg-[#565E36] text-white font-semibold">Zero Downtime &middot; Live Site Untouched Until Approved</span>
+      <span class="text-xs px-3 py-1.5 rounded-full bg-[#62683E] text-white font-semibold">Zero Downtime &middot; Live Site Untouched Until Approved</span>
     </div>
   </section>
 
@@ -2160,18 +2164,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --cream: #F6F2E8;
-      --linen: #ECE5D6;
+      --cream: #F7F3E9;
+      --linen: #EFE8DA;
       --surface: #FBF9F3;
       --border: #DDD2BC;
-      --espresso: #3B2B1F;
+      --espresso: #493729;
       --espresso-deep: #2C1F16;
-      --olive: #565E36;
+      --olive: #62683E;
       --olive-deep: #434A29;
-      --sage: #939B7E;
-      --sage-mist: #E3E6DA;
-      --brass: #B5905B;
-      --brass-light: #D6B889;
+      --sage: #A4AC91;
+      --sage-mist: #E4E7DC;
+      --rose: #C78F88;
+      --rose-light: #C78F88;
+      --rose-soft: #F6EAE8;
       --muted: #655344;
       --warn: #8E3B32;
       --warn-soft: #F6E7E3;
@@ -2202,12 +2207,12 @@
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
     .badge { display: inline-block; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: var(--linen); color: var(--espresso); border: 1px solid var(--border); }
     .badge-olive { background: var(--olive); color: #fff; border-color: var(--olive); }
-    .badge-brass { background: rgba(181,144,91,0.16); color: #6E5327; border-color: rgba(181,144,91,0.45); }
-    .badge-rose { background: #FBF6EC; color: #6E5327; border-color: rgba(181,144,91,0.45); }
+    .badge-rose-accent { background: rgba(199, 143, 136,0.16); color: #894D46; border-color: rgba(199, 143, 136,0.45); }
+    .badge-rose { background: #F6EAE8; color: #894D46; border-color: rgba(199, 143, 136,0.45); }
     .badge-warn { background: var(--warn-soft); color: var(--warn); border-color: #E3BFB8; }
     ul.clean { list-style: none; padding: 0; margin: 0; }
     ul.clean li { position: relative; padding-left: 22px; margin-bottom: 10px; font-size: 15px; line-height: 1.6; }
-    ul.clean li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--brass); }
+    ul.clean li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--rose); }
     table.spec { width: 100%; border-collapse: collapse; font-size: 15px; }
     table.spec th { text-align: left; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--olive); padding: 10px 10px; border-bottom: 1px solid var(--border); }
     table.spec td { padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
@@ -2243,16 +2248,16 @@
 </head>
 <body>
 
-  <section class="bg-[#2C1F16] text-[#F6F2E8]">
+  <section class="bg-[#2C1F16] text-[#F7F3E9]">
     <div class="max-w-6xl mx-auto px-6 py-14">
-      <p class="text-[13px] font-mono-spec uppercase tracking-[0.18em] text-[#D6B889] mb-3">09 &middot; SEO / AEO / GEO &middot; Verified Audit, December 20, 2026</p>
+      <p class="text-[13px] font-mono-spec uppercase tracking-[0.18em] text-[#C78F88] mb-3">09 &middot; SEO / AEO / GEO &middot; Verified Audit, December 20, 2026</p>
       <h1 class="font-serif-display text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.08] text-white mb-5">Get Found, Get Answered,<br />Get Recommended.</h1>
-      <p class="text-base sm:text-lg text-[#F6F2E8]/90 leading-relaxed max-w-3xl mb-6">Verified across all 83 URLs on 7flodge.com. Fix the technical gaps once during the rebuild, then compound rankings every month to turn searchers into booked weddings.</p>
-      <div class="border-l-4 border-[#B5905B] bg-white/5 rounded-r-xl px-5 py-4 text-[15px] text-[#F6F2E8]/90 max-w-4xl">The gap today: mobile Lighthouse 31 with a 14.0s LCP, 25 of 83 pages missing an H1, 664 images without alt text, homepage schema marked B&amp;B only, and no /llms.txt for AI answer engines.</div>
+      <p class="text-base sm:text-lg text-[#F7F3E9]/90 leading-relaxed max-w-3xl mb-6">Verified across all 83 URLs on 7flodge.com. Fix the technical gaps once during the rebuild, then compound rankings every month to turn searchers into booked weddings.</p>
+      <div class="border-l-4 border-[#C78F88] bg-white/5 rounded-r-xl px-5 py-4 text-[15px] text-[#F7F3E9]/90 max-w-4xl">The gap today: mobile Lighthouse 31 with a 14.0s LCP, 25 of 83 pages missing an H1, 664 images without alt text, homepage schema marked B&amp;B only, and no /llms.txt for AI answer engines.</div>
       <div class="grid md:grid-cols-3 gap-5 mt-8">
-        <div class="rounded-xl border border-[#D6B889]/30 bg-white/5 p-5"><p class="font-mono-spec text-[13px] tracking-[0.16em] text-[#D6B889] mb-1">SEO</p><h2 class="font-serif-display text-2xl font-semibold text-white mb-1">Get Found</h2><p class="text-[15px] text-[#F6F2E8]/85">Capture couples actively searching for a College Station wedding venue.</p></div>
-        <div class="rounded-xl border border-[#D6B889]/30 bg-white/5 p-5"><p class="font-mono-spec text-[13px] tracking-[0.16em] text-[#D6B889] mb-1">AEO</p><h2 class="font-serif-display text-2xl font-semibold text-white mb-1">Get Answered</h2><p class="text-[15px] text-[#F6F2E8]/85">Win direct answers and featured snippets with crawlable facts.</p></div>
-        <div class="rounded-xl border border-[#D6B889]/30 bg-white/5 p-5"><p class="font-mono-spec text-[13px] tracking-[0.16em] text-[#D6B889] mb-1">GEO</p><h2 class="font-serif-display text-2xl font-semibold text-white mb-1">Get Recommended</h2><p class="text-[15px] text-[#F6F2E8]/85">Become the venue AI answer engines name, with correct facts.</p></div>
+        <div class="rounded-xl border border-[#C78F88]/30 bg-white/5 p-5"><p class="font-mono-spec text-[13px] tracking-[0.16em] text-[#C78F88] mb-1">SEO</p><h2 class="font-serif-display text-2xl font-semibold text-white mb-1">Get Found</h2><p class="text-[15px] text-[#F7F3E9]/85">Capture couples actively searching for a College Station wedding venue.</p></div>
+        <div class="rounded-xl border border-[#C78F88]/30 bg-white/5 p-5"><p class="font-mono-spec text-[13px] tracking-[0.16em] text-[#C78F88] mb-1">AEO</p><h2 class="font-serif-display text-2xl font-semibold text-white mb-1">Get Answered</h2><p class="text-[15px] text-[#F7F3E9]/85">Win direct answers and featured snippets with crawlable facts.</p></div>
+        <div class="rounded-xl border border-[#C78F88]/30 bg-white/5 p-5"><p class="font-mono-spec text-[13px] tracking-[0.16em] text-[#C78F88] mb-1">GEO</p><h2 class="font-serif-display text-2xl font-semibold text-white mb-1">Get Recommended</h2><p class="text-[15px] text-[#F7F3E9]/85">Become the venue AI answer engines name, with correct facts.</p></div>
       </div>
     </div>
   </section>
@@ -2286,7 +2291,7 @@
       <div style="display:grid;gap:16px;">
         <div class="card" style="padding:20px;"><span class="badge badge-olive" style="margin-bottom:8px;">Pillar 1 &middot; SEO (Capture Active Searchers)</span><p style="font-size:15px;margin:6px 0 0;">One clean H1 per page, unique meta titles/descriptions (fixing the FAQ UI clutter and Photos typo), descriptive alt text across all 1,246 images, fast WebP mobile speed, and dedicated pages for Houston-area chapel and Texas cabin weddings.</p></div>
         <div class="card" style="padding:20px;"><span class="badge" style="margin-bottom:8px;">Pillar 2 &middot; AEO (Win Direct Answers)</span><p style="font-size:15px;margin:6px 0 0;">Embed concise Q&amp;A blocks + FAQPage schema on every wedding page using Ginger's real FAQ answers, and unify capacity facts everywhere ("12 to 250 guests seated, 225 comfortable").</p></div>
-        <div class="card" style="padding:20px;"><span class="badge badge-brass" style="margin-bottom:8px;">Pillar 3 &middot; GEO (Become the Venue AI Recommends)</span><p style="font-size:15px;margin:6px 0 0;">Combine BedAndBreakfast + EventVenue/WeddingVenue schema with geo coordinates and complete sameAs links, publish /llms.txt, add VideoObject schema + transcripts, and fix WeddingWire's "7F Lodge &amp; Spa" name.</p></div>
+        <div class="card" style="padding:20px;"><span class="badge badge-rose-accent" style="margin-bottom:8px;">Pillar 3 &middot; GEO (Become the Venue AI Recommends)</span><p style="font-size:15px;margin:6px 0 0;">Combine BedAndBreakfast + EventVenue/WeddingVenue schema with geo coordinates and complete sameAs links, publish /llms.txt, add VideoObject schema + transcripts, and fix WeddingWire's "7F Lodge &amp; Spa" name.</p></div>
       </div>
     </div>
 
